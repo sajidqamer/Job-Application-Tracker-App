@@ -13,47 +13,20 @@ import {
   SectionHeading,
   Skeleton,
 } from "@/components/ui";
+import {
+  EMPLOYMENT_TYPE_LABELS,
+  WORK_TYPE_LABELS,
+  formatDate,
+  initialsOf,
+} from "@/domain/application";
 import { firstNameOf, getGreeting } from "@/domain/dashboard";
 import { useMockSession } from "@/features/auth";
 import { ActivityChart, useDashboardData } from "@/features/dashboard";
 import { colors, space, typography } from "@/theme";
-import type { Application, WorkType, EmploymentType } from "@/types";
+import type { Application } from "@/types";
 
 /** Today, for the greeting bucket. */
 const NOW = new Date();
-
-/** Enum → display label maps (roadmap mission.md §4.3 wording). */
-const WORK_TYPE_LABELS: Record<WorkType, string> = {
-  remote: "Remote",
-  hybrid: "Hybrid",
-  onsite: "On-site",
-};
-
-const EMPLOYMENT_TYPE_LABELS: Record<EmploymentType, string> = {
-  full_time: "Full-time",
-  part_time: "Part-time",
-  contract: "Contract",
-  internship: "Internship",
-};
-
-/** ISO date → reference style ("Dec 3, 2026"). */
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
-/** Initials fallback for the logo slot ("Northwind Analytics" → "NA"). */
-function initialsOf(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase() ?? "")
-    .join("");
-}
 
 /** One application-list row from real records only. */
 function RecentApplicationRow({
