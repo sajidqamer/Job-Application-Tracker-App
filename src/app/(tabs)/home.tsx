@@ -8,8 +8,10 @@ import {
   Avatar,
   Button,
   EmptyState,
+  ErrorState,
   MetricCard,
   SectionHeading,
+  Skeleton,
 } from "@/components/ui";
 import { firstNameOf, getGreeting } from "@/domain/dashboard";
 import { useMockSession } from "@/features/auth";
@@ -81,7 +83,16 @@ function RecentApplicationRow({
 export default function HomeScreen() {
   const router = useRouter();
   const session = useMockSession();
-  const { applications, metrics, recentApplications, profile, companiesById } = useDashboardData();
+  const {
+    applications,
+    metrics,
+    recentApplications,
+    profile,
+    companiesById,
+    loading,
+    error,
+    refresh,
+  } = useDashboardData();
 
   // D7: greeting bucket from the clock; the first name comes from the
   // signed-in mock session, with the profile fixture as backup.
@@ -110,68 +121,97 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* Metric cards — 2×2 grid per the reference; values always from
-          computeDashboardMetrics (never literals). */}
-        <View style={styles.metricRow}>
-          <MetricCard
-            icon={Briefcase}
-            value={String(metrics.total)}
-            label="Total"
-            tint="lavender"
-            style={styles.metricCell}
+        {error ? (
+          <ErrorState
+            title="Couldn't load your dashboard"
+            body="Something went wrong while reading your applications. Please try again."
+            retryLabel="Retry"
+            onRetry={() => {
+              void refresh();
+            }}
           />
-          <MetricCard
-            icon={Send}
-            value={String(metrics.applied)}
-            label="Applied"
-            tint="green"
-            style={styles.metricCell}
-          />
-          <MetricCard
-            icon={Calendar}
-            value={String(metrics.interview)}
-            label="Interviews"
-            tint="orange"
-            style={styles.metricCell}
-          />
-          <MetricCard
-            icon={Trophy}
-            value={String(metrics.offer)}
-            label="Offers"
-            tint="red"
-            style={styles.metricCell}
-          />
-        </View>
-
-        {/* Application activity — per-day bar chart with a 7/30-day toggle. */}
-        <ActivityChart applications={applications} />
-
-        {metrics.total === 0 ? (
-          <EmptyState
-            icon={Inbox}
-            title="No applications yet"
-            body="Track your first job application to see your dashboard come to life."
-            actionLabel="Add Application"
-            onActionPress={() => router.push("/applications/add")}
-          />
+        ) : loading ? (
+          // Loading state: skeleton placeholders for the metric grid, the
+          // activity chart card, and the recent list while the initial read
+          // resolves.
+          <View style={styles.stack}>
+            <View style={styles.metricRow}>
+              <Skeleton height={96} rounded={16} style={styles.metricCell} />
+              <Skeleton height={96} rounded={16} style={styles.metricCell} />
+              <Skeleton height={96} rounded={16} style={styles.metricCell} />
+              <Skeleton height={96} rounded={16} style={styles.metricCell} />
+            </View>
+            <Skeleton height={180} rounded={16} />
+            <Skeleton height={20} rounded={8} style={styles.skeletonHeading} />
+            <Skeleton height={72} rounded={16} />
+            <Skeleton height={72} rounded={16} />
+          </View>
         ) : (
           <>
-            {/* Recent applications — most recent N by appliedAt (D4). */}
-            <SectionHeading
-              title="Recent Applications"
-              actionLabel="View All"
-              onActionPress={() => router.push("/(tabs)/applications")}
-            />
-            <View style={styles.stack}>
-              {recentApplications.map((application) => (
-                <RecentApplicationRow
-                  key={application.id}
-                  application={application}
-                  companyName={companiesById[application.companyId]?.name ?? "Unknown company"}
-                  onPress={() => navigateToDetail(application)}
-                />
-              ))}
+            {/* Metric cards — 2×2 grid per the reference; values always from
+              computeDashboardMetrics (never literals). */}
+            <View style={styles.metricRow}>
+              <MetricCard
+                icon={Briefcase}
+                value={String(metrics.total)}
+                label="Total"
+                tint="lavender"
+                style={styles.metricCell}
+              />
+              <MetricCard
+                icon={Send}
+                value={String(metrics.applied)}
+                label="Applied"
+                tint="green"
+                style={styles.metricCell}
+              />
+              <MetricCard
+                icon={Calendar}
+                value={String(metrics.interview)}
+                label="Interviews"
+                tint="orange"
+                style={styles.metricCell}
+              />
+              <MetricCard
+                icon={Trophy}
+                value={String(metrics.offer)}
+                label="Offers"
+                tint="red"
+                style={styles.metricCell}
+              />
             </View>
+
+            {/* Application activity — per-day bar chart with a 7/30-day toggle. */}
+            <ActivityChart applications={applications} />
+
+            {metrics.total === 0 ? (
+              <EmptyState
+                icon={Inbox}
+                title="No applications yet"
+                body="Track your first job application to see your dashboard come to life."
+                actionLabel="Add Application"
+                onActionPress={() => router.push("/applications/add")}
+              />
+            ) : (
+              <>
+                {/* Recent applications — most recent N by appliedAt (D4). */}
+                <SectionHeading
+                  title="Recent Applications"
+                  actionLabel="View All"
+                  onActionPress={() => router.push("/(tabs)/applications")}
+                />
+                <View style={styles.stack}>
+                  {recentApplications.map((application) => (
+                    <RecentApplicationRow
+                      key={application.id}
+                      application={application}
+                      companyName={companiesById[application.companyId]?.name ?? "Unknown company"}
+                      onPress={() => navigateToDetail(application)}
+                    />
+                  ))}
+                </View>
+              </>
+            )}
           </>
         )}
 
@@ -223,5 +263,8 @@ const styles = StyleSheet.create({
   logoText: {
     ...typography.label,
     color: colors.primary.default,
+  },
+  skeletonHeading: {
+    width: "40%",
   },
 });
