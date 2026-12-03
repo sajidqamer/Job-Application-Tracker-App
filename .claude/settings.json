@@ -56,7 +56,8 @@
       "Bash(curl -s \"http://localhost:8083/src/app/%28tabs%29/home.bundle?platform=web&dev=true&hot=false&lazy=true&transform.asyncRoutes=true&transform.routerRoot=src%2Fapp\" -o /tmp/home-web.bundle -w \"home-web: %{http_code} %{size_download}\\\\n\")",
       "Bash(curl -s -o /tmp/entry-android.bundle -w \"entry-android: %{http_code} %{size_download}\\\\n\" \"http://localhost:8083/node_modules/expo-router/entry.bundle?platform=android&dev=true&hot=false&lazy=false\")",
       "Bash(awk -F: '$1>1000')",
-      "Bash(echo \"gates: $?\")"
+      "Bash(echo \"gates: $?\")",
+      "Bash(taskkill //PID 11136 //F)"
     ],
     "additionalDirectories": [
       "\\tmp"
