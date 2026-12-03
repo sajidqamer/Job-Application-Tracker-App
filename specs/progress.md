@@ -16,7 +16,7 @@
 | Platform            | React Native (Expo)               |
 | Current Part        | Part A — UI-First Development     |
 | Current Stage       | Stage 0 — Project Foundation      |
-| Overall Status      | Not Started                       |
+| Overall Status      | In Progress                       |
 | Backend Integration | Not Started                       |
 | Backend Platform    | Neon                              |
 | Authentication      | Neon Managed Better Auth (Part B) |
@@ -60,7 +60,7 @@ The AI coding agent must follow these rules throughout development:
 
 | Stage | Description               | Status      |
 | ----- | ------------------------- | ----------- |
-| 0     | Project Foundation        | Not Started |
+| 0     | Project Foundation        | In Progress |
 | 1     | Design System             | Not Started |
 | 2     | Shared UI Components      | Not Started |
 | 3     | Navigation & App Shell    | Not Started |
@@ -77,18 +77,18 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 0 — Project Foundation
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
+- Status: In Progress
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-0-project-foundation/`)
+- Implementation: In Progress — Phase 0.1 complete
+- Verification: Phase 0.1 verified (see §6); remaining phases pending
 - Completed date: —
 
 **Notes:**
 
-- Initialize and configure the Expo project.
+- Initialize and configure the Expo project. *(Done: Expo SDK 58 / RN 0.88 starter verified; starter scaffolding removed; package versions aligned via `expo install --fix`; `expo-doctor` 20/20.)*
 - Configure TypeScript, aliases, linting, and formatting.
 - Establish the agreed project folder structure.
-- Confirm the project runs successfully.
+- Confirm the project runs successfully. *(Placeholder screen renders on web; Android/iOS bundles compile cleanly — no emulators attached, fallback per planning decision D6.)*
 
 #### Stage 1 — Design System
 
@@ -366,34 +366,78 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value       |
-| ----------------- | ----------- |
-| Current Stage     | Stage 0     |
-| Current Phase     | Not Started |
-| Phase Objective   | Not Defined |
-| Phase Status      | Not Started |
-| Started Date      | —           |
-| Target Completion | —           |
-| Completed Date    | —           |
+| Field             | Value                                            |
+| ----------------- | ------------------------------------------------ |
+| Current Stage     | Stage 0                                          |
+| Current Phase     | Phase 0.1 — Initialize Expo (completed)          |
+| Phase Objective   | Starter application runs on Android and iOS     |
+| Phase Status      | Completed                                        |
+| Started Date      | 2026-12-03                                       |
+| Target Completion | 2026-12-03                                       |
+| Completed Date    | 2026-12-03                                       |
 
 ### Current Phase Tasks
 
-- [ ] Review phase requirements.
-- [ ] Inspect existing project structure.
-- [ ] Identify files and components to create or modify.
-- [ ] Identify dependencies and potential risks.
-- [ ] Approve implementation plan.
-- [ ] Implement the phase.
-- [ ] Run relevant checks and tests.
-- [ ] Review visual and functional results.
-- [ ] Update progress tracker.
-- [ ] Commit verified changes.
+Phase 0.1 checklist (all verified):
+
+- [x] Review phase requirements.
+- [x] Inspect existing project structure.
+- [x] Identify files and components to create or modify.
+- [x] Identify dependencies and potential risks.
+- [x] Approve implementation plan.
+- [x] Implement the phase.
+- [x] Run relevant checks and tests.
+- [x] Review visual and functional results. *(Web render confirmed; Android/iOS verified by clean bundle compilation — no emulators attached, fallback per decision D6.)*
+- [x] Update progress tracker.
+- [x] Commit verified changes.
 
 ---
 
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 0.1 — Initialize Expo
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Starter application runs on Android and iOS, free of dangling starter references.
+
+**Implemented:**
+
+- Treated as verify-and-finish-cleanup: Expo SDK 58 / RN 0.88 project already existed (decision D1 in the Stage 0 planning package).
+- Removed the dead `reset-project` npm script (`scripts/reset-project.js` was already deleted).
+- Verified no dangling imports of removed starter modules across `src/` and `package.json`.
+- Aligned package versions with the SDK via `npx expo install --fix` (`expo` → ~58.1.1, `expo-router` → ~58.0.34, `@expo/ui` → ~58.1.0); `npx expo-doctor` then passed 20/20 checks.
+
+**Files Created:**
+
+- — (verification phase only; planning package created earlier in the session)
+
+**Files Modified:**
+
+- `package.json` (removed `reset-project` script; version alignment via `expo install --fix`)
+- `package-lock.json`
+
+**Verification:**
+
+- TypeScript: Not Run (not configured yet — Phase 0.2)
+- Lint: Not Run (not configured yet — Phase 0.3)
+- Tests: Not Run (no test suite configured)
+- Manual QA: `npx expo start` boots; placeholder screen renders on web; Android and iOS entry bundles compile via Metro with HTTP 200 and zero errors (no emulators attached — fallback per decision D6); `npx expo-doctor` 20/20.
+
+**Issues / Blockers:**
+
+- No Android/iOS emulator or simulator attached during verification — bundle-compilation fallback used per planning decision D6; real-device rendering still to be confirmed before Part B.
+
+**Decisions Made:**
+
+- See planning package `specs/2026-12-03-stage-0-project-foundation/requirements.md` (D1, D6).
+
+**Git Commit:**
+
+- `chore(0.1):` (this commit)
 
 ### Phase Entry Template
 
@@ -551,14 +595,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                |
-| -------------------- | ---------------------------- |
-| Last Completed Stage | None                         |
-| Last Completed Phase | None                         |
-| Current Stage        | Stage 0 — Project Foundation |
-| Current Phase        | Not Started                  |
-| Next Action          | Plan Stage 0                 |
-| Active Blockers      | None                         |
-| Last Updated         | 2026-12-02                   |
+| Item                 | Current Value                                              |
+| -------------------- | ---------------------------------------------------------- |
+| Last Completed Stage | None                                                       |
+| Last Completed Phase | 0.1 — Initialize Expo                                      |
+| Current Stage        | Stage 0 — Project Foundation                               |
+| Current Phase        | 0.2 — Configure TypeScript                                 |
+| Next Action          | Implement Phase 0.2 (plan.md Group 2) on the feature branch |
+| Active Blockers      | None                                                       |
+| Last Updated         | 2026-12-03                                                 |
 
-**Next milestone:** Complete Stage 0 — Project Foundation, verify that the Expo application runs correctly, and then proceed to Stage 1 — Design System.
+**Next milestone:** Complete the remaining Stage 0 phases (0.2–0.5) on `feature/stage-0-project-foundation`, then proceed to Stage 1 — Design System.
