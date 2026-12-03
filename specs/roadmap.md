@@ -44,6 +44,13 @@ After all screens and mock interactions are complete:
 
 # PART A — COMPLETE UI DEVELOPMENT
 
+> **Scope reduction (2026-12-03):** To keep the project achievable as a portfolio piece, the roadmap from Stage 4 onward was intentionally shrunk. Stages 0–3 are complete and unchanged. What was cut:
+>
+> - Sign-up, forgot-password, and social sign-in (email/password mock sign-in only).
+> - The entire Profile & Settings stage — the Profile tab becomes a static mock profile card with a mock sign-out action.
+> - The application **edit** screen (applications remain: list, search, filter, sort, add, view detail with timeline, update status, delete).
+> - Realtime and AI Gateway backend stages. Neon Object Storage is kept for one purpose only: profile avatar upload.
+
 ## Stage 0 — Project Foundation
 
 ### Phase 0.1 — Initialize Expo
@@ -263,98 +270,46 @@ Configure appropriate navigation behavior for:
 
 ---
 
-## Stage 4 — Authentication UI
+## Stage 4 — Authentication (Mock) and Profile Placeholder
 
-Authentication is visual and simulated at this stage.
+Authentication is visual and simulated at this stage. Sign-in only — no sign-up, forgot-password, or social sign-in.
 
 ### Phase 4.1 — Sign-in screen
 
 Implement:
 
-- Welcome illustration or graphic.
-- Email input.
-- Password input.
-- Password visibility toggle.
-- Forgot password link.
+- Welcome graphic.
+- Email input with required-field and email-format validation.
+- Password input with required-field validation and visibility toggle.
 - Sign-in button.
-- Google sign-in button.
-- Apple sign-in button.
-- Sign-up navigation.
 
-### Phase 4.2 — Sign-in validation
+### Phase 4.2 — Mock session and protected navigation
 
-Add required-field and email-format validation.
+- Development-only mock session (in-memory or simple local state).
+- Unauthenticated users are kept on the sign-in screen; sign-in grants access to the tabs.
+- Keep mock authentication isolated from future Better Auth integration (no shared shape assumptions beyond a minimal session object).
 
-Simulate successful sign-in through a development-only mock session.
+### Phase 4.3 — Static profile tab
 
-### Phase 4.3 — Sign-up screen
+- Replace the Profile tab placeholder with a static mock profile screen: avatar, name, email, and a mock sign-out action returning to sign-in.
+- No settings screens — the `settings/*` placeholder routes are removed from the route surface.
 
-Implement:
-
-- Full name.
-- Email.
-- Password.
-- Confirm password.
-- Terms acknowledgement.
-- Sign-up action.
-- Sign-in navigation.
-
-### Phase 4.4 — Sign-up validation
-
-Implement field validation and password matching.
-
-### Phase 4.5 — Forgot-password screen
-
-Implement:
-
-- Email input.
-- Submit action.
-- Simulated confirmation state.
-- Return-to-login navigation.
-
-### Phase 4.6 — Mock authentication flow
-
-Allow developers to enter the authenticated app without a real account.
-
-Keep mock authentication isolated from future Better Auth integration.
-
-**Acceptance:** Authentication screens and navigation are complete and functional without a backend.
+**Acceptance:** Sign-in with validation works, the mock session gates the tabs, and the profile tab shows a static profile with working mock sign-out — all without a backend.
 
 ---
 
 ## Stage 5 — Mock Data Foundation
 
-### Phase 5.1 — Define domain types
+### Phase 5.1 — Domain types and fixtures
 
-Implement application, company, event, and profile types.
+- Implement application, company, timeline-event, and profile types.
+- Create realistic fixtures: company records, applications covering all four statuses, timeline events associated with the relevant applications, and a profile fixture.
 
-### Phase 5.2 — Create company fixtures
+### Phase 5.2 — Repository interfaces and mock repositories
 
-Add realistic company records and logos.
-
-### Phase 5.3 — Create application fixtures
-
-Add realistic applications covering all four statuses.
-
-### Phase 5.4 — Create timeline fixtures
-
-Associate timeline events with the relevant applications.
-
-### Phase 5.5 — Create profile fixtures
-
-Add realistic user profile and preference data.
-
-### Phase 5.6 — Create repository interfaces
-
-Define application, company, and profile repository contracts.
-
-### Phase 5.7 — Implement mock repositories
-
-Implement mock CRUD methods and data retrieval.
-
-### Phase 5.8 — Add mock repository selection
-
-Ensure UI features access repositories rather than importing fixture arrays.
+- Define application, company, and profile repository contracts.
+- Implement mock CRUD methods, retrieval, and queries (search/filter/sort).
+- Ensure UI features access repositories rather than importing fixture arrays.
 
 **Acceptance:** All UI features can retrieve and update mock data through repository interfaces.
 
@@ -364,753 +319,143 @@ Ensure UI features access repositories rather than importing fixture arrays.
 
 Reference: First screen in the supplied design.
 
-### Phase 6.1 — Dashboard header
+### Phase 6.1 — Dashboard layout and metrics
 
-Implement:
+- Header: greeting, user name, avatar, notification icon.
+- Metric cards: total, applied, interview, offer counts — **derived from application records, never hardcoded**.
+- Recent applications with company logos, job titles, and status badges.
+- Add-application action connected to the add-application route.
 
-- Greeting.
-- User name.
-- Avatar.
-- Notification icon.
+### Phase 6.2 — Activity chart and data integration
 
-### Phase 6.2 — Metric cards
+- Application activity chart with seven-day and thirty-day period filters.
+- Connect all dashboard components to mock repository data; recent applications update after mutations.
 
-Implement:
+**Acceptance:** Metrics reflect actual mock application records, the chart responds to its selected period, and all navigation actions work.
 
-- Total applications.
-- Applied applications.
-- Interviews.
-- Offers.
+---
 
-### Phase 6.3 — Activity chart
+## Stage 7 — Applications and Companies Screens
 
-Implement the application activity chart.
+References: Second through sixth screens in the supplied design. Applications have no edit screen — the detail screen is read-only apart from status updates.
 
-### Phase 6.4 — Activity filters
+### Phase 7.1 — Applications list
 
-Implement:
+- Header with title, subtitle, and add action.
+- Search by job title and company.
+- Status filters: All / Applied / Interview / Offer / Rejected.
+- Sorting: Most Recent / Oldest.
+- Application cards: logo, job title, company, work arrangement, employment type, application date, status.
+- Connect search, filters, sorting, and list rendering to mock repositories.
 
-- Seven-day view.
-- Thirty-day view.
+### Phase 7.2 — Add application form
 
-### Phase 6.5 — Recent applications
+- Job title, company selector (with add-new-company action), location, work type, employment type, job URL, application date, status, notes.
+- Validate required fields, URLs, and dates; connect the form to the mock application repository.
 
-Display recent application cards with company logos, job titles, and status badges.
+### Phase 7.3 — Application detail and status update
 
-### Phase 6.6 — Add application action
+- Detail layout: logo, job title, company, status, location, salary, application date, notes, quick links.
+- Chronological timeline component with appropriate icons and states.
+- Status update interaction: the mock repository must update the application **and** append a timeline event together (atomic in the mock layer; historical events are never deleted).
 
-Connect the dashboard action to the add-application route.
+### Phase 7.4 — Delete and empty states
 
-### Phase 6.7 — Dashboard data integration
-
-Connect all dashboard components to mock repository data.
+- Delete with confirmation dialog and mock deletion.
+- Empty states: no applications, no search results, no applications for a selected status.
 
 **Acceptance:**
 
-- Metrics reflect actual mock application records.
-- Activity chart responds to its selected period.
-- Recent applications update after mutations.
-- All navigation actions work.
+The application workflow works with mock data:
 
----
+Create → List → Search → Filter → Detail → Update Status → Timeline → Delete.
 
-## Stage 7 — Applications Screens
+### Phase 7.5 — Companies list
 
-Reference: Second, third, and fourth screens in the supplied design.
+- Header with title, subtitle, and add action.
+- Search by company name.
+- Company cards/grid: logo, name, application count, last application date.
+- Empty states: no companies, no search results.
 
-### Phase 7.1 — Applications header
+### Phase 7.6 — Add and edit company
 
-Implement page title, subtitle, and add action.
+- Company form: name, website, location, notes; validation of required fields.
+- Create via the mock company repository; edit reuses the form with prefilled values.
 
-### Phase 7.2 — Search interface
+### Phase 7.7 — Company detail
 
-Implement search by job title and company.
+- Detail layout: logo, name, website, application count, interview count, about section.
+- Related applications displayed for the selected company.
+- Delete with confirmation and safe behavior for companies that have related applications.
 
-### Phase 7.3 — Status filters
-
-Implement:
-
-- All.
-- Applied.
-- Interview.
-- Offer.
-- Rejected.
-
-### Phase 7.4 — Sorting
-
-Implement:
-
-- Most Recent.
-- Oldest.
-
-Additional sorting options can be considered later.
-
-### Phase 7.5 — Application cards
-
-Display:
-
-- Company logo.
-- Job title.
-- Company name.
-- Work arrangement.
-- Employment type.
-- Application date.
-- Status.
-
-### Phase 7.6 — Applications list integration
-
-Connect search, filters, sorting, and list rendering to mock repositories.
-
-### Phase 7.7 — Add application form layout
-
-Implement:
-
-- Job title.
-- Company selector.
-- Add-new-company action.
-- Location.
-- Work type.
-- Employment type.
-- Job URL.
-- Application date.
-- Status.
-- Notes.
-
-### Phase 7.8 — Form validation
-
-Validate required fields, URLs, dates, and salary values if provided.
-
-### Phase 7.9 — Application creation
-
-Connect the form to the mock application repository.
-
-### Phase 7.10 — Application detail layout
-
-Implement:
-
-- Company logo.
-- Job title.
-- Company.
-- Status.
-- Location.
-- Salary.
-- Application date.
-- Timeline.
-- Notes.
-- Quick links.
-
-### Phase 7.11 — Timeline component
-
-Implement chronological timeline events with appropriate icons and states.
-
-### Phase 7.12 — Status update interaction
-
-Implement the status update interface.
-
-The mock repository must update the application and append a timeline event together.
-
-### Phase 7.13 — Edit application
-
-Reuse the add-application form with prefilled values.
-
-### Phase 7.14 — Delete application
-
-Implement confirmation and mock deletion.
-
-### Phase 7.15 — Application empty states
-
-Implement:
-
-- No applications.
-- No search results.
-- No applications for a selected status.
-
-**Acceptance:**
-
-The entire application workflow works with mock data:
-
-Create → List → Search → Filter → Detail → Edit → Update Status → Timeline → Delete.
-
----
-
-## Stage 8 — Companies Screens
-
-Reference: Fifth and sixth screens in the supplied design.
-
-### Phase 8.1 — Companies header
-
-Implement title, subtitle, and add action.
-
-### Phase 8.2 — Company search
-
-Implement search by company name.
-
-### Phase 8.3 — Company cards/grid
-
-Display:
-
-- Company logo.
-- Company name.
-- Application count.
-- Last application date.
-
-### Phase 8.4 — Add company form
-
-Implement:
-
-- Company name.
-- Website.
-- Location.
-- Notes.
-
-### Phase 8.5 — Company creation
-
-Connect the form to the mock company repository.
-
-### Phase 8.6 — Company detail screen
-
-Implement:
-
-- Company logo.
-- Name.
-- Website.
-- Application count.
-- Interview count.
-- Recent applications.
-- About section.
-
-### Phase 8.7 — Related applications
-
-Display applications associated with the selected company.
-
-### Phase 8.8 — Edit company
-
-Implement editable company information.
-
-### Phase 8.9 — Delete company
-
-Implement confirmation and safe behavior for companies with related applications.
-
-### Phase 8.10 — Empty states
-
-Implement empty companies and search-result states.
-
-**Acceptance:** Company creation, editing, search, details, and application relationships work with mock data.
-
----
-
-## Stage 9 — Profile and Settings
-
-Reference: Seventh screen in the supplied design.
-
-### Phase 9.1 — Profile overview
-
-Implement:
-
-- Avatar.
-- Full name.
-- Email.
-- Edit profile action.
-
-### Phase 9.2 — Account settings
-
-Implement navigation for:
-
-- Personal information.
-- Change password.
-- Notification preferences.
-
-### Phase 9.3 — Personal information screen
-
-Implement:
-
-- Full name.
-- Email display/edit behavior as appropriate.
-- Profile information.
-- Avatar interface.
-
-### Phase 9.4 — Change password screen
-
-Implement:
-
-- Current password.
-- New password.
-- Confirm password.
-- Validation.
-
-Password changes must remain simulated.
-
-### Phase 9.5 — Notification preferences
-
-Implement notification toggles and descriptions.
-
-### Phase 9.6 — App preferences
-
-Implement:
-
-- Theme.
-- Default application status.
-- Date format.
-
-### Phase 9.7 — Data management
-
-Implement:
-
-- Export applications.
-- Delete account.
-
-### Phase 9.8 — Destructive action confirmation
-
-Add confirmation dialogs for destructive actions.
-
-### Phase 9.9 — Mock profile integration
-
-Connect editable fields and preferences to mock profile state.
-
-**Acceptance:** Profile and settings screens are complete and their local interactions work.
-
----
-
-## Stage 10 — UI Integration and Mock Functionality
-
-This stage connects the previously implemented screens into one coherent prototype.
-
-### Phase 10.1 — Application consistency
-
-Verify that application data remains consistent across:
-
-- Dashboard.
-- Applications list.
-- Application details.
-- Company details.
-- Timeline.
-
-### Phase 10.2 — Company consistency
-
-Verify that company changes are reflected in related application screens.
-
-### Phase 10.3 — Dashboard calculations
-
-Verify total, applied, interview, and offer counts.
-
-### Phase 10.4 — Activity calculations
-
-Verify seven-day and thirty-day chart data.
-
-### Phase 10.5 — Search and filtering
-
-Test combinations of search, filters, and sorting.
-
-### Phase 10.6 — Navigation integration
-
-Verify all navigation paths and back actions.
-
-### Phase 10.7 — Mock persistence
-
-If local development persistence is required, implement it without changing repository contracts.
-
-### Phase 10.8 — Error and loading states
-
-Verify consistent feedback across all data-driven screens.
-
-**Acceptance:** The complete prototype works as one application rather than a collection of independent screens.
-
----
-
-## Stage 11 — UI Quality Assurance
-
-### Phase 11.1 — Visual review
-
-Compare every implemented screen against the supplied reference.
-
-### Phase 11.2 — Design consistency
-
-Verify colors, typography, spacing, card styles, icons, and component variants.
-
-### Phase 11.3 — Navigation testing
-
-Test every screen transition.
-
-### Phase 11.4 — Form testing
-
-Test valid and invalid input.
-
-### Phase 11.5 — Interaction testing
-
-Test every button, toggle, selector, modal, and action.
-
-### Phase 11.6 — Responsive testing
-
-Test different screen sizes and orientations where supported.
-
-### Phase 11.7 — Accessibility review
-
-Review touch targets, labels, contrast, and font scaling.
-
-### Phase 11.8 — TypeScript and lint checks
-
-Resolve all relevant errors.
-
-### Phase 11.9 — Regression testing
-
-Verify previously completed screens after each major change.
-
-**Acceptance: UI milestone complete.**
-
-The application must be demonstrable without a real backend.
+**Acceptance (companies):** Company creation, editing, search, details, and application relationships work with mock data.
 
 ---
 
 # PART B — NEON BACKEND DEVELOPMENT
 
-Do not begin Part B until Part A is complete.
+Do not begin Part B until Part A is complete. Part B is intentionally compact: the mock app is the product demo, the backend proves the swap works end to end. Object Storage is used solely for profile avatars; no Realtime, no AI Gateway.
 
-## Stage 12 — Neon MCP and Environment Setup
+## Stage 8 — Neon Foundation and Authentication
 
-### Phase 12.1 — Review Neon documentation
+### Phase 8.1 — Neon setup
 
-Review current documentation for:
+- Connect Neon MCP and verify the connection (account, projects, services).
+- Create or select the Neon project and region; create a development branch separate from production.
 
-- Neon MCP.
-- Neon Postgres.
-- Managed Better Auth.
-- Neon Functions.
-- Object Storage.
-- Realtime.
-- AI Gateway.
+### Phase 8.2 — Database schema and migrations
 
-### Phase 12.2 — Connect Neon MCP
+- Configure Drizzle ORM and connectivity for the Neon Functions runtime.
+- Define tables for profiles, companies, applications, and application events (foreign keys, ownership, constraints, indexes).
+- Create versioned migrations and apply them to the development branch.
+- Keep database credentials and secrets server-side; establish Zod request/response validation.
 
-Configure Neon MCP in the selected AI coding environment.
+### Phase 8.3 — Better Auth (email/password)
 
-### Phase 12.3 — Verify MCP connection
+- Enable Managed Better Auth; verify the Expo/React Native client, session transport, and secure persistence.
+- Implement registration, sign-in, sign-out, and session persistence across app restarts.
+- Replace mock authentication with real session-based route protection.
 
-Inspect the connected account and available projects.
-
-### Phase 12.4 — Create or select Neon project
-
-Choose the project and region.
-
-### Phase 12.5 — Create development branch
-
-Keep development separate from production.
-
-### Phase 12.6 — Verify available services
-
-Confirm the current availability and configuration of the required Neon services.
-
-**Acceptance:** The coding agent can safely inspect the intended Neon development environment.
+**Acceptance:** The Neon environment is operational, migrations are reproducible, and email/password authentication replaces the mock session without disturbing the UI.
 
 ---
 
-## Stage 13 — Database and Backend Foundation
+## Stage 9 — Real Data and Release
 
-### Phase 13.1 — Define database schema
+### Phase 9.1 — Backend APIs
 
-Prepare tables for:
+Implement Neon Function APIs scoped to the authenticated user:
 
-- Profiles.
-- Companies.
-- Applications.
-- Application events.
+- Companies: list, detail, create, update, delete (safe behavior when applications reference a company).
+- Applications: list, detail, create, update, delete; search, status filtering, and sorting.
+- Timeline: retrieve and create application events.
+- Dashboard: application totals and activity calculations.
+- Atomic status updates: application status change and timeline event append in one transaction.
 
-### Phase 13.2 — Configure Drizzle
+### Phase 9.2 — Swap mock repositories
 
-Configure ORM and database connectivity for the selected Neon Functions runtime.
+- Create Neon implementations of the existing repository interfaces and replace the mock repositories behind them — no UI rewrites.
+- Remove development mock authentication and the mock fixtures from the running app.
+- Verify every screen still behaves per its existing design and interaction contracts.
 
-### Phase 13.3 — Create initial migrations
+### Phase 9.3 — Profile avatar upload (Neon Object Storage)
 
-Create versioned database migrations.
+- Configure Neon Object Storage; define the bucket/resource for profile images.
+- Authorized upload: only the authenticated user can upload their own avatar (server-side authorization, secure upload operation).
+- Authorized download: avatars are accessible to their owner per storage rules; serve via URLs that do not expose credentials.
+- Integrate avatar upload into the profile tab: pick an image, upload, replace the mock avatar, and update the profile record.
+- Cleanup: deleting an avatar (or account) removes the obsolete file from storage.
 
-### Phase 13.4 — Apply development migrations
+**Acceptance:** Avatar upload and access are secure, functional, and scoped to the authenticated user.
 
-Apply migrations to the development branch.
+### Phase 9.4 — Quality gate and release builds
 
-### Phase 13.5 — Verify relationships
+- Security and cross-user testing: users cannot access another user's companies, applications, or notes.
+- Network failure behavior: offline, slow, and interrupted connections handled gracefully.
+- Full regression walk of all user journeys; TypeScript and lint clean.
+- Create iOS and Android release builds.
 
-Test foreign keys, ownership, constraints, and indexes.
-
-### Phase 13.6 — Configure Neon Functions
-
-Create a basic health-check Function.
-
-### Phase 13.7 — Configure environment variables
-
-Keep database credentials and service secrets on the server.
-
-### Phase 13.8 — Implement API validation
-
-Establish Zod request and response schemas.
-
-**Acceptance:** The backend foundation is operational and database migrations are reproducible.
-
----
-
-## Stage 14 — Better Auth Integration
-
-### Phase 14.1 — Enable Managed Better Auth
-
-Configure authentication in the Neon project.
-
-### Phase 14.2 — Verify native integration requirements
-
-Confirm the supported Expo/React Native authentication client, session transport, deep linking, and secure persistence.
-
-### Phase 14.3 — Configure email/password authentication
-
-Implement registration and sign-in.
-
-### Phase 14.4 — Implement password recovery
-
-Connect the existing forgot-password screen.
-
-### Phase 14.5 — Implement sign-out
-
-Add session termination.
-
-### Phase 14.6 — Implement session persistence
-
-Support app restarts and session expiration.
-
-### Phase 14.7 — Configure social authentication
-
-Add Google and Apple authentication if enabled for release.
-
-### Phase 14.8 — Implement protected navigation
-
-Replace mock authentication with real session-based route protection.
-
-### Phase 14.9 — Test authentication
-
-Test registration, login, logout, recovery, and invalid sessions.
-
-**Acceptance:** Authentication is fully functional without disturbing the completed UI.
-
----
-
-## Stage 15 — Backend API Implementation
-
-### Phase 15.1 — Implement profile APIs
-
-Create profile read/update endpoints.
-
-### Phase 15.2 — Implement company APIs
-
-Create:
-
-- List companies.
-- Get company details.
-- Create company.
-- Update company.
-- Delete company.
-
-### Phase 15.3 — Implement application APIs
-
-Create:
-
-- List applications.
-- Get application details.
-- Create application.
-- Update application.
-- Delete application.
-
-### Phase 15.4 — Implement search and filtering
-
-Support search, status filtering, and sorting.
-
-### Phase 15.5 — Implement timeline APIs
-
-Create and retrieve application events.
-
-### Phase 15.6 — Implement atomic status updates
-
-Update the application status and append the timeline event within one transaction.
-
-### Phase 15.7 — Implement dashboard APIs
-
-Calculate application totals and activity.
-
-### Phase 15.8 — Implement pagination
-
-Add pagination where appropriate.
-
-### Phase 15.9 — Implement authorization checks
-
-Ensure every operation is scoped to the authenticated user.
-
-**Acceptance:** All core APIs work with real Neon data.
-
----
-
-## Stage 16 — Replace Mock Repositories
-
-### Phase 16.1 — Implement Neon repositories
-
-Create implementations for the existing repository interfaces.
-
-### Phase 16.2 — Connect authentication context
-
-Attach the appropriate authenticated session to protected API requests.
-
-### Phase 16.3 — Replace application mock repository
-
-Connect applications to Neon Functions.
-
-### Phase 16.4 — Replace company mock repository
-
-Connect companies to Neon Functions.
-
-### Phase 16.5 — Replace profile mock repository
-
-Connect profile information and preferences.
-
-### Phase 16.6 — Replace dashboard mock data
-
-Connect dashboard calculations to real backend data.
-
-### Phase 16.7 — Remove development mock authentication
-
-Use real Better Auth sessions.
-
-### Phase 16.8 — Verify UI behavior
-
-Confirm that the existing screens work without UI rewrites.
-
-**Acceptance:** All core screens use real data while preserving their existing design and interaction contracts.
-
----
-
-## Stage 17 — Neon Object Storage
-
-### Phase 17.1 — Define storage requirements
-
-Decide which files require persistent storage.
-
-### Phase 17.2 — Configure Object Storage
-
-Set up the required storage resources.
-
-### Phase 17.3 — Implement authorized upload
-
-Create secure upload operations.
-
-### Phase 17.4 — Implement authorized download
-
-Ensure private files are accessible only to their owners.
-
-### Phase 17.5 — Integrate profile avatars
-
-Replace mock avatar handling.
-
-### Phase 17.6 — Add cleanup behavior
-
-Remove obsolete files when appropriate.
-
-**Acceptance:** File uploads and access are secure and functional.
-
----
-
-## Stage 18 — Neon Realtime
-
-### Phase 18.1 — Define realtime use cases
-
-Identify screens that genuinely benefit from live updates.
-
-### Phase 18.2 — Verify current Neon Realtime capabilities
-
-Check query subscription support, client compatibility, authentication, and operational limits.
-
-### Phase 18.3 — Implement a test subscription
-
-Test live SQL query updates.
-
-### Phase 18.4 — Integrate relevant screens
-
-Add subscriptions only where they provide measurable value.
-
-### Phase 18.5 — Add reconnect behavior
-
-Handle disconnections and stale data.
-
-**Acceptance:** Realtime updates work without breaking normal API/cache behavior.
-
----
-
-## Stage 19 — Neon AI Gateway
-
-AI is an optional product enhancement, not an MVP requirement.
-
-### Phase 19.1 — Select one AI use case
-
-Choose a feature that solves a genuine user problem.
-
-### Phase 19.2 — Define AI request contracts
-
-Define inputs, outputs, validation, and error handling.
-
-### Phase 19.3 — Configure AI Gateway
-
-Enable the required Neon AI Gateway configuration.
-
-### Phase 19.4 — Implement server-side model calls
-
-Call the model through a Neon Function.
-
-### Phase 19.5 — Add usage controls
-
-Implement rate limits, request limits, and cost controls.
-
-### Phase 19.6 — Integrate the mobile UI
-
-Connect the approved AI feature.
-
-**Acceptance:** AI features work securely without exposing provider credentials.
-
----
-
-## Stage 20 — Production Readiness
-
-### Phase 20.1 — Security audit
-
-Review authentication, authorization, database access, storage access, and secrets.
-
-### Phase 20.2 — Cross-user testing
-
-Verify users cannot access another user's companies, applications, notes, or files.
-
-### Phase 20.3 — Database integrity testing
-
-Verify constraints, transactions, migrations, and data consistency.
-
-### Phase 20.4 — Performance review
-
-Review API latency, database queries, pagination, and mobile rendering.
-
-### Phase 20.5 — Network failure testing
-
-Test offline, slow, and interrupted connections.
-
-### Phase 20.6 — Production environment setup
-
-Separate development and production configuration.
-
-### Phase 20.7 — Release builds
-
-Create iOS and Android release builds.
-
-### Phase 20.8 — Final regression testing
-
-Verify all major user journeys.
-
-### Phase 20.9 — Store preparation
-
-Prepare screenshots, metadata, privacy disclosures, and account deletion requirements.
-
-### Phase 20.10 — Release
-
-Prepare and publish the production release.
-
-**Acceptance:** The application is ready for public launch.
+**Acceptance:** All core screens use real Neon data while preserving the completed design, and the app is buildable for release.
 
 ---
 
@@ -1131,58 +476,41 @@ Every implementation phase must satisfy the following:
 # 4. Final Development Sequence
 
 ```text
-PART A — UI FIRST
+PART A — UI FIRST (Stages 0–7)
 
-Expo Foundation
+Expo Foundation          ✅ Stage 0
     |
-Design System
+Design System            ✅ Stage 1
     |
-Shared Components
+Shared Components        ✅ Stage 2
     |
-Navigation
+Navigation & App Shell   ✅ Stage 3
     |
-Authentication UI
+Auth (Mock) + Profile Placeholder  — Stage 4
     |
-Mock Data Architecture
+Mock Data Architecture   — Stage 5
     |
-Dashboard
+Dashboard                — Stage 6
     |
-Applications
-    |
-Companies
-    |
-Profile & Settings
-    |
-Mock Functionality
-    |
-UI Quality Assurance
+Applications             — Stage 7
     |
     v
 COMPLETE UI PROTOTYPE
 
-PART B — BACKEND
+PART B — BACKEND (Stages 8–9)
 
-Neon MCP
+Neon Setup, Schema & Migrations  — Stage 8
     |
-Neon Project & Branch
+Better Auth (Email/Password)     — Stage 8
     |
-Database & Migrations
+Backend APIs                     — Stage 9
     |
-Better Auth
+Swap Mock Repositories           — Stage 9
     |
-Neon Functions
+Quality Gate & Release Builds    — Stage 9
     |
-Real API Repositories
-    |
-Object Storage
-    |
-Realtime
-    |
-AI Gateway (if required)
-    |
-Security & Testing
-    |
-Production Release
+    v
+RELEASE-READY PORTFOLIO APP
 ```
 
 The UI milestone is a hard boundary: do not start Part B early just because individual screens are ready.
