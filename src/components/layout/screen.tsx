@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { colors, padding } from "@/theme";
+import { colors, padding, space } from "@/theme";
 
 type ScreenProps = {
   /** Render children in a ScrollView (content grows beyond the viewport). */
@@ -44,9 +44,13 @@ export function Screen({
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
 
+  // The system insets alone leave content cramped: flush under the status
+  // bar and (on devices whose window stops above the nav area, where the
+  // bottom inset reads 0) flush against the tab bar. So the screen always
+  // adds one `space.lg` of its own beyond the insets.
   const insetsStyle: StyleProp<ViewStyle> = {
-    paddingTop: insets.top,
-    paddingBottom: insets.bottom,
+    paddingTop: insets.top + space.lg,
+    paddingBottom: insets.bottom + space.lg,
   };
 
   if (keyboardAvoiding) {
