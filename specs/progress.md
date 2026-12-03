@@ -95,13 +95,13 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-1-design-system/`)
-- Implementation: In Progress — Phases 1.1–1.3 complete
-- Verification: Phases 1.1–1.3 verified (see §6); remaining phases pending
+- Implementation: In Progress — Phases 1.1–1.4 complete
+- Verification: Phases 1.1–1.4 verified (see §6); remaining phases pending
 - Completed date: —
 
 **Notes:**
 
-- Define colors, typography, spacing, borders, radii, and shadows. _(Colors 1.1; typography 1.2; spacing/sizing 1.3 — 4pt scale, radii, control heights, icon sizes, paddings in `src/theme/spacing.ts`.)_
+- Define colors, typography, spacing, borders, radii, and shadows. _(Colors 1.1; typography 1.2; spacing/sizing 1.3; shadows 1.4 — `card`/`floating`/`overlay` elevations in `src/theme/shadows.ts`, each with iOS props + Android `elevation`.)_
 - Establish reusable theme tokens.
 - Support the intended light visual design. _(Done for colors: light-only palette per decision D2.)_
 
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                   |
-| ----------------- | ------------------------------------------------------- |
-| Current Stage     | Stage 1 — Design System                                 |
-| Current Phase     | Phase 1.3 — Define spacing and sizing (completed)       |
-| Phase Objective   | One spacing/sizing vocabulary for all future components |
-| Phase Status      | Completed                                               |
-| Started Date      | 2026-12-03                                              |
-| Target Completion | 2026-12-03                                              |
-| Completed Date    | 2026-12-03                                              |
+| Field             | Value                                                 |
+| ----------------- | ----------------------------------------------------- |
+| Current Stage     | Stage 1 — Design System                               |
+| Current Phase     | Phase 1.4 — Define shadows and elevations (completed) |
+| Phase Objective   | Consistent card and floating-element elevation        |
+| Phase Status      | Completed                                             |
+| Started Date      | 2026-12-03                                            |
+| Target Completion | 2026-12-03                                            |
+| Completed Date    | 2026-12-03                                            |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,49 @@ Phase 1.1 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 1.4 — Define shadows and elevations
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Consistent card and floating-element elevation.
+
+**Implemented:**
+
+- Created `src/theme/shadows.ts` with three `ViewStyle`-compatible elevation tiers, each carrying iOS shadow props plus the Android `elevation` counterpart:
+  - `card` — barely-there lift (opacity 0.06, blur 8, y-offset 2, elevation 2): metric/application cards, inputs. The reference separates cards by background contrast first, shadow second — deliberately softer than default Material elevations.
+  - `floating` — header widgets, FAB, dropdowns (opacity 0.1, blur 12, y-offset 4, elevation 6).
+  - `overlay` — modals and bottom sheets (upward offset, opacity 0.16, blur 20, elevation 12).
+- Shadow color pulled from the `text.primary` near-black (`#1A1A2E`) rather than pure black — matches the reference's soft gray shadows.
+- Fixed the file's doc-comment to import `ViewStyle` from `react-native` (not `expo-router`, as originally drafted).
+
+**Files Created:**
+
+- `src/theme/shadows.ts`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck` (the `ViewStyle` typing is checked by tsc).
+- Lint: Pass — `npm run lint`.
+- Format: Pass — `npm run format:check`.
+- Manual QA: App boots — root page HTTP 200, Android entry bundle compiles, no errors.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Three tiers (card/floating/overlay) rather than a numeric ladder — Stage 2 components pick by role, and the tiers match the reference's visible elevation steps.
+
+**Git Commit:**
+
+- `feat(1.4):` (this commit)
 
 #### 1.3 — Define spacing and sizing
 
@@ -900,10 +943,10 @@ Update this section after each stage review.
 | Item                 | Current Value                                               |
 | -------------------- | ----------------------------------------------------------- |
 | Last Completed Stage | Stage 0 — Project Foundation                                |
-| Last Completed Phase | 1.3 — Define spacing and sizing                             |
+| Last Completed Phase | 1.4 — Define shadows and elevations                         |
 | Current Stage        | Stage 1 — Design System                                     |
-| Current Phase        | 1.4 — Define shadows and elevations                         |
-| Next Action          | Implement Phase 1.4 (plan.md Group 4) on the feature branch |
+| Current Phase        | 1.5 — Create theme configuration                            |
+| Next Action          | Implement Phase 1.5 (plan.md Group 5) on the feature branch |
 | Active Blockers      | None                                                        |
 | Last Updated         | 2026-12-03                                                  |
 
