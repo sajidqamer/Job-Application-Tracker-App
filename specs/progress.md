@@ -1,0 +1,564 @@
+# Project Progress Tracker
+
+> **Purpose:** Track implementation progress, completed work, technical decisions, blockers, and verification results for the Job Application Tracker.
+>
+> **Project workflow:** Plan Stage → Plan Phase → Implement Phase → Verify Phase → Commit → Stage Review.
+>
+> **Important:** Keep this file updated after every completed phase. Do not mark work as complete unless its acceptance criteria have been verified.
+
+---
+
+## 1. Project Status
+
+| Item                | Status                            |
+| ------------------- | --------------------------------- |
+| Project             | Job Application Tracker           |
+| Platform            | React Native (Expo)               |
+| Current Part        | Part A — UI-First Development     |
+| Current Stage       | Stage 0 — Project Foundation      |
+| Overall Status      | Not Started                       |
+| Backend Integration | Not Started                       |
+| Backend Platform    | Neon                              |
+| Authentication      | Neon Managed Better Auth (Part B) |
+
+### Status Definitions
+
+- `Not Started` — Work has not begun.
+- `Planning` — Requirements, dependencies, and implementation approach are being reviewed.
+- `In Progress` — Implementation is underway.
+- `Blocked` — Work cannot continue due to an unresolved issue.
+- `Review` — Implementation is complete and awaiting verification.
+- `Completed` — Acceptance criteria have been verified.
+- `Deferred` — Intentionally postponed to a later stage.
+
+---
+
+## 2. Development Rules
+
+The AI coding agent must follow these rules throughout development:
+
+1. Read `mission.md`, `tech-stack.md`, and `roadmap.md` before starting a new stage or phase.
+2. Plan the entire stage before implementing its phases.
+3. Implement one logical phase at a time.
+4. Do not implement future phases unless explicitly requested.
+5. Do not mark a phase complete without running its relevant checks.
+6. Preserve existing working functionality when modifying code.
+7. Reuse existing components, hooks, utilities, and patterns instead of creating duplicates.
+8. Keep TypeScript strict and avoid unnecessary `any` types.
+9. Follow the established design system and UI references.
+10. Do not introduce backend integration during Part A.
+11. Keep mock data and repository implementations separate from UI components.
+12. Update this file after completing each phase.
+13. Record important technical decisions instead of silently changing architecture.
+14. Ask for clarification when requirements conflict with the project specifications.
+
+---
+
+## 3. Part A — UI-First Development
+
+**Goal:** Complete the entire mobile application UI and its interactions using realistic mock data before beginning backend integration.
+
+| Stage | Description               | Status      |
+| ----- | ------------------------- | ----------- |
+| 0     | Project Foundation        | Not Started |
+| 1     | Design System             | Not Started |
+| 2     | Shared UI Components      | Not Started |
+| 3     | Navigation & App Shell    | Not Started |
+| 4     | Authentication UI (Mock)  | Not Started |
+| 5     | Domain Models & Mock Data | Not Started |
+| 6     | Dashboard                 | Not Started |
+| 7     | Applications Management   | Not Started |
+| 8     | Companies Management      | Not Started |
+| 9     | Profile & Settings        | Not Started |
+| 10    | UI Integration            | Not Started |
+| 11    | UI QA & Completion Review | Not Started |
+
+### Stage Completion Log
+
+#### Stage 0 — Project Foundation
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Initialize and configure the Expo project.
+- Configure TypeScript, aliases, linting, and formatting.
+- Establish the agreed project folder structure.
+- Confirm the project runs successfully.
+
+#### Stage 1 — Design System
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Define colors, typography, spacing, borders, radii, and shadows.
+- Establish reusable theme tokens.
+- Support the intended light visual design.
+
+#### Stage 2 — Shared UI Components
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Build reusable buttons, inputs, cards, badges, avatars, toggles, modals, and other required UI primitives.
+- Include loading, empty, error, and confirmation states.
+- Verify components across relevant screen sizes.
+
+#### Stage 3 — Navigation & App Shell
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Configure Expo Router.
+- Implement authentication and main application route groups.
+- Build tab navigation and shared layouts.
+- Verify navigation and screen transitions.
+
+#### Stage 4 — Authentication UI (Mock)
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Implement sign-in, sign-up, and forgot-password screens.
+- Add form validation.
+- Simulate authentication without connecting a real authentication provider.
+- Verify protected navigation using mock session state.
+
+#### Stage 5 — Domain Models & Mock Data
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Define typed domain models.
+- Create realistic mock fixtures.
+- Define repository interfaces.
+- Implement mock repositories for applications, companies, profile, and timeline.
+- Verify CRUD operations and data relationships.
+
+#### Stage 6 — Dashboard
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Implement dashboard layout and widgets.
+- Calculate statistics from mock application data.
+- Implement recent applications and activity visualization.
+- Verify dashboard updates when application data changes.
+
+#### Stage 7 — Applications Management
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Applications listing.
+- Search, filters, and sorting.
+- Add application form.
+- Application detail and timeline.
+- Edit and delete application.
+- Status updates and timeline event creation.
+- Verify all application interactions.
+
+#### Stage 8 — Companies Management
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Companies listing and search.
+- Add and edit company.
+- Company detail.
+- Related applications.
+- Delete confirmation.
+- Verify company/application relationships.
+
+#### Stage 9 — Profile & Settings
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Profile screen.
+- Personal information.
+- Change password UI.
+- Notification preferences.
+- Application preferences.
+- Data management and export UI.
+- Verify settings interactions using mock state.
+
+#### Stage 10 — UI Integration
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Connect screens to mock repositories.
+- Verify dashboard calculations.
+- Verify navigation and data consistency.
+- Verify search, filtering, sorting, and CRUD flows.
+- Verify loading, empty, and error states.
+
+#### Stage 11 — UI QA & Completion Review
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Compare screens with the supplied UI references.
+- Review visual consistency and responsive layouts.
+- Test all navigation and interactions.
+- Run TypeScript, lint, and relevant tests.
+- Fix regressions and UI inconsistencies.
+
+**Part A completion gate:**
+
+The complete mobile application prototype must be usable with mock data before Part B begins. No Neon database, real authentication, or backend integration should be introduced before this gate is passed.
+
+---
+
+## 4. Part B — Neon Backend Integration
+
+**Goal:** Replace mock implementations with real Neon-backed services while preserving the completed UI.
+
+| Stage | Description                    | Status      |
+| ----- | ------------------------------ | ----------- |
+| 12    | Neon Setup & MCP               | Not Started |
+| 13    | Database & Backend Foundation  | Not Started |
+| 14    | Authentication Integration     | Not Started |
+| 15    | Backend APIs & Business Logic  | Not Started |
+| 16    | Replace Mock Repositories      | Not Started |
+| 17    | Object Storage                 | Not Started |
+| 18    | Realtime (If Required)         | Not Started |
+| 19    | AI Gateway (Optional)          | Deferred    |
+| 20    | Production Readiness & Release | Not Started |
+
+### Stage Completion Log
+
+#### Stage 12 — Neon Setup & MCP
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 13 — Database & Backend Foundation
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 14 — Authentication Integration
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 15 — Backend APIs & Business Logic
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 16 — Replace Mock Repositories
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 17 — Object Storage
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 18 — Realtime
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 19 — AI Gateway
+
+- Status: Deferred
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 20 — Production Readiness & Release
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+---
+
+## 5. Current Phase Tracker
+
+Use this section to identify the exact phase currently being implemented.
+
+| Field             | Value       |
+| ----------------- | ----------- |
+| Current Stage     | Stage 0     |
+| Current Phase     | Not Started |
+| Phase Objective   | Not Defined |
+| Phase Status      | Not Started |
+| Started Date      | —           |
+| Target Completion | —           |
+| Completed Date    | —           |
+
+### Current Phase Tasks
+
+- [ ] Review phase requirements.
+- [ ] Inspect existing project structure.
+- [ ] Identify files and components to create or modify.
+- [ ] Identify dependencies and potential risks.
+- [ ] Approve implementation plan.
+- [ ] Implement the phase.
+- [ ] Run relevant checks and tests.
+- [ ] Review visual and functional results.
+- [ ] Update progress tracker.
+- [ ] Commit verified changes.
+
+---
+
+## 6. Phase Implementation History
+
+Append a new entry whenever a phase is completed.
+
+### Phase Entry Template
+
+#### [Stage Number].[Phase Number] — [Phase Name]
+
+- Status: Not Started
+- Started: —
+- Completed: —
+- Objective: —
+
+**Implemented:**
+
+- —
+
+**Files Created:**
+
+- —
+
+**Files Modified:**
+
+- —
+
+**Verification:**
+
+- TypeScript: Not Run
+- Lint: Not Run
+- Tests: Not Run
+- Manual QA: Not Run
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- None
+
+**Git Commit:**
+
+- —
+
+---
+
+## 7. Technical Decisions Log
+
+Record decisions that affect architecture, dependencies, data flow, or future implementation.
+
+| Date       | Decision                                            | Reason                                                                   | Impact     |
+| ---------- | --------------------------------------------------- | ------------------------------------------------------------------------ | ---------- |
+| 2026-12-02 | Use Neon as the backend platform                    | Selected platform for database and backend services                      | Part B     |
+| 2026-12-02 | Use mock repositories during UI development         | Complete UI independently of backend readiness                           | Part A     |
+| 2026-12-02 | Separate repository interfaces from implementations | Allow mock-to-Neon replacement without rewriting screens                 | Part A & B |
+| 2026-12-02 | Use Neon MCP during backend development             | Allow the coding agent to inspect and work with supported Neon resources | Part B     |
+
+Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
+
+---
+
+## 8. Blockers & Known Issues
+
+| Date | Issue                   | Impact | Status | Resolution |
+| ---- | ----------------------- | ------ | ------ | ---------- |
+| —    | None currently recorded | —      | —      | —          |
+
+Use this section to track:
+
+- Technical blockers.
+- Dependency or compatibility problems.
+- Unresolved design questions.
+- Failed tests.
+- Backend service limitations.
+- Decisions requiring user approval.
+
+---
+
+## 9. Quality & Verification Checklist
+
+Update this checklist as the project progresses.
+
+### Code Quality
+
+- [ ] TypeScript strict checks pass.
+- [ ] ESLint passes.
+- [ ] Formatting is consistent.
+- [ ] No unnecessary `any` types.
+- [ ] No duplicated components or business logic.
+- [ ] No unused dependencies or dead code.
+
+### UI Quality
+
+- [ ] Consistent design tokens.
+- [ ] Consistent typography and spacing.
+- [ ] Consistent cards, inputs, buttons, and status badges.
+- [ ] Correct screen layouts and navigation.
+- [ ] Loading, empty, error, and success states.
+- [ ] Appropriate keyboard handling and accessibility.
+- [ ] UI matches the supplied reference designs.
+
+### Functional Quality
+
+- [ ] Forms validate correctly.
+- [ ] Search works.
+- [ ] Filters work.
+- [ ] Sorting works.
+- [ ] Create, read, update, and delete operations work.
+- [ ] Dashboard calculations are correct.
+- [ ] Timeline events are preserved.
+- [ ] Application/company relationships are correct.
+- [ ] Navigation works without unexpected resets.
+
+### Backend Quality (Part B)
+
+- [ ] Authentication is securely integrated.
+- [ ] Protected data is scoped to the authenticated user.
+- [ ] Database relationships and constraints are correct.
+- [ ] Server-side validation is implemented.
+- [ ] API authorization is verified.
+- [ ] Mock repositories are replaced without UI rewrites.
+- [ ] Secrets are not exposed in the mobile app.
+- [ ] Network and error handling are tested.
+
+---
+
+## 10. Instructions for the AI Coding Agent
+
+At the beginning of each new phase:
+
+1. Read all three project specification files.
+2. Read this progress tracker.
+3. Identify the current stage and phase.
+4. Inspect the existing codebase before proposing changes.
+5. Plan the requested phase and identify dependencies.
+6. Do not assume that an incomplete feature is already implemented.
+
+After completing a phase:
+
+1. Run all relevant verification commands.
+2. Report what was implemented and which files changed.
+3. Report tests and checks that passed or failed.
+4. Identify unresolved issues.
+5. Update the relevant stage status and phase history.
+6. Update the current phase tracker.
+7. Record any significant architectural decisions.
+8. Never mark unverified work as completed.
+
+**Important implementation boundary:**
+
+During Part A, use mock data and mock repositories exclusively. Do not connect Neon, configure real authentication, create production database schemas, or introduce backend dependencies unless explicitly approved.
+
+During Part B, preserve the UI and replace mock implementations through the repository layer wherever possible.
+
+---
+
+## 11. Latest Project Summary
+
+Update this section after each stage review.
+
+| Item                 | Current Value                |
+| -------------------- | ---------------------------- |
+| Last Completed Stage | None                         |
+| Last Completed Phase | None                         |
+| Current Stage        | Stage 0 — Project Foundation |
+| Current Phase        | Not Started                  |
+| Next Action          | Plan Stage 0                 |
+| Active Blockers      | None                         |
+| Last Updated         | 2026-12-02                   |
+
+**Next milestone:** Complete Stage 0 — Project Foundation, verify that the Expo application runs correctly, and then proceed to Stage 1 — Design System.
