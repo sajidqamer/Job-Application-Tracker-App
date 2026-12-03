@@ -1,9 +1,10 @@
-import { Tabs } from "expo-router";
+import { Redirect, Tabs } from "expo-router";
 import { Building2, FileText, Home, User } from "lucide-react-native";
 import { ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { colors, controlHeight, iconSize, typography } from "@/theme";
+import { useMockSession } from "@/features/auth";
 
 /**
  * Bottom tab navigator for the main application route group (Stage 3).
@@ -15,6 +16,13 @@ import { colors, controlHeight, iconSize, typography } from "@/theme";
  */
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const { session } = useMockSession();
+
+  // Phase 4.2 — the tab group is protected: signed-out users are kept on
+  // sign-in, whatever tab route they try to reach (deep links included).
+  if (!session) {
+    return <Redirect href="/sign-in" />;
+  }
 
   const tabBarStyle: ViewStyle = {
     backgroundColor: colors.tabBar.background,
