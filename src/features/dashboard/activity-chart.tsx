@@ -99,10 +99,13 @@ export function ActivityChart({ applications }: { applications: Application[] })
   // view every bar keeps its weekday label.
   const bars = series.map((bucket, index) => {
     const bar = toBar(bucket, period);
-    if (period === "7d" || index % 3 === 0) {
-      return { ...bar, label: index === 0 ? bar.label : dayNumberOf(bucket.date) };
+    if (period === "30d") {
+      if (index % 3 === 0) {
+        return { ...bar, label: index === 0 ? bar.label : dayNumberOf(bucket.date) };
+      }
+      return { ...bar, label: "" };
     }
-    return { ...bar, label: "" };
+    return bar;
   });
 
   return (
@@ -142,7 +145,7 @@ export function ActivityChart({ applications }: { applications: Application[] })
       {isEmpty ? (
         <EmptyWindow period={period} />
       ) : (
-        <View onLayout={onChartLayout}>
+        <View style={styles.chartArea} onLayout={onChartLayout}>
           {chartWidth > 0 && (
             <BarChart
               width={chartWidth}
@@ -179,6 +182,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface.default,
     borderRadius: radii.lg,
     padding: space.lg,
+  },
+  // Clip the plot area so rules/axis/bars can never paint outside the card,
+  // whatever the chart library computes internally.
+  chartArea: {
+    overflow: "hidden",
   },
   headerRow: {
     flexDirection: "row",
