@@ -146,10 +146,12 @@ export function ActivityChart({ applications }: { applications: Application[] })
           {chartWidth > 0 && (
             <BarChart
               width={chartWidth}
+              parentWidth={chartWidth}
+              // Auto-fit: bar width/spacing are computed from the measured
+              // width so bars, x labels, and the horizontal rules all end
+              // inside the card instead of overflowing it.
+              adjustToWidth
               data={bars}
-              barWidth={period === "7d" ? 16 : 8}
-              spacing={period === "7d" ? 22 : 5}
-              initialSpacing={space.sm}
               roundedTop
               barBorderRadius={4}
               isAnimated={false}
