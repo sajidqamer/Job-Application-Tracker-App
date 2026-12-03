@@ -1,11 +1,20 @@
 /**
- * Path-alias verification module for Stage 0 (roadmap Phase 0.2).
+ * Shared TypeScript domain models — Stage 5, roadmap Phase 5.1
+ * (tech-stack.md §6). Replaces the Stage 0 path-alias placeholder.
  *
- * Imported via `@/types` from `src/app/index.tsx` to prove that the
- * `@/*` → `./src/*` mapping in `tsconfig.json` resolves under strict
- * TypeScript.
- *
- * Real domain types (Application, Company, ApplicationEvent, UserProfile)
- * are defined in Stage 5 — see specs/roadmap.md Phase 5.1.
- * Remove this placeholder at that point.
+ * UI consumes these types; the concrete shapes must stay compatible with
+ * the Part B database schema introductions.
  */
+export type {
+  ApplicationStatus,
+  WorkType,
+  EmploymentType,
+  Application,
+  CreateApplicationInput,
+  UpdateApplicationInput,
+  ApplicationSortOrder,
+  ApplicationStatusFilter,
+} from "./application";
+export type { Company, CreateCompanyInput, UpdateCompanyInput } from "./company";
+export type { ApplicationEvent, CreateApplicationEventInput } from "./application-event";
+export type { UserProfile } from "./profile";

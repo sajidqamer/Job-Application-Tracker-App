@@ -9,7 +9,8 @@ import { StyleSheet, Text, View } from "react-native";
 import type { ReactNode } from "react";
 import { colors, space, typography } from "@/theme";
 import { Card } from "@/components/ui/card";
-import { StatusBadge, type ApplicationStatus } from "@/components/ui/status-badge";
+import { StatusBadge } from "@/components/ui/status-badge";
+import type { ApplicationStatus } from "@/types";
 
 export type ApplicationCardProps = {
   /** Company logo node (image or initials fallback — assets arrive in Stage 5). */
