@@ -116,7 +116,6 @@ const styles = StyleSheet.create({
     gap: space.sm,
   },
   cell: {
-    flexGrow: 1,
     flexBasis: "45%",
   },
   logoText: {
