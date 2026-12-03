@@ -59,6 +59,23 @@ export const colors = {
   },
 
   /**
+   * Destructive-action family — distinct from the `status.rejected`
+   * badge tint: deeper red for fills/text on white, used by the
+   * destructive button, error feedback, and delete actions
+   * (Stage 2 decision D7).
+   */
+  destructive: {
+    /** Destructive button fill. */
+    default: "#DC2626",
+    /** Pressed state of destructive fills. */
+    pressed: "#B91C1C",
+    /** Soft red tint for error surfaces. */
+    light: "#FDE8E8",
+    /** Deep red text/icons on light surfaces. */
+    text: "#B91C1C",
+  },
+
+  /**
    * Semantic application-status colors, each as a tinted badge:
    * background + text pair, matching the reference badges.
    */

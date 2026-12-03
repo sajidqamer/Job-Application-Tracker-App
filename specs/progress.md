@@ -107,17 +107,17 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 2 — Shared UI Components
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
+- Status: In Progress
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
+- Implementation: In Progress — icon setup (Group 0) complete
+- Verification: Group 0 verified (see §6); phases 2.1–2.6 pending
 - Completed date: —
 
 **Notes:**
 
 - Build reusable buttons, inputs, cards, badges, avatars, toggles, modals, and other required UI primitives.
 - Include loading, empty, error, and confirmation states.
-- Verify components across relevant screen sizes.
+- Verify components across relevant screen sizes. _(Verification vehicle: dev-only showcase route `(dev)/components` per decision D2.)_
 
 #### Stage 3 — Navigation & App Shell
 
@@ -367,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                 |
-| ----------------- | ----------------------------------------------------- |
-| Current Stage     | Stage 1 — Stage closeout (plan.md Group 6)            |
-| Current Phase     | Stage 1 closeout (completed)                          |
-| Phase Objective   | Run the full validation.md gate and close out Stage 1 |
-| Phase Status      | Completed                                             |
-| Started Date      | 2026-12-03                                            |
-| Target Completion | 2026-12-03                                            |
-| Completed Date    | 2026-12-03                                            |
+| Field             | Value                                           |
+| ----------------- | ----------------------------------------------- |
+| Current Stage     | Stage 2 — Shared UI Components                  |
+| Current Phase     | Icon library setup (plan.md Group 0, completed) |
+| Phase Objective   | Lucide + SVG installed; destructive token added |
+| Phase Status      | Completed                                       |
+| Started Date      | 2026-12-03                                      |
+| Target Completion | 2026-12-03                                      |
+| Completed Date    | 2026-12-03                                      |
 
 ### Current Phase Tasks
 
-Stage 1 closeout checklist (all verified):
+Icon setup checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -397,6 +397,45 @@ Stage 1 closeout checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### Stage 2 — Icon library setup (plan.md Group 0)
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Lucide icons available; destructive token added; app boots with SVG in the graph.
+
+**Implemented:**
+
+- Installed `lucide-react-native@^1.86.0` + `react-native-svg@15.16.0` via `npx expo install` (user-confirmed decision D1).
+- Added the `colors.destructive` group (`{ default, pressed, light, text }`) to `src/theme/colors.ts` — the Stage 1 token amendment (decision D7), distinct from the `status.rejected` badge tint.
+
+**Files Created:**
+
+- None
+
+**Files Modified:**
+
+- `package.json`, `package-lock.json` (Lucide packages)
+- `src/theme/colors.ts` (destructive group)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- `expo-doctor`: 20/20 with the new packages.
+- Manual QA: App boots — web render + Android bundle compile with SVG in the graph, no errors.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- None beyond D1/D7 (recorded in the planning package).
+
+**Git Commit:**
+
+- `feat(2.0):` (this commit)
 
 #### 1.5 — Create theme configuration
 
@@ -984,14 +1023,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                    |
-| -------------------- | ------------------------------------------------ |
-| Last Completed Stage | Stage 1 — Design System                          |
-| Last Completed Phase | Stage 1 closeout (plan.md Group 6)               |
-| Current Stage        | Stage 2 — Shared UI Components                   |
-| Current Phase        | Not Started                                      |
-| Next Action          | Open the Stage 1 PR, merge it, then plan Stage 2 |
-| Active Blockers      | None                                             |
-| Last Updated         | 2026-12-03                                       |
+| Item                 | Current Value                          |
+| -------------------- | -------------------------------------- |
+| Last Completed Stage | Stage 1 — Design System                |
+| Last Completed Phase | Stage 2 — Icon library setup (Group 0) |
+| Current Stage        | Stage 2 — Shared UI Components         |
+| Current Phase        | Phase 2.1 — Buttons                    |
+| Next Action          | Implement Phase 2.1 (plan.md Group 1)  |
+| Active Blockers      | None                                   |
+| Last Updated         | 2026-12-03                             |
 
-**Next milestone:** Merge the Stage 1 feature branch (all validation.md gates passed), then plan Stage 2 — Shared UI Components (buttons first, per roadmap Phase 2.1).
+**Next milestone:** Complete Stage 2 — Shared UI Components (buttons, badges, inputs, cards, shared primitives, feedback), then proceed to Stage 3 — Navigation and App Shell.
