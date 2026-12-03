@@ -36,7 +36,11 @@ function toAxisLabel(dateKey: string, period: "7d" | "30d"): string {
   });
 }
 
-/** Bucket → gifted-charts bar; zero days get a faint lavender stub. */
+/**
+ * Bucket → gifted-charts bar. Filled bars use a vertical linear gradient
+ * (lighter `primary.gradientStart` at the top down to `primary.default`);
+ * zero days get a faint flat lavender stub.
+ */
 function toBar(
   bucket: ActivityBucket,
   period: "7d" | "30d",
@@ -44,11 +48,16 @@ function toBar(
   value: number;
   label: string;
   frontColor: string;
+  showGradient?: boolean;
+  gradientColor?: string;
 } {
+  const filled = bucket.count > 0;
   return {
     value: bucket.count,
     label: toAxisLabel(bucket.date, period),
-    frontColor: bucket.count === 0 ? colors.primary.light : colors.primary.default,
+    frontColor: filled ? colors.primary.default : colors.primary.light,
+    showGradient: filled,
+    gradientColor: colors.primary.gradientStart,
   };
 }
 
@@ -116,18 +125,21 @@ export function ActivityChart({ applications }: { applications: Application[] })
       ) : (
         <BarChart
           data={bars}
-          barWidth={period === "7d" ? 16 : 7}
-          spacing={period === "7d" ? 22 : 3}
+          barWidth={period === "7d" ? 16 : 8}
+          spacing={period === "7d" ? 22 : 5}
           initialSpacing={space.sm}
           roundedTop
           barBorderRadius={4}
           isAnimated={false}
-          hideRules
-          hideYAxisText
-          yAxisThickness={0}
+          // Y axis: labeled counts + light rules, per the reference.
+          yAxisThickness={1}
+          yAxisColor={colors.border.default}
+          yAxisTextStyle={styles.yAxisLabel}
+          noOfSections={3}
+          rulesColor={colors.border.default}
+          // X axis.
           xAxisThickness={1}
           xAxisColor={colors.border.default}
-          noOfSections={3}
           xAxisLabelTextStyle={styles.xAxisLabel}
           labelsExtraHeight={space.xs}
         />
@@ -183,6 +195,10 @@ const styles = StyleSheet.create({
     color: colors.primary.default,
   },
   xAxisLabel: {
+    ...typography.caption,
+    color: colors.text.tertiary,
+  },
+  yAxisLabel: {
     ...typography.caption,
     color: colors.text.tertiary,
   },

@@ -40,6 +40,11 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
     padding: padding.cardLg,
     gap: space.xs,
+    // Left-aligned content stack (icon, value, label) per the reference;
+    // cards in a row keep equal height and their content starts at the top.
+    alignItems: "flex-start",
+    justifyContent: "flex-start",
+    alignSelf: "stretch",
     ...shadowCard,
   },
   value: {
