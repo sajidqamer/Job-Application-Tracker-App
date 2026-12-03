@@ -1,8 +1,4 @@
 import { Redirect } from "expo-router";
-
-// Path-alias proof (Stage 0, Phase 0.2): resolves `@/*` → `./src/*`.
-// Remove together with src/types/index.ts in Stage 5 when real domain types land.
-import "@/types";
 import { useMockSession } from "@/features/auth";
 
 /**

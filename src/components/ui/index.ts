@@ -5,7 +5,8 @@
  */
 export { Button, type ButtonVariant } from "./button";
 export { Icon, type IconSize } from "./icon-wrapper";
-export { StatusBadge, type ApplicationStatus } from "./status-badge";
+export { StatusBadge } from "./status-badge";
+export type { ApplicationStatus } from "@/types";
 export { TextField, type TextFieldProps } from "./text-input";
 export { PasswordInput, type PasswordInputProps } from "./password-input";
 export { SearchInput, type SearchInputProps } from "./search-input";
