@@ -141,7 +141,11 @@ export default function ApplicationDetailScreen() {
       {/* Header row: back + title, trailing destructive icon (ScreenHeader is
         not extended — composed here per plan Group 4). */}
       <View style={styles.headerRow}>
-        <ScreenHeader title={application.jobTitle} />
+        {/* flex: 1 wrapper bounds ScreenHeader's row so its flex title
+          truncates instead of pushing the delete icon off-screen. */}
+        <View style={styles.headerTitle}>
+          <ScreenHeader title={application.jobTitle} />
+        </View>
         <Button
           variant="iconButton"
           icon={Trash2}
@@ -310,6 +314,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: space.sm,
+  },
+  headerTitle: {
+    flex: 1,
   },
   stack: {
     gap: space.lg,
