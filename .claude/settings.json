@@ -57,7 +57,10 @@
       "Bash(curl -s -o /tmp/entry-android.bundle -w \"entry-android: %{http_code} %{size_download}\\\\n\" \"http://localhost:8083/node_modules/expo-router/entry.bundle?platform=android&dev=true&hot=false&lazy=false\")",
       "Bash(awk -F: '$1>1000')",
       "Bash(echo \"gates: $?\")",
-      "Bash(taskkill //PID 11136 //F)"
+      "Bash(taskkill //PID 11136 //F)",
+      "Bash(git fetch *)",
+      "Bash(git pull *)",
+      "Bash(git branch *)"
     ],
     "additionalDirectories": [
       "\\tmp"
