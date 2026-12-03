@@ -11,7 +11,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Mail } from "lucide-react-native";
+import { Lock, Mail } from "lucide-react-native";
 import { colors, radii, space, typography } from "@/theme";
 import { Screen } from "@/components/layout";
 import { Button } from "@/components/ui";
@@ -64,6 +64,7 @@ export default function SignInScreen() {
               <TextField
                 label="Email"
                 leadingIcon={Mail}
+                placeholder="you@example.com"
                 autoComplete="email"
                 keyboardType="email-address"
                 value={field.value}
@@ -79,6 +80,8 @@ export default function SignInScreen() {
             render={({ field, fieldState }) => (
               <PasswordInput
                 label="Password"
+                leadingIcon={Lock}
+                placeholder="Your password"
                 autoComplete="password"
                 value={field.value}
                 onChangeText={field.onChange}
