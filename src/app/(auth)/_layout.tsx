@@ -1,17 +1,13 @@
-import { StyleSheet, View } from "react-native";
+import { Stack } from "expo-router";
 
 /**
- * Placeholder layout for the authentication route group (Stage 0, Phase 0.4).
+ * Authentication route group (Stage 3, Phase 3.1).
  *
- * Screens for this group are added in Stage 4 — see specs/roadmap.md Stage 4.
- * Kept as a trivial view so Expo Router registers the group without crashing.
+ * Owns the Stack navigation for the auth screens. Visual content and
+ * real navigation behavior (mock session) arrive in Stage 4 — see
+ * specs/roadmap.md Stage 4. No `index.tsx` in this group: the root `/`
+ * route is owned by `src/app/index.tsx` (progress.md §7 constraint).
  */
 export default function AuthLayout() {
-  return <View style={styles.placeholder} />;
+  return <Stack screenOptions={{ headerShown: false }} />;
 }
-
-const styles = StyleSheet.create({
-  placeholder: {
-    flex: 1,
-  },
-});
