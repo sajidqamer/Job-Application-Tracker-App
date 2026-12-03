@@ -95,14 +95,14 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-1-design-system/`)
-- Implementation: In Progress — Phases 1.1–1.4 complete
-- Verification: Phases 1.1–1.4 verified (see §6); remaining phases pending
+- Implementation: In Progress — Phases 1.1–1.5 complete
+- Verification: Phases 1.1–1.5 verified (see §6); stage closeout (Group 6) pending
 - Completed date: —
 
 **Notes:**
 
-- Define colors, typography, spacing, borders, radii, and shadows. _(Colors 1.1; typography 1.2; spacing/sizing 1.3; shadows 1.4 — `card`/`floating`/`overlay` elevations in `src/theme/shadows.ts`, each with iOS props + Android `elevation`.)_
-- Establish reusable theme tokens.
+- Define colors, typography, spacing, borders, radii, and shadows. _(All four token files complete: colors 1.1, typography 1.2, spacing/sizing 1.3, shadows 1.4.)_
+- Establish reusable theme tokens. _(Done in 1.5: `src/theme/index.ts` barrel re-exports all groups plus an assembled `theme` object; acceptance grep proves no design values outside `src/theme/`.)_
 - Support the intended light visual design. _(Done for colors: light-only palette per decision D2.)_
 
 #### Stage 2 — Shared UI Components
@@ -370,8 +370,8 @@ Use this section to identify the exact phase currently being implemented.
 | Field             | Value                                                 |
 | ----------------- | ----------------------------------------------------- |
 | Current Stage     | Stage 1 — Design System                               |
-| Current Phase     | Phase 1.4 — Define shadows and elevations (completed) |
-| Phase Objective   | Consistent card and floating-element elevation        |
+| Current Phase     | Phase 1.5 — Create theme configuration (completed)    |
+| Phase Objective   | All tokens centralized behind a single @/theme import |
 | Phase Status      | Completed                                             |
 | Started Date      | 2026-12-03                                            |
 | Target Completion | 2026-12-03                                            |
@@ -397,6 +397,46 @@ Phase 1.1 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 1.5 — Create theme configuration
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: All design tokens centralized behind `@/theme`; no screen requires its own design tokens.
+
+**Implemented:**
+
+- Created `src/theme/index.ts` — the barrel re-exports `colors`, `typography` (+ `TypeScaleEntry`), `space`, `radii`, `controlHeight`, `iconSize`, `padding`, and the shadow tiers (aliased `shadowCard`/`shadowFloating`/`shadowOverlay` to avoid generic names), plus an assembled `theme` object for single-import consumers.
+- Confirmed decision D6: plain-object exports, no React context — a dark palette slots in behind the same interface later (D2).
+
+**Files Created:**
+
+- `src/theme/index.ts`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck`, plus a temporary compile-time smoke test importing every export through the barrel (removed before commit). The smoke test caught a real error on the first draft: `export {}` re-exports do not bind names into local scope for the `theme` object (TS18004), fixed by importing the groups explicitly.
+- Lint: Pass — `npm run lint`.
+- Format: Pass — `npm run format:check`.
+- Token-discipline grep: no raw hexes and no `fontSize`/`fontWeight`/`shadowColor`/`shadowOpacity` outside `src/theme/` — the Phase 1.5 acceptance holds.
+- Manual QA: App boots — root page HTTP 200, Android entry bundle compiles with the barrel in the graph, no errors.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Barrel re-exports shadow tiers under `shadow*` aliases so generic names (`card`) don't leak into consumers' namespaces.
+
+**Git Commit:**
+
+- `feat(1.5):` (this commit)
 
 #### 1.4 — Define shadows and elevations
 
@@ -943,10 +983,10 @@ Update this section after each stage review.
 | Item                 | Current Value                                               |
 | -------------------- | ----------------------------------------------------------- |
 | Last Completed Stage | Stage 0 — Project Foundation                                |
-| Last Completed Phase | 1.4 — Define shadows and elevations                         |
+| Last Completed Phase | 1.5 — Create theme configuration                            |
 | Current Stage        | Stage 1 — Design System                                     |
-| Current Phase        | 1.5 — Create theme configuration                            |
-| Next Action          | Implement Phase 1.5 (plan.md Group 5) on the feature branch |
+| Current Phase        | Stage 1 closeout (plan.md Group 6)                          |
+| Next Action          | Run Stage 1 closeout: validation.md gate, then PR to master |
 | Active Blockers      | None                                                        |
 | Last Updated         | 2026-12-03                                                  |
 
