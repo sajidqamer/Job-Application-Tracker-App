@@ -1,6 +1,216 @@
-import { PlaceholderScreen } from "@/components/layout";
+import { StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Bell, Briefcase, Calendar, Inbox, Plus, Send, Trophy } from "lucide-react-native";
 
-/** Home dashboard placeholder — real screen lands in Stage 6. */
-export default function HomeScreen() {
-  return <PlaceholderScreen title="Home" />;
+import { Screen } from "@/components/layout";
+import {
+  ApplicationCard,
+  Avatar,
+  Button,
+  EmptyState,
+  MetricCard,
+  SectionHeading,
+} from "@/components/ui";
+import { firstNameOf, getGreeting } from "@/domain/dashboard";
+import { useMockSession } from "@/features/auth";
+import { useDashboardData } from "@/features/dashboard";
+import { colors, space, typography } from "@/theme";
+import type { Application, WorkType, EmploymentType } from "@/types";
+
+/** Today, for the greeting bucket. */
+const NOW = new Date();
+
+/** Enum → display label maps (roadmap mission.md §4.3 wording). */
+const WORK_TYPE_LABELS: Record<WorkType, string> = {
+  remote: "Remote",
+  hybrid: "Hybrid",
+  onsite: "On-site",
+};
+
+const EMPLOYMENT_TYPE_LABELS: Record<EmploymentType, string> = {
+  full_time: "Full-time",
+  part_time: "Part-time",
+  contract: "Contract",
+  internship: "Internship",
+};
+
+/** ISO date → reference style ("Dec 3, 2026"). */
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
+
+/** Initials fallback for the logo slot ("Northwind Analytics" → "NA"). */
+function initialsOf(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+/** One application-list row from real records only. */
+function RecentApplicationRow({
+  application,
+  companyName,
+  onPress,
+}: {
+  application: Application;
+  companyName: string;
+  onPress: () => void;
+}) {
+  return (
+    <ApplicationCard
+      logo={<Text style={styles.logoText}>{initialsOf(companyName)}</Text>}
+      jobTitle={application.jobTitle}
+      company={companyName}
+      workType={WORK_TYPE_LABELS[application.workType]}
+      employmentType={EMPLOYMENT_TYPE_LABELS[application.employmentType]}
+      appliedAt={formatDate(application.appliedAt)}
+      status={application.status}
+      onPress={onPress}
+    />
+  );
+}
+
+/** Home dashboard — Stage 6, roadmap Phase 6.1. */
+export default function HomeScreen() {
+  const router = useRouter();
+  const session = useMockSession();
+  const { metrics, recentApplications, profile, companiesById } = useDashboardData();
+
+  // D7: greeting bucket from the clock; the first name comes from the
+  // signed-in mock session, with the profile fixture as backup.
+  const greeting = getGreeting(NOW);
+  const sessionName = session.session?.name ?? profile?.fullName ?? "";
+  const avatarInitials =
+    firstNameOf(profile?.fullName ?? sessionName).slice(0, 1) ||
+    firstNameOf(sessionName).slice(0, 1);
+
+  const navigateToDetail = (application: Application) =>
+    router.push(`/applications/${application.id}`);
+
+  return (
+    <Screen scrollable>
+      <View style={styles.stack}>
+        {/* Header row: greeting + avatar, decorative bell (D7 / requirements §2). */}
+        <View style={styles.headerRow}>
+          <View style={styles.headerText}>
+            <Text style={styles.greeting}>
+              {greeting}, {firstNameOf(sessionName) || "there"} 👋
+            </Text>
+          </View>
+          <View style={styles.headerActions}>
+            <Button variant="iconButton" icon={Bell} />
+            <Avatar initials={avatarInitials} />
+          </View>
+        </View>
+
+        {/* Metric cards — values always from computeDashboardMetrics (never literals). */}
+        <View style={styles.metricRow}>
+          <MetricCard
+            icon={Briefcase}
+            value={String(metrics.total)}
+            label="Total"
+            tint="lavender"
+            style={{ flex: 1 }}
+          />
+          <MetricCard
+            icon={Send}
+            value={String(metrics.applied)}
+            label="Applied"
+            tint="green"
+            style={{ flex: 1 }}
+          />
+          <MetricCard
+            icon={Calendar}
+            value={String(metrics.interview)}
+            label="Interviews"
+            tint="orange"
+            style={{ flex: 1 }}
+          />
+          <MetricCard
+            icon={Trophy}
+            value={String(metrics.offer)}
+            label="Offers"
+            tint="red"
+            style={{ flex: 1 }}
+          />
+        </View>
+
+        {metrics.total === 0 ? (
+          <EmptyState
+            icon={Inbox}
+            title="No applications yet"
+            body="Track your first job application to see your dashboard come to life."
+            actionLabel="Add Application"
+            onActionPress={() => router.push("/applications/add")}
+          />
+        ) : (
+          <>
+            {/* Recent applications — most recent N by appliedAt (D4). */}
+            <SectionHeading
+              title="Recent Applications"
+              actionLabel="View All"
+              onActionPress={() => router.push("/(tabs)/applications")}
+            />
+            <View style={styles.stack}>
+              {recentApplications.map((application) => (
+                <RecentApplicationRow
+                  key={application.id}
+                  application={application}
+                  companyName={companiesById[application.companyId]?.name ?? "Unknown company"}
+                  onPress={() => navigateToDetail(application)}
+                />
+              ))}
+            </View>
+          </>
+        )}
+
+        {/* Add-application action — the reference's bottom primary bar. */}
+        <Button
+          variant="primary"
+          icon={Plus}
+          label="Add Application"
+          fullWidth
+          onPress={() => router.push("/applications/add")}
+        />
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  stack: {
+    gap: space.xl,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  headerText: {
+    flex: 1,
+  },
+  greeting: {
+    ...typography.displayHeading,
+    color: colors.text.primary,
+  },
+  headerActions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: space.sm,
+  },
+  metricRow: {
+    flexDirection: "row",
+    gap: space.sm,
+  },
+  logoText: {
+    ...typography.label,
+    color: colors.primary.default,
+  },
+});
