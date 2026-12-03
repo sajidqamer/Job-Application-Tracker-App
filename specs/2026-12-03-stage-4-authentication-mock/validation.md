@@ -23,12 +23,13 @@ Merge only when every check below passes. Evidence goes in the progress.md Stage
 - [x] Branch diff does not modify: `(tabs)/{home,applications,companies}.tsx`,
       `(dev)/components.tsx`, `src/components/ui/*`, `src/theme/*` (theme additions only
       if a genuine token gap is found — record as a decision).
-- [x] Deleted routes are gone and nothing references them (grep for `sign-up`,
+- [x] Deleted routes are gone and nothing references them (grep for
       `forgot-password`, `settings/`, `applications/edit`).
 
 ## Route-surface checks
 
-- [x] `(auth)` contains only `_layout.tsx` and `sign-in.tsx`.
+- [x] `(auth)` contains `_layout.tsx`, `sign-in.tsx`, and `sign-up.tsx` (sign-up restored
+      2026-12-03, user decision — roadmap Phase 4.1b).
 - [x] `src/app/settings/` does not exist.
 - [x] `src/app/applications/edit/` does not exist.
 - [x] `(dev)/navigation.tsx` has no dead links (its route list matches the live surface).
@@ -38,6 +39,10 @@ Merge only when every check below passes. Evidence goes in the progress.md Stage
 - [x] **4.1 validation:** submitting an empty form shows required-field errors; a
       malformed email shows a format error; the password visibility toggle works.
 - [x] **4.1 success:** valid credentials sign in and land on Home.
+- [x] **4.1b sign-up validation:** empty submit shows required errors; mismatched
+      confirmation shows "Passwords do not match"; malformed email shows a format error.
+- [x] **4.1b sign-up success:** valid submit signs in with the entered name/email and
+      lands on Home; cross-links between sign-in and sign-up work.
 - [x] **4.2 gate:** fresh boot (signed out) opens sign-in, never the tabs; direct
       navigation/URL to a tab route is redirected to sign-in; after sign-in all four
       tabs work.

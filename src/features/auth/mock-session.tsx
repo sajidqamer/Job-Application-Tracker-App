@@ -24,7 +24,8 @@ export const MOCK_PROFILE = {
 
 interface MockSessionContextValue {
   session: MockSession | null;
-  signIn: () => void;
+  /** Signs in the mock user; sign-up may override the display name/email. */
+  signIn: (profile?: { name?: string; email?: string }) => void;
   signOut: () => void;
 }
 
@@ -33,9 +34,18 @@ const MockSessionContext = createContext<MockSessionContextValue | null>(null);
 export function MockSessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<MockSession | null>(null);
 
-  // The mock credentials are fixed fixtures; any valid form submit signs in
-  // the same mock user until Stage 5 repositories replace this.
-  const signIn = useCallback(() => setSession({ ...MOCK_PROFILE }), []);
+  // Any valid form submit signs the mock user in; sign-up (Phase 4.1b)
+  // passes the entered name/email through until Stage 5 repositories
+  // replace this layer.
+  const signIn = useCallback(
+    (profile?: { name?: string; email?: string }) =>
+      setSession({
+        ...MOCK_PROFILE,
+        name: profile?.name ?? MOCK_PROFILE.name,
+        email: profile?.email ?? MOCK_PROFILE.email,
+      }),
+    [],
+  );
   const signOut = useCallback(() => setSession(null), []);
 
   const value = useMemo(() => ({ session, signIn, signOut }), [session, signIn, signOut]);

@@ -3,8 +3,7 @@
  *
  * Mock sign-in: email/password with RHF + Zod validation, visibility
  * toggle, and a submit that signs in the mock session (Phase 4.2) and
- * enters the tabs. Sign-in only — sign-up / forgot-password / social
- * sign-in were cut by the roadmap scope reduction (2026-12-03).
+ * enters the tabs. Cross-linked with the mock sign-up (Phase 4.1b).
  */
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,8 +11,8 @@ import { z } from "zod";
 import { StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Lock, Mail } from "lucide-react-native";
-import { colors, radii, space, typography } from "@/theme";
-import { Screen } from "@/components/layout";
+import { colors, space, typography } from "@/theme";
+import { AuthShell } from "@/components/layout/auth-shell";
 import { Button } from "@/components/ui";
 import { TextField } from "@/components/ui/text-input";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -44,97 +43,68 @@ export default function SignInScreen() {
   });
 
   return (
-    <Screen keyboardAvoiding>
-      <View style={styles.screen}>
-        <View style={styles.hero}>
-          <View style={styles.logoBubble}>
-            <Text style={styles.logoText}>JT</Text>
-          </View>
-          <Text style={styles.title}>Welcome back</Text>
-          <Text style={styles.subtitle}>
-            Sign in to keep your job search organized and on track.
-          </Text>
-        </View>
-
-        <View style={styles.form}>
-          <Controller
-            control={control}
-            name="email"
-            render={({ field, fieldState }) => (
-              <TextField
-                label="Email"
-                leadingIcon={Mail}
-                placeholder="you@example.com"
-                autoComplete="email"
-                keyboardType="email-address"
-                value={field.value}
-                onChangeText={field.onChange}
-                onBlur={field.onBlur}
-                error={fieldState.error?.message}
-              />
-            )}
+    <AuthShell
+      title="Welcome back"
+      subtitle="Sign in to keep your job search organized and on track."
+    >
+      <Controller
+        control={control}
+        name="email"
+        render={({ field, fieldState }) => (
+          <TextField
+            label="Email"
+            leadingIcon={Mail}
+            placeholder="you@example.com"
+            autoComplete="email"
+            keyboardType="email-address"
+            value={field.value}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            error={fieldState.error?.message}
           />
-          <Controller
-            control={control}
-            name="password"
-            render={({ field, fieldState }) => (
-              <PasswordInput
-                label="Password"
-                leadingIcon={Lock}
-                placeholder="Your password"
-                autoComplete="password"
-                value={field.value}
-                onChangeText={field.onChange}
-                onBlur={field.onBlur}
-                error={fieldState.error?.message}
-              />
-            )}
+        )}
+      />
+      <Controller
+        control={control}
+        name="password"
+        render={({ field, fieldState }) => (
+          <PasswordInput
+            label="Password"
+            leadingIcon={Lock}
+            placeholder="Your password"
+            autoComplete="password"
+            value={field.value}
+            onChangeText={field.onChange}
+            onBlur={field.onBlur}
+            error={fieldState.error?.message}
           />
-          <Button
-            variant="primary"
-            fullWidth
-            label="Sign In"
-            onPress={onSubmit}
-            loading={isSubmitting}
-          />
-        </View>
+        )}
+      />
+      <Button
+        variant="primary"
+        fullWidth
+        label="Sign In"
+        onPress={onSubmit}
+        loading={isSubmitting}
+      />
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>Don&apos;t have an account?</Text>
+        <Button variant="ghost" label="Sign Up" onPress={() => router.push("/sign-up")} />
       </View>
-    </Screen>
+    </AuthShell>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    justifyContent: "center",
-  },
-  hero: {
-    alignItems: "center",
-    gap: space.sm,
-    marginBottom: space.xxl,
-  },
-  logoBubble: {
-    width: 72,
-    height: 72,
-    borderRadius: radii.xl,
-    backgroundColor: colors.primary.light,
+  footer: {
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: space.sm,
+    gap: space.xs,
+    marginTop: space.xs,
   },
-  logoText: {
-    ...typography.displayHeading,
-    color: colors.primary.default,
-  },
-  title: {
-    ...typography.pageTitle,
-    color: colors.text.primary,
-  },
-  subtitle: {
+  footerText: {
     ...typography.body,
     color: colors.text.secondary,
-    textAlign: "center",
-  },
-  form: {
-    gap: space.md,
   },
 });

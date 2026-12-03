@@ -27,7 +27,10 @@ const ROUTE_SECTIONS: {
   },
   {
     heading: "Auth (Stage 4)",
-    routes: [{ label: "Sign In", href: "/sign-in" }],
+    routes: [
+      { label: "Sign In", href: "/sign-in" },
+      { label: "Sign Up", href: "/sign-up" },
+    ],
   },
   {
     heading: "Detail (push)",

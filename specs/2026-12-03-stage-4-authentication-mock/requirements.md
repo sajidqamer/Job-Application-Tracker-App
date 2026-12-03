@@ -25,11 +25,11 @@ shrunk roadmap (scope reduction 2026-12-03):
 | Route                        | Action  | Reason                                                                                                                     |
 | ---------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `(auth)/sign-in.tsx`         | Rewrite | Becomes the real sign-in screen (was `PlaceholderScreen`)                                                                  |
-| `(auth)/sign-up.tsx`         | Delete  | Cut by scope reduction                                                                                                     |
+| `(auth)/sign-up.tsx`         | Rewrite | **Restored 2026-12-03 (user decision)** — mock sign-up mirroring the sign-in pattern (roadmap Phase 4.1b)                  |
 | `(auth)/forgot-password.tsx` | Delete  | Cut by scope reduction                                                                                                     |
 | `settings/*` (4 files + dir) | Delete  | Phase 4.3 mandates removal                                                                                                 |
 | `applications/edit/[id].tsx` | Delete  | Application edit screen cut by scope reduction (Stage 7 concern, route removed now so the surface matches the shrunk plan) |
-| `(dev)/navigation.tsx`       | Update  | Remove links to deleted routes (dev-only verification tool)                                                                |
+| `(dev)/navigation.tsx`       | Update  | Route list matches the live surface (sign-in + sign-up; deleted routes removed)                                            |
 
 ## Decisions carried in
 

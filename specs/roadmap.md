@@ -46,7 +46,8 @@ After all screens and mock interactions are complete:
 
 > **Scope reduction (2026-12-03):** To keep the project achievable as a portfolio piece, the roadmap from Stage 4 onward was intentionally shrunk. Stages 0–3 are complete and unchanged. What was cut:
 >
-> - Sign-up, forgot-password, and social sign-in (email/password mock sign-in only).
+> - Forgot-password and social sign-in (email/password mock sign-in only).
+> - ~~Sign-up~~ — **restored 2026-12-03 (user decision):** a mock sign-up screen is back in Stage 4, mirroring the sign-in pattern.
 > - The entire Profile & Settings stage — the Profile tab becomes a static mock profile card with a mock sign-out action.
 > - The application **edit** screen (applications remain: list, search, filter, sort, add, view detail with timeline, update status, delete).
 > - Realtime and AI Gateway backend stages. Neon Object Storage is kept for one purpose only: profile avatar upload.
@@ -272,7 +273,7 @@ Configure appropriate navigation behavior for:
 
 ## Stage 4 — Authentication (Mock) and Profile Placeholder
 
-Authentication is visual and simulated at this stage. Sign-in only — no sign-up, forgot-password, or social sign-in.
+Authentication is visual and simulated at this stage. Sign-in and mock sign-up only — no forgot-password or social sign-in.
 
 ### Phase 4.1 — Sign-in screen
 
@@ -282,6 +283,12 @@ Implement:
 - Email input with required-field and email-format validation.
 - Password input with required-field validation and visibility toggle.
 - Sign-in button.
+
+### Phase 4.1b — Sign-up screen (restored 2026-12-03, user decision)
+
+- Mock sign-up mirroring the sign-in pattern: name, email, password (with visibility toggle), confirm password.
+- Validation: name required, email required + format, password required, confirmation must match.
+- Submit signs in the mock session and enters the tabs; cross-links to/from sign-in.
 
 ### Phase 4.2 — Mock session and protected navigation
 
@@ -294,7 +301,7 @@ Implement:
 - Replace the Profile tab placeholder with a static mock profile screen: avatar, name, email, and a mock sign-out action returning to sign-in.
 - No settings screens — the `settings/*` placeholder routes are removed from the route surface.
 
-**Acceptance:** Sign-in with validation works, the mock session gates the tabs, and the profile tab shows a static profile with working mock sign-out — all without a backend.
+**Acceptance:** Sign-in and mock sign-up with validation work, the mock session gates the tabs, and the profile tab shows a static profile with working mock sign-out — all without a backend.
 
 ---
 
