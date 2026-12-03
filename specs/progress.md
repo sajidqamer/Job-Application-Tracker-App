@@ -79,8 +79,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-0-project-foundation/`)
-- Implementation: In Progress — Phases 0.1–0.4 complete
-- Verification: Phases 0.1–0.4 verified (see §6); remaining phases pending
+- Implementation: In Progress — Phases 0.1–0.5 complete
+- Verification: Phases 0.1–0.5 verified (see §6); stage closeout (Group 6) pending
 - Completed date: —
 
 **Notes:**
@@ -88,6 +88,7 @@ The AI coding agent must follow these rules throughout development:
 - Initialize and configure the Expo project. _(Done: Expo SDK 58 / RN 0.88 starter verified; starter scaffolding removed; package versions aligned via `expo install --fix`; `expo-doctor` 20/20.)_
 - Configure TypeScript, aliases, linting, and formatting. _(Done: typecheck script added in 0.2; ESLint + Prettier with docs-recommended integration in 0.3 — lint and format checks pass with zero errors.)_
 - Establish the agreed project folder structure. _(Done in 0.4: full skeleton per tech-stack.md §3, placeholder layouts for the `(auth)` and `(tabs)` route groups, `ui` barrel, `.gitkeep` files elsewhere.)_
+- Configure assets. _(Done in 0.5: all `app.json` asset paths verified on disk; `assets/fonts/` placeholder created — Stage 1 will choose the typeface; `assets/images/logos/` created for company logos.)_
 - Confirm the project runs successfully. _(Placeholder screen renders on web; Android/iOS bundles compile cleanly — no emulators attached, fallback per planning decision D6.)_
 
 #### Stage 1 — Design System
@@ -366,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                                           |
-| ----------------- | ------------------------------------------------------------------------------- |
-| Current Stage     | Stage 0                                                                         |
-| Current Phase     | Phase 0.4 — Establish folder structure (completed)                              |
-| Phase Objective   | Routes, features, components, themes, types, and mock data have clear locations |
-| Phase Status      | Completed                                                                       |
-| Started Date      | 2026-12-03                                                                      |
-| Target Completion | 2026-12-03                                                                      |
-| Completed Date    | 2026-12-03                                                                      |
+| Field             | Value                                    |
+| ----------------- | ---------------------------------------- |
+| Current Stage     | Stage 0                                  |
+| Current Phase     | Phase 0.5 — Configure assets (completed) |
+| Phase Objective   | Assets load correctly                    |
+| Phase Status      | Completed                                |
+| Started Date      | 2026-12-03                               |
+| Target Completion | 2026-12-03                               |
+| Completed Date    | 2026-12-03                               |
 
 ### Current Phase Tasks
 
-Phase 0.4 checklist (all verified):
+Phase 0.5 checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -396,6 +397,46 @@ Phase 0.4 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 0.5 — Configure assets
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Assets load correctly.
+
+**Implemented:**
+
+- Verified every asset path referenced in `app.json` exists on disk: app icon, iOS icon source, three Android adaptive-icon images, favicon, splash icon — all present (Expo defaults serve as placeholders per the roadmap).
+- Created `assets/fonts/` placeholder — per planning decision D3, no font package was added because the app boots with system fonts; Stage 1 will choose the typeface and typography tokens.
+- Created `assets/images/logos/` for future company logo assets.
+
+**Files Created:**
+
+- `assets/fonts/.gitkeep`
+- `assets/images/logos/.gitkeep`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — unchanged from 0.4 (no source changes).
+- Lint / Format: Pass — unchanged (no source changes).
+- Manual QA: Dev server boots; root page renders (HTTP 200); web render and Android entry bundle compile with zero errors and **no missing-asset warnings** in server output. (A stale dev-server process from the previous session held port 8081 again — killed; verification done against the fresh server on 8082.)
+
+**Issues / Blockers:**
+
+- None (the stale-port issue is an environment artifact of background dev servers on Windows, not a project issue).
+
+**Decisions Made:**
+
+- No font dependency added at Stage 0 (decision D3): the typeface choice belongs to Stage 1 typography tokens.
+
+**Git Commit:**
+
+- `chore(0.5):` (this commit)
 
 #### 0.4 — Establish folder structure
 
@@ -729,10 +770,10 @@ Update this section after each stage review.
 | Item                 | Current Value                                               |
 | -------------------- | ----------------------------------------------------------- |
 | Last Completed Stage | None                                                        |
-| Last Completed Phase | 0.4 — Establish folder structure                            |
+| Last Completed Phase | 0.5 — Configure assets                                      |
 | Current Stage        | Stage 0 — Project Foundation                                |
-| Current Phase        | 0.5 — Configure assets                                      |
-| Next Action          | Implement Phase 0.5 (plan.md Group 5) on the feature branch |
+| Current Phase        | Stage 0 closeout (plan.md Group 6)                          |
+| Next Action          | Run Stage 0 closeout: validation.md gate, then PR to master |
 | Active Blockers      | None                                                        |
 | Last Updated         | 2026-12-03                                                  |
 
