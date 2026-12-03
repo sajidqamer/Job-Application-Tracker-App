@@ -79,15 +79,15 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-0-project-foundation/`)
-- Implementation: In Progress — Phases 0.1–0.3 complete
-- Verification: Phases 0.1–0.3 verified (see §6); remaining phases pending
+- Implementation: In Progress — Phases 0.1–0.4 complete
+- Verification: Phases 0.1–0.4 verified (see §6); remaining phases pending
 - Completed date: —
 
 **Notes:**
 
 - Initialize and configure the Expo project. _(Done: Expo SDK 58 / RN 0.88 starter verified; starter scaffolding removed; package versions aligned via `expo install --fix`; `expo-doctor` 20/20.)_
 - Configure TypeScript, aliases, linting, and formatting. _(Done: typecheck script added in 0.2; ESLint + Prettier with docs-recommended integration in 0.3 — lint and format checks pass with zero errors.)_
-- Establish the agreed project folder structure.
+- Establish the agreed project folder structure. _(Done in 0.4: full skeleton per tech-stack.md §3, placeholder layouts for the `(auth)` and `(tabs)` route groups, `ui` barrel, `.gitkeep` files elsewhere.)_
 - Confirm the project runs successfully. _(Placeholder screen renders on web; Android/iOS bundles compile cleanly — no emulators attached, fallback per planning decision D6.)_
 
 #### Stage 1 — Design System
@@ -366,19 +366,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                     |
-| ----------------- | --------------------------------------------------------- |
-| Current Stage     | Stage 0                                                   |
-| Current Phase     | Phase 0.3 — Configure code quality (completed)            |
-| Phase Objective   | Project passes linting and formatting checks              |
-| Phase Status      | Completed                                                 |
-| Started Date      | 2026-12-03                                                |
-| Target Completion | 2026-12-03                                                |
-| Completed Date    | 2026-12-03                                                |
+| Field             | Value                                                                           |
+| ----------------- | ------------------------------------------------------------------------------- |
+| Current Stage     | Stage 0                                                                         |
+| Current Phase     | Phase 0.4 — Establish folder structure (completed)                              |
+| Phase Objective   | Routes, features, components, themes, types, and mock data have clear locations |
+| Phase Status      | Completed                                                                       |
+| Started Date      | 2026-12-03                                                                      |
+| Target Completion | 2026-12-03                                                                      |
+| Completed Date    | 2026-12-03                                                                      |
 
 ### Current Phase Tasks
 
-Phase 0.3 checklist (all verified):
+Phase 0.4 checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -396,6 +396,48 @@ Phase 0.3 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 0.4 — Establish folder structure
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Routes, features, shared components, themes, types, and mock data have clear locations.
+
+**Implemented:**
+
+- Created the full skeleton from tech-stack.md §3 under `src/`: route groups `(auth)` and `(tabs)` with placeholder `_layout.tsx` files; empty `applications/` and `companies/` route directories; `components/ui` (with empty barrel `index.ts`) and `components/layout`; all five `features/` domains; `repositories/interfaces` + `repositories/mock` (no `neon/` — decision D4); `lib/{api,auth,query}` and `lib/mock/data`; all three `domain/` folders; `hooks/`, `theme/`, `types/` (types existed from Phase 0.2).
+- Empty directories tracked with `.gitkeep`; every file in this phase is a placeholder (no tokens, no real components — Stage 1+ boundary).
+- Recorded a plan deviation: placeholder `index.tsx` in `(auth)`/`(tabs)` would create a route conflict with the existing root `src/app/index.tsx` (both resolve to `/`), so the root placeholder remains the only `/` route and the groups get layouts + `.gitkeep` only.
+
+**Files Created:**
+
+- `src/app/(auth)/_layout.tsx`, `src/app/(tabs)/_layout.tsx` (placeholder layouts)
+- `src/components/ui/index.ts` (empty barrel)
+- `.gitkeep` files in: `src/app/applications/`, `src/app/companies/`, `src/components/layout/`, all `src/features/*`, both `src/repositories/*`, `src/lib/{api,auth,query}`, `src/lib/mock/data/`, all `src/domain/*`, `src/hooks/`, `src/theme/`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck` exits 0.
+- Lint: Pass — `npm run lint` exits 0.
+- Format: Pass — `npm run format:check` (after formatting the updated `progress.md`).
+- Manual QA: Dev server boots on port 8081; root page renders (HTTP 200); `src/app/index.tsx` bundles; Android entry bundle compiles with HTTP 200; no route-conflict warnings in server output.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- No `index.tsx` inside the `(auth)`/`(tabs)` groups — it would collide with the root placeholder route (`/`); screens are added in Stages 3–4.
+
+**Git Commit:**
+
+- `feat(0.4):` (this commit)
 
 #### 0.3 — Configure code quality
 
@@ -687,10 +729,10 @@ Update this section after each stage review.
 | Item                 | Current Value                                               |
 | -------------------- | ----------------------------------------------------------- |
 | Last Completed Stage | None                                                        |
-| Last Completed Phase | 0.3 — Configure code quality                                |
+| Last Completed Phase | 0.4 — Establish folder structure                            |
 | Current Stage        | Stage 0 — Project Foundation                                |
-| Current Phase        | 0.4 — Establish folder structure                            |
-| Next Action          | Implement Phase 0.4 (plan.md Group 4) on the feature branch |
+| Current Phase        | 0.5 — Configure assets                                      |
+| Next Action          | Implement Phase 0.5 (plan.md Group 5) on the feature branch |
 | Active Blockers      | None                                                        |
 | Last Updated         | 2026-12-03                                                  |
 
