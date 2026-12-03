@@ -48,15 +48,12 @@ export default function RootLayout() {
 
         {/* Phase 3.5 (D5) — every pushed screen hides the native header and
           uses the token-styled `ScreenHeader` (back button + title).
-          Detail / edit / settings: standard push with back. */}
+          Detail / edit: standard push with back. (The applications edit
+          screen and the settings group were cut by the roadmap scope
+          reduction of 2026-12-03.) */}
         <Stack.Screen name="applications/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="applications/edit/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="companies/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="companies/edit/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="settings/personal-information" options={{ headerShown: false }} />
-        <Stack.Screen name="settings/change-password" options={{ headerShown: false }} />
-        <Stack.Screen name="settings/notification-preferences" options={{ headerShown: false }} />
-        <Stack.Screen name="settings/preferences" options={{ headerShown: false }} />
 
         {/* Add screens present as modals (D5); confirmations stay in
           Stage 2 dialogs, not routes. On Android react-native-screens

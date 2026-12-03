@@ -27,11 +27,7 @@ const ROUTE_SECTIONS: {
   },
   {
     heading: "Auth (Stage 4)",
-    routes: [
-      { label: "Sign In", href: "/sign-in" },
-      { label: "Sign Up", href: "/sign-up" },
-      { label: "Forgot Password", href: "/forgot-password" },
-    ],
+    routes: [{ label: "Sign In", href: "/sign-in" }],
   },
   {
     heading: "Detail (push)",
@@ -49,19 +45,7 @@ const ROUTE_SECTIONS: {
   },
   {
     heading: "Edit (push)",
-    routes: [
-      { label: "Edit Application", href: "/applications/edit/1" },
-      { label: "Edit Company", href: "/companies/edit/1" },
-    ],
-  },
-  {
-    heading: "Settings (push)",
-    routes: [
-      { label: "Personal Information", href: "/settings/personal-information" },
-      { label: "Change Password", href: "/settings/change-password" },
-      { label: "Notification Preferences", href: "/settings/notification-preferences" },
-      { label: "App Preferences", href: "/settings/preferences" },
-    ],
+    routes: [{ label: "Edit Company", href: "/companies/edit/1" }],
   },
 ];
 
