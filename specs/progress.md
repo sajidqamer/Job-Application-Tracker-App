@@ -168,18 +168,18 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 6 — Dashboard
 
-- Status: Not Started
-- Planning: Not Started
+- Status: In Progress
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-6-dashboard/`; branch `feature/stage-6-dashboard`)
 - Implementation: Not Started
 - Verification: Not Started
 - Completed date: —
 
 **Notes:**
 
-- Implement dashboard layout and widgets.
-- Calculate statistics from mock application data.
-- Implement recent applications and activity visualization.
-- Verify dashboard updates when application data changes.
+- Implement dashboard layout and widgets. _(Planned: plan.md Groups 3–4.)_
+- Calculate statistics from mock application data. _(Planned: `src/domain/dashboard/` pure functions — plan.md Groups 1–2; metrics derived, never hardcoded.)_
+- Implement recent applications and activity visualization. _(Planned: recent list from `sortBy("most_recent")`; 7/30-day activity chart via `react-native-gifted-charts` — the stage's only new dependency.)_
+- Verify dashboard updates when application data changes. _(Planned: dev-only mutation smoke exercise, removed after the run — plan.md Group 5.)_
 
 #### Stage 7 — Applications Management
 
@@ -368,25 +368,26 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                       |
-| ----------------- | ------------------------------------------- |
-| Current Stage     | Stage 5 — Domain Models & Mock Data         |
-| Current Phase     | Completed — plan Stage 6 (next)             |
-| Phase Objective   | Plan Stage 6 — Dashboard (planning package) |
-| Phase Status      | Not Started                                 |
-| Started Date      | —                                           |
-| Target Completion | —                                           |
-| Completed Date    | —                                           |
+| Field             | Value                                                            |
+| ----------------- | ---------------------------------------------------------------- |
+| Current Stage     | Stage 6 — Dashboard                                              |
+| Current Phase     | Implement Group 1 — Dashboard domain logic                       |
+| Phase Objective   | `src/domain/dashboard/` metrics + activity series (plan Group 1) |
+| Phase Status      | Not Started                                                      |
+| Started Date      | —                                                                |
+| Target Completion | —                                                                |
+| Completed Date    | —                                                                |
 
 ### Current Phase Tasks
 
-Stage 5 branch `feature/stage-5-mock-data-foundation`, plan `specs/2026-12-03-stage-5-mock-data-foundation/plan.md`:
+Stage 6 branch `feature/stage-6-dashboard`, plan `specs/2026-12-03-stage-6-dashboard/plan.md`:
 
-- [x] Group 1 — Domain types (commit `20955de`).
-- [x] Group 2 — Mock fixtures (commit `5b21541`).
-- [x] Group 3 — Repository interfaces (commit `060f8bc`).
-- [x] Group 4 — Mock repositories (commit `e12a50a`).
-- [x] Group 5 — Verification and closeout.
+- [ ] Group 1 — Dashboard domain logic.
+- [ ] Group 2 — Dashboard feature hooks.
+- [ ] Group 3 — Dashboard layout and metrics (`feat(6.1):`).
+- [ ] Group 4 — Activity chart.
+- [ ] Group 5 — Data integration and mutation responsiveness (`feat(6.2):`).
+- [ ] Group 6 — Stage closeout (`docs(6.x):`).
 
 ---
 
@@ -1791,14 +1792,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                       |
-| -------------------- | ----------------------------------- |
-| Last Completed Stage | Stage 5 — Domain Models & Mock Data |
-| Last Completed Phase | Group 5 — Verification and closeout |
-| Current Stage        | Stage 6 — Dashboard (next)          |
-| Current Phase        | Plan Stage 6 (next)                 |
-| Next Action          | Plan Stage 6 (planning package)     |
-| Active Blockers      | None                                |
-| Last Updated         | 2026-12-03                          |
+| Item                 | Current Value                                   |
+| -------------------- | ----------------------------------------------- |
+| Last Completed Stage | Stage 5 — Domain Models & Mock Data             |
+| Last Completed Phase | Plan Stage 6 — planning package                 |
+| Current Stage        | Stage 6 — Dashboard                             |
+| Current Phase        | Implement Group 1 (next)                        |
+| Next Action          | Implement plan Group 1 — dashboard domain logic |
+| Active Blockers      | None                                            |
+| Last Updated         | 2026-12-03                                      |
 
-**Next milestone:** Stage 5 complete — typed domain models, realistic fixtures (8 companies / 14 applications / 22 events), repository interfaces, and mock repositories all compile and passed the 38-check smoke exercise; the atomic `updateStatus` appends timeline events and guarded company deletes return typed results. UI can now consume repositories through `src/features/` hooks. Next: plan Stage 6 — Dashboard (metrics derived from application records, recent applications, activity chart).
+**Next milestone:** Stage 6 planned — `specs/2026-12-03-stage-6-dashboard/` defines six task groups: pure domain metrics/activity-series functions, feature hooks over the Stage 5 repositories, the `(tabs)/home` dashboard (metrics derived from records, recent applications, add-action), a Gifted Charts activity chart with 7/30-day filters (the stage's only new dependency), a mutation-responsiveness smoke exercise, and the closeout gate. Stage 5's repositories and fixtures already carry the 9-week `appliedAt` spread shaped for the chart. Next: implement Group 1.
