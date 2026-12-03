@@ -95,13 +95,13 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-1-design-system/`)
-- Implementation: In Progress — Phase 1.1 complete
-- Verification: Phase 1.1 verified (see §6); remaining phases pending
+- Implementation: In Progress — Phases 1.1–1.2 complete
+- Verification: Phases 1.1–1.2 verified (see §6); remaining phases pending
 - Completed date: —
 
 **Notes:**
 
-- Define colors, typography, spacing, borders, radii, and shadows. _(Colors done in 1.1: `src/theme/colors.ts` with primary/background/surface/text/border/status/metricTints/tabBar groups extracted from the reference.)_
+- Define colors, typography, spacing, borders, radii, and shadows. _(Colors done in 1.1; typography done in 1.2 — Inter loaded at the root with the splash-hold pattern, six-role type scale in `src/theme/typography.ts`.)_
 - Establish reusable theme tokens.
 - Support the intended light visual design. _(Done for colors: light-only palette per decision D2.)_
 
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                    |
-| ----------------- | -------------------------------------------------------- |
-| Current Stage     | Stage 1 — Design System                                  |
-| Current Phase     | Phase 1.1 — Define color tokens (completed)              |
-| Phase Objective   | Role-named color tokens for every color in the reference |
-| Phase Status      | Completed                                                |
-| Started Date      | 2026-12-03                                               |
-| Target Completion | 2026-12-03                                               |
-| Completed Date    | 2026-12-03                                               |
+| Field             | Value                                                         |
+| ----------------- | ------------------------------------------------------------- |
+| Current Stage     | Stage 1 — Design System                                       |
+| Current Phase     | Phase 1.2 — Define typography (completed)                     |
+| Phase Objective   | Inter font loaded at the root; complete role-named type scale |
+| Phase Status      | Completed                                                     |
+| Started Date      | 2026-12-03                                                    |
+| Target Completion | 2026-12-03                                                    |
+| Completed Date    | 2026-12-03                                                    |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,50 @@ Phase 1.1 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 1.2 — Define typography
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Inter loaded at the app root; complete role-named type scale with weights and line heights.
+
+**Implemented:**
+
+- Checked current SDK 58 docs (per AGENTS.md) before writing code: confirmed the `useFonts` + `SplashScreen.preventAutoHideAsync()`/`hideAsync()` hold pattern and that `@expo-google-fonts/inter` (0.4.2) exposes the five needed faces.
+- Installed `@expo-google-fonts/inter` via `npx expo install` (`expo-font` was already a dependency at ~58.0.12).
+- Updated `src/app/_layout.tsx`: loads Inter 400/500/600/700/800 and holds the splash screen until fonts resolve or error; renders nothing (splash) while loading.
+- Created `src/theme/typography.ts`: `fontFamily` map (regular/medium/semiBold/bold/extraBold → Inter faces) and six role-named scale entries — `displayHeading` (28/34 extraBold), `pageTitle` (26/32 bold), `sectionHeading` (18/24 semiBold), `body` (15/21 regular), `label` (13/18 medium), `caption` (12/16 regular) — proportions taken from the reference sheet.
+
+**Files Created:**
+
+- `src/theme/typography.ts`
+
+**Files Modified:**
+
+- `package.json`, `package-lock.json` (`@expo-google-fonts/inter@^0.4.2`)
+- `src/app/_layout.tsx` (font loading with splash hold)
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck`.
+- Lint: Pass — `npm run lint` (caught one long import line via `prettier/prettier`; fixed by `npm run format`).
+- Format: Pass — `npm run format:check`.
+- `expo-doctor`: 20/20 with the new package.
+- Manual QA: App boots — root page HTTP 200, web render + Android entry bundle compile with the font package in the graph, no errors in server output.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Runtime `useFonts` loading (works on all platforms incl. web) rather than the `expo-font` config plugin — the plugin is more efficient on native but doesn't serve web, and per docs the runtime hook is the cross-platform pattern; revisit at Part B release builds.
+- Scale sizes derived from the reference's proportions (greeting ≈ 28pt, titles ≈ 26pt, body ≈ 15pt, captions ≈ 12pt) — pixel-exact values are finalized visually in Stage 11 QA.
+
+**Git Commit:**
+
+- `feat(1.2):` (this commit)
 
 #### 1.1 — Define color tokens
 
@@ -816,10 +860,10 @@ Update this section after each stage review.
 | Item                 | Current Value                                               |
 | -------------------- | ----------------------------------------------------------- |
 | Last Completed Stage | Stage 0 — Project Foundation                                |
-| Last Completed Phase | 1.1 — Define color tokens                                   |
+| Last Completed Phase | 1.2 — Define typography                                     |
 | Current Stage        | Stage 1 — Design System                                     |
-| Current Phase        | 1.2 — Define typography                                     |
-| Next Action          | Implement Phase 1.2 (plan.md Group 2) on the feature branch |
+| Current Phase        | 1.3 — Define spacing and sizing                             |
+| Next Action          | Implement Phase 1.3 (plan.md Group 3) on the feature branch |
 | Active Blockers      | None                                                        |
 | Last Updated         | 2026-12-03                                                  |
 
