@@ -109,8 +109,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
-- Implementation: In Progress — Group 0 + Phases 2.1, 2.4, 2.2 complete
-- Verification: Group 0 and Phases 2.1, 2.4, 2.2 verified (see §6); phases 2.3, 2.5, 2.6 pending
+- Implementation: In Progress — Group 0 + Phases 2.1, 2.4, 2.2, 2.3 complete
+- Verification: Group 0 and Phases 2.1–2.4 verified (see §6); phases 2.5, 2.6 pending
 - Completed date: —
 
 **Notes:**
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                              |
-| ----------------- | -------------------------------------------------- |
-| Current Stage     | Stage 2 — Shared UI Components                     |
-| Current Phase     | Phase 2.2 — Inputs (completed)                     |
-| Phase Objective   | Six input types sharing one label/error/focus skin |
-| Phase Status      | Completed                                          |
-| Started Date      | 2026-12-03                                         |
-| Target Completion | 2026-12-03                                         |
-| Completed Date    | 2026-12-03                                         |
+| Field             | Value                                      |
+| ----------------- | ------------------------------------------ |
+| Current Stage     | Stage 2 — Shared UI Components             |
+| Current Phase     | Phase 2.3 — Cards (completed)              |
+| Phase Objective   | Five card types composing badges and icons |
+| Phase Status      | Completed                                  |
+| Started Date      | 2026-12-03                                 |
+| Target Completion | 2026-12-03                                 |
+| Completed Date    | 2026-12-03                                 |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,52 @@ Icon setup checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 2.3 — Cards
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Five card types composing the badges and icon wrapper.
+
+**Implemented:**
+
+- Created `src/components/ui/card.tsx` — the base surface (white, `radii.lg`, `shadowCard`, `padding.card`); renders as `Pressable` when `onPress` is provided.
+- Created `metric-card.tsx` — pastel tile from `colors.metricTints` with deep-accent icon, big value, caption label; grid-ready.
+- Created `application-card.tsx` — logo slot, job title, company, metadata row, right-aligned `StatusBadge`; composes `StatusBadge` + `Card`.
+- Created `company-card.tsx` — centered logo, name, application count, last date; composes `Card`.
+- Created `settings-card.tsx` — leading purple icon, label, trailing value or chevron, hairline divider option; composes `Icon`.
+- All five added to the barrel; showcase extended: base card, four metric tints, application card, company card, settings group.
+- Logo slots accept any node; a tinted placeholder container centers initials/images until company logos arrive in Stage 5.
+- Token amendment: `colors.metricTints` extended from plain bg strings to `{ bg, icon }` pairs (deep accent per tint) — recorded below.
+
+**Files Created:**
+
+- `src/components/ui/{card,metric-card,application-card,company-card,settings-card}.tsx`
+
+**Files Modified:**
+
+- `src/theme/colors.ts` (metricTints → `{ bg, icon }` — Stage 1 token amendment)
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (cards sections)
+
+**Verification:**
+
+- TypeScript: Pass (caught a missing `View` import in metric-card).
+- Lint: Pass (2 unused-icon warnings fixed; prettier violations fixed by format). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- `metricTints` restructured to `{ bg, icon }` pairs — the reference shows a deep accent per pastel tile and no orange text token existed; recorded as a Stage 1 token amendment (same pattern as D7).
+
+**Git Commit:**
+
+- `feat(2.3):` (this commit)
 
 #### 2.2 — Inputs
 
@@ -1154,10 +1200,10 @@ Update this section after each stage review.
 | Item                 | Current Value                         |
 | -------------------- | ------------------------------------- |
 | Last Completed Stage | Stage 1 — Design System               |
-| Last Completed Phase | Phase 2.2 — Inputs                    |
+| Last Completed Phase | Phase 2.3 — Cards                     |
 | Current Stage        | Stage 2 — Shared UI Components        |
-| Current Phase        | Phase 2.3 — Cards                     |
-| Next Action          | Implement Phase 2.3 (plan.md Group 4) |
+| Current Phase        | Phase 2.5 — Other shared components   |
+| Next Action          | Implement Phase 2.5 (plan.md Group 5) |
 | Active Blockers      | None                                  |
 | Last Updated         | 2026-12-03                            |
 

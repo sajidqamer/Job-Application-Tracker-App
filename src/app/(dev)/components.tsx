@@ -7,7 +7,16 @@
  * retained as an internal tool (decided in plan.md Group 7).
  */
 import { ScrollView, StyleSheet, View, Text } from "react-native";
-import { Plus, Briefcase, Bell } from "lucide-react-native";
+import {
+  Plus,
+  Briefcase,
+  Bell,
+  Trophy,
+  Calendar,
+  User,
+  Globe,
+  Bell as BellIcon,
+} from "lucide-react-native";
 import {
   Button,
   StatusBadge,
@@ -17,6 +26,11 @@ import {
   MultilineInput,
   DateInput,
   SelectInput,
+  Card,
+  MetricCard,
+  ApplicationCard,
+  CompanyCard,
+  SettingsCard,
   type ButtonVariant,
   type ApplicationStatus,
 } from "@/components/ui";
@@ -93,6 +107,51 @@ export default function Components() {
       <DateInput label="Application Date" value="Sep 15, 2025" />
       <SelectInput label="Status" value="Interview" />
 
+      <Text style={styles.section}>Cards — base + metric</Text>
+      <Card>
+        <Text style={{ ...typography.body, color: colors.text.primary }}>Standard card</Text>
+      </Card>
+      <View style={styles.metricRow}>
+        <MetricCard icon={Briefcase} value="24" label="Total" tint="lavender" style={{ flex: 1 }} />
+        <MetricCard icon={Bell} value="12" label="Applied" tint="green" style={{ flex: 1 }} />
+        <MetricCard
+          icon={Calendar}
+          value="7"
+          label="Interviews"
+          tint="orange"
+          style={{ flex: 1 }}
+        />
+        <MetricCard icon={Trophy} value="2" label="Offers" tint="red" style={{ flex: 1 }} />
+      </View>
+
+      <Text style={styles.section}>Cards — application</Text>
+      <ApplicationCard
+        jobTitle="Frontend Developer"
+        company="Google"
+        workType="Remote"
+        employmentType="Full-time"
+        appliedAt="Sep 15, 2025"
+        status="interview"
+        logo={<Text style={styles.logoText}>G</Text>}
+        onPress={() => undefined}
+      />
+
+      <Text style={styles.section}>Cards — company</Text>
+      <CompanyCard
+        name="Google"
+        applicationCount="24 applications"
+        lastApplicationDate="Last: Sep 15"
+        logo={<Text style={styles.logoText}>G</Text>}
+        onPress={() => undefined}
+      />
+
+      <Text style={styles.section}>Cards — settings rows</Text>
+      <Card style={{ paddingVertical: 0 }}>
+        <SettingsCard icon={User} label="Personal Information" divider />
+        <SettingsCard icon={BellIcon} label="Notification Preferences" divider />
+        <SettingsCard icon={Globe} label="Theme" value="Light" />
+      </Card>
+
       <View style={styles.spacer} />
     </ScrollView>
   );
@@ -116,6 +175,15 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: space.sm,
+  },
+  metricRow: {
+    flexDirection: "row",
+    gap: space.sm,
+  },
+  logoText: {
+    color: colors.primary.default,
+    ...typography.sectionHeading,
+    textAlign: "center",
   },
   spacer: {
     height: space.xxxl,

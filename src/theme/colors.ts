@@ -108,17 +108,30 @@ export const colors = {
 
   /**
    * Pastel dashboard metric-card tints (Total / Applied / Interviews /
-   * Offers cards on the home screen).
+   * Offers cards on the home screen), each with a deep accent for the
+   * card's icon and value (Stage 2 token amendment, like D7).
    */
   metricTints: {
     /** "24 Total" card. */
-    lavender: "#EDE9FB",
+    lavender: {
+      bg: "#EDE9FB",
+      icon: "#6C5CE7",
+    },
     /** "12 Applied" card. */
-    green: "#E6F6EC",
+    green: {
+      bg: "#E6F6EC",
+      icon: "#1B7A3D",
+    },
     /** "7 Interviews" card. */
-    orange: "#FDEFDD",
+    orange: {
+      bg: "#FDEFDD",
+      icon: "#D97706",
+    },
     /** "2 Offers" card. */
-    red: "#FDE8E8",
+    red: {
+      bg: "#FDE8E8",
+      icon: "#C43C3C",
+    },
   },
 
   /** Bottom tab bar. */
