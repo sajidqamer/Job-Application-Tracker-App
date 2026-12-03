@@ -8,52 +8,52 @@ How to know the implementation succeeded and can be merged. All checks run from 
 
 Roadmap: authentication route group and main application route group.
 
-| #     | Check                        | Evidence                       | Pass condition                                                                     |
-| ----- | ---------------------------- | ------------------------------ | ---------------------------------------------------------------------------------- |
-| 3.1.1 | All planned routes exist     | `src/app/` tree                | Every route in the planned surface (requirements.md) has a placeholder file         |
-| 3.1.2 | No group index collision     | Directory listing              | No `index.tsx` directly inside `(auth)` or `(tabs)`                                 |
-| 3.1.3 | Auth group layout            | `(auth)/_layout.tsx`           | Real Stack layout replaces the Phase 0.4 placeholder; group renders                 |
-| 3.1.4 | Placeholders render          | Boot + navigate                | Each placeholder shows title text inside the `Screen` container, no crash           |
+| #     | Check                    | Evidence             | Pass condition                                                              |
+| ----- | ------------------------ | -------------------- | --------------------------------------------------------------------------- |
+| 3.1.1 | All planned routes exist | `src/app/` tree      | Every route in the planned surface (requirements.md) has a placeholder file |
+| 3.1.2 | No group index collision | Directory listing    | No `index.tsx` directly inside `(auth)` or `(tabs)`                         |
+| 3.1.3 | Auth group layout        | `(auth)/_layout.tsx` | Real Stack layout replaces the Phase 0.4 placeholder; group renders         |
+| 3.1.4 | Placeholders render      | Boot + navigate      | Each placeholder shows title text inside the `Screen` container, no crash   |
 
 ### Phase 3.4 — Screen layouts
 
 Roadmap: reusable screen containers with safe-area and keyboard handling.
 
-| #     | Check                 | Evidence                        | Pass condition                                                       |
-| ----- | --------------------- | ------------------------------- | -------------------------------------------------------------------- |
-| 3.4.1 | `Screen` container    | `src/components/layout/screen.tsx` | Safe-area respected on devices with notches/home indicator        |
-| 3.4.2 | Keyboard handling     | Demo with an input (dev-only)   | Content stays reachable while the keyboard is open                    |
-| 3.4.3 | Reuse                 | Code review                     | Tab placeholders use `Screen`; no screen defines its own safe-area logic |
+| #     | Check              | Evidence                           | Pass condition                                                           |
+| ----- | ------------------ | ---------------------------------- | ------------------------------------------------------------------------ |
+| 3.4.1 | `Screen` container | `src/components/layout/screen.tsx` | Safe-area respected on devices with notches/home indicator               |
+| 3.4.2 | Keyboard handling  | Demo with an input (dev-only)      | Content stays reachable while the keyboard is open                       |
+| 3.4.3 | Reuse              | Code review                        | Tab placeholders use `Screen`; no screen defines its own safe-area logic |
 
 ### Phase 3.2 — Bottom navigation
 
 Roadmap: Home, Applications, Companies, Profile.
 
-| #     | Check           | Evidence          | Pass condition                                          |
-| ----- | --------------- | ----------------- | -------------------------------------------------------- |
-| 3.2.1 | Four tabs       | App boot          | Tab bar shows exactly the four destinations from mission §4 |
-| 3.2.2 | Switching       | Manual taps       | Each tap renders the corresponding placeholder screen     |
+| #     | Check     | Evidence    | Pass condition                                              |
+| ----- | --------- | ----------- | ----------------------------------------------------------- |
+| 3.2.1 | Four tabs | App boot    | Tab bar shows exactly the four destinations from mission §4 |
+| 3.2.2 | Switching | Manual taps | Each tap renders the corresponding placeholder screen       |
 
 ### Phase 3.3 — Tab layouts
 
 Roadmap: icons, labels, active states, navigation behavior.
 
-| #     | Check              | Evidence              | Pass condition                                                     |
-| ----- | ------------------ | --------------------- | ------------------------------------------------------------------ |
-| 3.3.1 | Icons + labels     | Tab bar               | Lucide icons + labels per tab; correct size/color from tokens      |
-| 3.3.2 | Active state       | Tab bar               | Focused tab uses `colors.tabBar.active`; unfocused `.inactive`     |
-| 3.3.3 | Token-only styling | Grep (§3)             | No raw colors/sizes in the tabs layout                             |
+| #     | Check              | Evidence  | Pass condition                                                 |
+| ----- | ------------------ | --------- | -------------------------------------------------------------- |
+| 3.3.1 | Icons + labels     | Tab bar   | Lucide icons + labels per tab; correct size/color from tokens  |
+| 3.3.2 | Active state       | Tab bar   | Focused tab uses `colors.tabBar.active`; unfocused `.inactive` |
+| 3.3.3 | Token-only styling | Grep (§3) | No raw colors/sizes in the tabs layout                         |
 
 ### Phase 3.5 — Navigation transitions
 
 Roadmap: detail, add, edit, settings, modal screens.
 
-| #     | Check                    | Evidence              | Pass condition                                                          |
-| ----- | ------------------------ | --------------------- | ------------------------------------------------------------------------ |
-| 3.5.1 | Detail push + back       | Navigate to `[id]`    | Push animation, back gesture/button returns                               |
-| 3.5.2 | Add modal                | Navigate to `add`     | `presentation: "modal"` behavior (or recorded fallback) on both platforms |
-| 3.5.3 | Edit/settings push       | Navigate to routes    | Push with back behavior                                                   |
-| 3.5.4 | Full walk                | Manual navigation log | Every planned route reachable from app start; nothing unreachable         |
+| #     | Check              | Evidence              | Pass condition                                                            |
+| ----- | ------------------ | --------------------- | ------------------------------------------------------------------------- |
+| 3.5.1 | Detail push + back | Navigate to `[id]`    | Push animation, back gesture/button returns                               |
+| 3.5.2 | Add modal          | Navigate to `add`     | `presentation: "modal"` behavior (or recorded fallback) on both platforms |
+| 3.5.3 | Edit/settings push | Navigate to routes    | Push with back behavior                                                   |
+| 3.5.4 | Full walk          | Manual navigation log | Every planned route reachable from app start; nothing unreachable         |
 
 ## 2. Definition of Done (roadmap §3) — merge-blocking checklist
 

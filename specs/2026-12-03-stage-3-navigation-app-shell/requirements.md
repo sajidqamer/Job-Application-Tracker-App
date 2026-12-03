@@ -56,14 +56,14 @@ src/app/
 
 ## Decisions
 
-| #   | Decision                                                                                                                                                       | Reason                                                                                                        |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| D1  | **Build order 3.1 → 3.4 → 3.2 → 3.3 → 3.5.** Roadmap numbering is kept in phase/commit names.                                                                  | Containers (3.4) are needed by tab screens when they stop being bare Views; 3.3 only skins what 3.2 creates.  |
-| D2  | **Screen container lives in `src/components/layout/`** (`screen.tsx` — safe-area container honoring `padding.screen`; optional keyboard variant per roadmap 3.4). | tech-stack.md §3 reserves `components/layout` for this; `src/components/ui/` stays for visual primitives.      |
-| D3  | **Placeholder screens render `Screen` + a centered title** only — no real headers, lists, or forms.                                                             | Stage acceptance; prevents redesign churn in later stages.                                                    |
-| D4  | **Bottom tabs via expo-router `Tabs`** with Lucide icons (`Home`, `FileText`/equivalent, `Building2`/equivalent, `User`/equivalent), labels, active/inactive states from `colors.tabBar`; height from `controlHeight.tabBar`. | Mission §4 fixes exactly four destinations; tech-stack.md §2.1 mandates Lucide.                                |
-| D5  | **Stack presentation by screen kind** (Phase 3.5): detail/edit/settings → standard push with back; add → `presentation: "modal"`; confirmations via Stage 2 dialogs, not routes. | Roadmap 3.5 lists exactly these kinds.                                                                        |
-| D6  | **No new dependencies.** Navigation uses expo-router built-ins + already-installed safe-area/screens/gesture-handler.                                           | Definition of Done rule 6.                                                                                    |
+| #   | Decision                                                                                                                                                                                                                      | Reason                                                                                                       |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| D1  | **Build order 3.1 → 3.4 → 3.2 → 3.3 → 3.5.** Roadmap numbering is kept in phase/commit names.                                                                                                                                 | Containers (3.4) are needed by tab screens when they stop being bare Views; 3.3 only skins what 3.2 creates. |
+| D2  | **Screen container lives in `src/components/layout/`** (`screen.tsx` — safe-area container honoring `padding.screen`; optional keyboard variant per roadmap 3.4).                                                             | tech-stack.md §3 reserves `components/layout` for this; `src/components/ui/` stays for visual primitives.    |
+| D3  | **Placeholder screens render `Screen` + a centered title** only — no real headers, lists, or forms.                                                                                                                           | Stage acceptance; prevents redesign churn in later stages.                                                   |
+| D4  | **Bottom tabs via expo-router `Tabs`** with Lucide icons (`Home`, `FileText`/equivalent, `Building2`/equivalent, `User`/equivalent), labels, active/inactive states from `colors.tabBar`; height from `controlHeight.tabBar`. | Mission §4 fixes exactly four destinations; tech-stack.md §2.1 mandates Lucide.                              |
+| D5  | **Stack presentation by screen kind** (Phase 3.5): detail/edit/settings → standard push with back; add → `presentation: "modal"`; confirmations via Stage 2 dialogs, not routes.                                              | Roadmap 3.5 lists exactly these kinds.                                                                       |
+| D6  | **No new dependencies.** Navigation uses expo-router built-ins + already-installed safe-area/screens/gesture-handler.                                                                                                         | Definition of Done rule 6.                                                                                   |
 
 ## Dependencies between phases
 
@@ -89,9 +89,9 @@ Stage 1 tokens + Stage 2 components ──────────────�
 
 ## Risks
 
-| Risk                                                            | Mitigation                                                                                                        |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Root `/` route collision with group indexes                     | Respect the recorded constraint — no `index.tsx` inside `(auth)`/`(tabs)`; root placeholder stays.                  |
-| Tabs package differences in expo-router SDK 58 (JS vs native tabs) | Read current expo-router Tabs docs before Group 2; use the documented default.                                     |
-| Modal presentation inconsistencies across iOS/Android           | Verify `presentation: "modal"` behavior on both platforms during Group 5; fall back to default push where needed.  |
-| Scope creep into real screen content                            | Placeholders only (D3); any real screen discovered necessary → stop and record in progress.md §8.                   |
+| Risk                                                               | Mitigation                                                                                                        |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Root `/` route collision with group indexes                        | Respect the recorded constraint — no `index.tsx` inside `(auth)`/`(tabs)`; root placeholder stays.                |
+| Tabs package differences in expo-router SDK 58 (JS vs native tabs) | Read current expo-router Tabs docs before Group 2; use the documented default.                                    |
+| Modal presentation inconsistencies across iOS/Android              | Verify `presentation: "modal"` behavior on both platforms during Group 5; fall back to default push where needed. |
+| Scope creep into real screen content                               | Placeholders only (D3); any real screen discovered necessary → stop and record in progress.md §8.                 |

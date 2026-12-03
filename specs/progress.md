@@ -63,7 +63,7 @@ The AI coding agent must follow these rules throughout development:
 | 0     | Project Foundation        | Completed   |
 | 1     | Design System             | Completed   |
 | 2     | Shared UI Components      | Completed   |
-| 3     | Navigation & App Shell    | Not Started |
+| 3     | Navigation & App Shell    | In Progress |
 | 4     | Authentication UI (Mock)  | Not Started |
 | 5     | Domain Models & Mock Data | Not Started |
 | 6     | Dashboard                 | Not Started |
@@ -121,18 +121,18 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 3 — Navigation & App Shell
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
+- Status: In Progress
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-3-navigation-app-shell/`)
+- Implementation: In Progress — Phase 3.1 completed (2026-12-03); Groups 3.4/3.2/3.3/3.5 next
+- Verification: Not Started (per-phase entries in §6)
 - Completed date: —
 
 **Notes:**
 
-- Configure Expo Router.
-- Implement authentication and main application route groups.
-- Build tab navigation and shared layouts.
-- Verify navigation and screen transitions.
+- Configure Expo Router. _(Route surface laid out in the planning package's planned route surface; Phase 3.1 created all planned routes as placeholders.)_
+- Implement authentication and main application route groups. _(Phase 3.1: `(auth)` Stack layout + placeholders; tab screens as placeholders pending 3.2.)_
+- Build tab navigation and shared layouts. _(Not started — plan Groups 2–4.)_
+- Verify navigation and screen transitions. _(Not started — plan Group 5.)_
 
 #### Stage 4 — Authentication UI (Mock)
 
@@ -367,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                       |
-| ----------------- | ------------------------------------------- |
-| Current Stage     | Stage 2 — Stage closeout (plan.md Group 7)  |
-| Current Phase     | Stage 2 closeout (completed)                |
-| Phase Objective   | Run the full validation.md gate and close out Stage 2 |
-| Phase Status      | Completed                                   |
-| Started Date      | 2026-12-03                                  |
-| Target Completion | 2026-12-03                                  |
-| Completed Date    | 2026-12-03                                  |
+| Field             | Value                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| Current Stage     | Stage 3 — Navigation and App Shell                                                   |
+| Current Phase     | Phase 3.1 — Route groups and skeleton screens (completed); next: Group 2 (Phase 3.4) |
+| Phase Objective   | Every planned screen exists and is reachable as a placeholder                        |
+| Phase Status      | Completed                                                                            |
+| Started Date      | 2026-12-03                                                                           |
+| Target Completion | 2026-12-03                                                                           |
+| Completed Date    | 2026-12-03                                                                           |
 
 ### Current Phase Tasks
 
-Icon setup checklist (all verified):
+Phase 3.1 checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -397,6 +397,52 @@ Icon setup checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 3.1 — Route groups and skeleton screens
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Every planned Stage 3 route exists and is reachable as a placeholder.
+
+**Implemented:**
+
+- Replaced the `(auth)/_layout.tsx` placeholder with a real Stack layout (`headerShown: false`; visual content arrives in Stage 4).
+- Created auth placeholders: `(auth)/sign-in.tsx`, `(auth)/sign-up.tsx`, `(auth)/forgot-password.tsx`.
+- Created tab placeholders: `(tabs)/home.tsx`, `(tabs)/applications.tsx`, `(tabs)/companies.tsx`, `(tabs)/profile.tsx` (the `(tabs)/_layout.tsx` placeholder stays until plan Group 3 — Phase 3.2 — replaces it with the tab navigator).
+- Created non-tab detail-route placeholders: `applications/[id].tsx`, `applications/add.tsx`, `applications/edit/[id].tsx`, `companies/[id].tsx`, `companies/add.tsx`, `companies/edit/[id].tsx`, and `settings/{personal-information,change-password,notification-preferences,preferences}.tsx`.
+- Created the shared `PlaceholderScreen` component (centered token-styled title) so no placeholder duplicates markup; it is Stage 3 scaffolding, replaced per-screen in Stages 4 and 6–9 and deleted once unused.
+- Added the `src/components/layout/index.ts` barrel; removed `applications/.gitkeep` and `companies/.gitkeep`.
+
+**Files Created:**
+
+- `src/components/layout/placeholder-screen.tsx`, `src/components/layout/index.ts`
+- `src/app/(auth)/{sign-in,sign-up,forgot-password}.tsx`
+- `src/app/(tabs)/{home,applications,companies,profile}.tsx`
+- `src/app/applications/{[id],add}.tsx`, `src/app/applications/edit/[id].tsx`
+- `src/app/companies/{[id],add}.tsx`, `src/app/companies/edit/[id].tsx`
+- `src/app/settings/{personal-information,change-password,notification-preferences,preferences}.tsx`
+
+**Files Modified:**
+
+- `src/app/(auth)/_layout.tsx` (placeholder → Stack layout)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass (also reformatted the planning package's two spec files and `progress.md`, which had drifted from Prettier style).
+- Manual QA: Dev server boots; root page HTTP 200; Android entry bundle compiles HTTP 200; no route-conflict warnings in server output (the §7 no-group-index constraint holds).
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Shared `PlaceholderScreen` in `src/components/layout/` rather than 14 copies of the same 8-line screen — one markup source, trivially deleted later.
+
+**Git Commit:**
+
+- `feat(3.1):` (this commit)
 
 #### 2.6 — Feedback components
 
@@ -1172,25 +1218,25 @@ Append a new entry whenever a phase is completed.
 
 Record decisions that affect architecture, dependencies, data flow, or future implementation.
 
-| Date       | Decision                                                         | Reason                                                                                                            | Impact       |
-| ---------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------ |
-| 2026-12-02 | Use Neon as the backend platform                                 | Selected platform for database and backend services                                                               | Part B       |
-| 2026-12-02 | Use mock repositories during UI development                      | Complete UI independently of backend readiness                                                                    | Part A       |
-| 2026-12-02 | Separate repository interfaces from implementations              | Allow mock-to-Neon replacement without rewriting screens                                                          | Part A & B   |
-| 2026-12-02 | Use Neon MCP during backend development                          | Allow the coding agent to inspect and work with supported Neon resources                                          | Part B       |
-| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch   | The Expo SDK 58 project already existed from the starter                                                          | Stage 0      |
-| 2026-12-03 | Defer font choice to Stage 1                                     | Reference design does not name a typeface; app boots on system fonts                                              | Stage 0–1    |
-| 2026-12-03 | No placeholder `index.tsx` inside route groups                   | Would conflict with the root placeholder route (`/`)                                                              | Stage 0, 3–4 |
-| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                    | Docs-recommended integration; keeps `npm run lint` as the single gate                                             | Project      |
-| 2026-12-03 | One commit per roadmap phase on the feature branch               | Clean, reviewable history; merge only after the stage gate passes                                                 | Project      |
-| 2026-12-03 | Palette sampled from the design reference, light-only (D1, D2)   | mission §5 names the reference as the visual source of truth; dark theme deferred behind the same token interface | Stage 1      |
-| 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)   | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58 | Stage 1      |
-| 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)               | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                        | Stage 1+     |
-| 2026-12-03 | Token files use role-based names from the reference's vocabulary | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                               | Stage 1+     |
-| 2026-12-03 | Lucide + react-native-svg as the icon system (Stage 2 D1)         | User-confirmed; planned stack §2.1; icon buttons/feedback need icons                                            | Stage 2+     |
-| 2026-12-03 | Dev showcase `(dev)/components` kept as an internal tool (D2)     | Visual verification for Stages 2 and 11 QA; unlinked route, no production impact                                | Stage 2+     |
-| 2026-12-03 | Build order 2.1→2.4→2.2→2.3→2.5→2.6 (D3)                          | Badges embed in cards; feedback composes buttons/modal family                                                   | Stage 2      |
-| 2026-12-03 | Token amendments: `colors.destructive`, `metricTints {bg, icon}`, `overlay.scrim` | Distinct destructive family, per-tint accents, scrim token — each recorded rather than inline values | Stage 2+     |
+| Date       | Decision                                                                          | Reason                                                                                                            | Impact       |
+| ---------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------ |
+| 2026-12-02 | Use Neon as the backend platform                                                  | Selected platform for database and backend services                                                               | Part B       |
+| 2026-12-02 | Use mock repositories during UI development                                       | Complete UI independently of backend readiness                                                                    | Part A       |
+| 2026-12-02 | Separate repository interfaces from implementations                               | Allow mock-to-Neon replacement without rewriting screens                                                          | Part A & B   |
+| 2026-12-02 | Use Neon MCP during backend development                                           | Allow the coding agent to inspect and work with supported Neon resources                                          | Part B       |
+| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch                    | The Expo SDK 58 project already existed from the starter                                                          | Stage 0      |
+| 2026-12-03 | Defer font choice to Stage 1                                                      | Reference design does not name a typeface; app boots on system fonts                                              | Stage 0–1    |
+| 2026-12-03 | No placeholder `index.tsx` inside route groups                                    | Would conflict with the root placeholder route (`/`)                                                              | Stage 0, 3–4 |
+| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                                     | Docs-recommended integration; keeps `npm run lint` as the single gate                                             | Project      |
+| 2026-12-03 | One commit per roadmap phase on the feature branch                                | Clean, reviewable history; merge only after the stage gate passes                                                 | Project      |
+| 2026-12-03 | Palette sampled from the design reference, light-only (D1, D2)                    | mission §5 names the reference as the visual source of truth; dark theme deferred behind the same token interface | Stage 1      |
+| 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)                    | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58 | Stage 1      |
+| 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)                                | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                        | Stage 1+     |
+| 2026-12-03 | Token files use role-based names from the reference's vocabulary                  | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                               | Stage 1+     |
+| 2026-12-03 | Lucide + react-native-svg as the icon system (Stage 2 D1)                         | User-confirmed; planned stack §2.1; icon buttons/feedback need icons                                              | Stage 2+     |
+| 2026-12-03 | Dev showcase `(dev)/components` kept as an internal tool (D2)                     | Visual verification for Stages 2 and 11 QA; unlinked route, no production impact                                  | Stage 2+     |
+| 2026-12-03 | Build order 2.1→2.4→2.2→2.3→2.5→2.6 (D3)                                          | Badges embed in cards; feedback composes buttons/modal family                                                     | Stage 2      |
+| 2026-12-03 | Token amendments: `colors.destructive`, `metricTints {bg, icon}`, `overlay.scrim` | Distinct destructive family, per-tint accents, scrim token — each recorded rather than inline values              | Stage 2+     |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -1198,10 +1244,10 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date       | Issue                                                                                        | Impact                                       | Status         | Resolution                                                                                  |
-| ---------- | -------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081 | Verification noise (checks may hit a stale port) | Recurring env note | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill` |
-| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response" | Doctor reports 19/20                          | Not a blocker  | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists |
+| Date       | Issue                                                                                           | Impact                                           | Status             | Resolution                                                                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081 | Verification noise (checks may hit a stale port) | Recurring env note | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                         |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"   | Doctor reports 19/20                             | Not a blocker      | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists |
 
 Use this section to track:
 
@@ -1296,14 +1342,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                     |
-| -------------------- | ------------------------------------------------- |
-| Last Completed Stage | Stage 2 — Shared UI Components                    |
-| Last Completed Phase | Stage 2 closeout (plan.md Group 7)                |
-| Current Stage        | Stage 3 — Navigation and App Shell                |
-| Current Phase        | Not Started                                       |
-| Next Action          | Plan Stage 3 — Navigation and App Shell           |
-| Active Blockers      | None                                              |
-| Last Updated         | 2026-12-03                                        |
+| Item                 | Current Value                                    |
+| -------------------- | ------------------------------------------------ |
+| Last Completed Stage | Stage 2 — Shared UI Components                   |
+| Last Completed Phase | Phase 3.1 — Route groups and skeleton screens    |
+| Current Stage        | Stage 3 — Navigation and App Shell               |
+| Current Phase        | Group 2 (Phase 3.4) — Screen layouts             |
+| Next Action          | Implement Phase 3.4 — reusable screen containers |
+| Active Blockers      | None                                             |
+| Last Updated         | 2026-12-03                                       |
 
-**Next milestone:** Plan Stage 3 — Navigation and App Shell (route groups, bottom navigation, screen layouts). Stage 2 was merged to master via PR #3 (2026-12-03).
+**Next milestone:** Stage 3 in progress — 3.1 done (all planned routes exist as placeholders); next Groups 2–5 (screen containers, bottom tabs, tab skinning, transitions) per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.
