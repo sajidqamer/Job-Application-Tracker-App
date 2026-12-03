@@ -4,26 +4,26 @@ Applies to all new files. Referenced by `plan.md` Group 2 and decision D7 in `re
 
 ## Files
 
-| What | Convention | Example |
-| ---- | ---------- | ------- |
-| Source files | `kebab-case` | `application-card.tsx`, `use-camera.ts`, `date-utils.ts` |
-| Expo Router route files | reserved names only | `_layout.tsx`, `index.tsx`, `[id].tsx` |
-| Repository interfaces | `<domain>.repository.ts` | `application.repository.ts` |
-| Mock repository implementations | `<domain>.mock.ts` | `application.mock.ts` |
-| Mock fixture data | `<domain>.ts` under `src/lib/mock/data/` | `applications.ts` |
-| Theme tokens | `kebab-case` under `src/theme/` | `colors.ts`, `spacing.ts`, `typography.ts` |
+| What                            | Convention                               | Example                                                  |
+| ------------------------------- | ---------------------------------------- | -------------------------------------------------------- |
+| Source files                    | `kebab-case`                             | `application-card.tsx`, `use-camera.ts`, `date-utils.ts` |
+| Expo Router route files         | reserved names only                      | `_layout.tsx`, `index.tsx`, `[id].tsx`                   |
+| Repository interfaces           | `<domain>.repository.ts`                 | `application.repository.ts`                              |
+| Mock repository implementations | `<domain>.mock.ts`                       | `application.mock.ts`                                    |
+| Mock fixture data               | `<domain>.ts` under `src/lib/mock/data/` | `applications.ts`                                        |
+| Theme tokens                    | `kebab-case` under `src/theme/`          | `colors.ts`, `spacing.ts`, `typography.ts`               |
 
 ## Exports and identifiers
 
-| What | Convention | Example |
-| ---- | ---------- | ------- |
-| Components, types, interfaces | `PascalCase` | `ApplicationCard`, `ApplicationStatus` |
-| Hook functions | `useCamelCase` | `useApplications` |
-| Other functions, variables | `camelCase` | `formatDate`, `buildTimeline` |
-| Constants (module scope) | `SCREAMING_SNAKE_CASE` | `API_BASE_URL` |
-| Enumerated unions | lowercase string literals | `"applied" | "interview" | "offer" | "rejected"` |
-| Repository interface contracts | `<Domain>Repository` | `ApplicationRepository` |
-| Types from roadmap domain models | match tech-stack.md §6 | `Application`, `Company`, `ApplicationEvent`, `UserProfile` |
+| What                             | Convention                | Example                                                     |
+| -------------------------------- | ------------------------- | ----------------------------------------------------------- |
+| Components, types, interfaces    | `PascalCase`              | `ApplicationCard`, `ApplicationStatus`                      |
+| Hook functions                   | `useCamelCase`            | `useApplications`                                           |
+| Other functions, variables       | `camelCase`               | `formatDate`, `buildTimeline`                               |
+| Constants (module scope)         | `SCREAMING_SNAKE_CASE`    | `API_BASE_URL`                                              |
+| Enumerated unions                | lowercase string literals | `"applied"`, `"interview"`, `"offer"`, `"rejected"`         |
+| Repository interface contracts   | `<Domain>Repository`      | `ApplicationRepository`                                     |
+| Types from roadmap domain models | match tech-stack.md §6    | `Application`, `Company`, `ApplicationEvent`, `UserProfile` |
 
 ## Directories
 

@@ -6,57 +6,57 @@ How to know the implementation succeeded and can be merged. Run every command fr
 
 ### Phase 0.1 — Initialize Expo
 
-Roadmap acceptance: *"The starter application runs on Android and iOS."*
+Roadmap acceptance: _"The starter application runs on Android and iOS."_
 
-| # | Check | Command / evidence | Pass condition |
-| - | ----- | ------------------ | -------------- |
-| 0.1.1 | Dependency/config health | `npx expo-doctor` | No unresolved errors (warnings are recorded in `specs/progress.md` §8). |
-| 0.1.2 | App boots | `npx expo start` | Dev server starts; placeholder screen renders. |
-| 0.1.3 | Android renders | Emulator/device via `npx expo start --android` | Placeholder screen renders. |
-| 0.1.4 | iOS renders | Simulator/emulator; else web fallback `npx expo start --web` (decision D6) | Placeholder screen renders; fallback noted in progress.md if used. |
-| 0.1.5 | No dangling starter references | `grep -r "reset-project\|themed-text\|app-tabs\|animated-icon\|use-color-scheme" src/ package.json` | No matches outside comments/history. |
+| #     | Check                          | Command / evidence                                                                                  | Pass condition                                                          |
+| ----- | ------------------------------ | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 0.1.1 | Dependency/config health       | `npx expo-doctor`                                                                                   | No unresolved errors (warnings are recorded in `specs/progress.md` §8). |
+| 0.1.2 | App boots                      | `npx expo start`                                                                                    | Dev server starts; placeholder screen renders.                          |
+| 0.1.3 | Android renders                | Emulator/device via `npx expo start --android`                                                      | Placeholder screen renders.                                             |
+| 0.1.4 | iOS renders                    | Simulator/emulator; else web fallback `npx expo start --web` (decision D6)                          | Placeholder screen renders; fallback noted in progress.md if used.      |
+| 0.1.5 | No dangling starter references | `grep -r "reset-project\|themed-text\|app-tabs\|animated-icon\|use-color-scheme" src/ package.json` | No matches outside comments/history.                                    |
 
 ### Phase 0.2 — Configure TypeScript
 
-Roadmap acceptance: *"TypeScript checks pass."*
+Roadmap acceptance: _"TypeScript checks pass."_
 
-| # | Check | Command / evidence | Pass condition |
-| - | ----- | ------------------ | -------------- |
-| 0.2.1 | Typecheck script exists | `npm run typecheck` | Runs and exits 0. |
-| 0.2.2 | Strict mode enforced | `tsconfig.json` contains `"strict": true` | Yes. |
-| 0.2.3 | Aliases resolve | `src/app/index.tsx` imports via `@/` | `typecheck` passes with the alias import present. |
+| #     | Check                   | Command / evidence                        | Pass condition                                    |
+| ----- | ----------------------- | ----------------------------------------- | ------------------------------------------------- |
+| 0.2.1 | Typecheck script exists | `npm run typecheck`                       | Runs and exits 0.                                 |
+| 0.2.2 | Strict mode enforced    | `tsconfig.json` contains `"strict": true` | Yes.                                              |
+| 0.2.3 | Aliases resolve         | `src/app/index.tsx` imports via `@/`      | `typecheck` passes with the alias import present. |
 
 ### Phase 0.3 — Configure code quality
 
-Roadmap acceptance: *"The project passes linting and formatting checks."*
+Roadmap acceptance: _"The project passes linting and formatting checks."_
 
-| # | Check | Command / evidence | Pass condition |
-| - | ----- | ------------------ | -------------- |
-| 0.3.1 | ESLint | `npm run lint` | Exits 0, zero errors. |
-| 0.3.2 | Prettier | `npm run format:check` | Exits 0, no unformatted files. |
+| #     | Check         | Command / evidence                                  | Pass condition                                    |
+| ----- | ------------- | --------------------------------------------------- | ------------------------------------------------- |
+| 0.3.1 | ESLint        | `npm run lint`                                      | Exits 0, zero errors.                             |
+| 0.3.2 | Prettier      | `npm run format:check`                              | Exits 0, no unformatted files.                    |
 | 0.3.3 | Scripts wired | `package.json` has `lint`, `format`, `format:check` | All present and use `npx expo install`ed tooling. |
 
 ### Phase 0.4 — Establish folder structure
 
-Roadmap acceptance: *"Routes, features, shared components, themes, types, and mock data have clear locations."*
+Roadmap acceptance: _"Routes, features, shared components, themes, types, and mock data have clear locations."_
 
-| # | Check | Evidence | Pass condition |
-| - | ----- | -------- | -------------- |
-| 0.4.1 | Tree matches tech-stack.md §3 | `git ls-files src/` diffed against the structure list in `plan.md` Group 4 | All directories exist and are tracked. |
-| 0.4.2 | No premature backend dirs | `src/repositories/neon/` must **not** exist | Absent. |
-| 0.4.3 | Placeholder route groups render | App boots; `(auth)` and `(tabs)` placeholders reachable | No crash, no missing-route errors. |
-| 0.4.4 | Skeleton passes tooling | `npm run typecheck && npm run lint && npm run format:check` | All exit 0. |
+| #     | Check                           | Evidence                                                                   | Pass condition                         |
+| ----- | ------------------------------- | -------------------------------------------------------------------------- | -------------------------------------- |
+| 0.4.1 | Tree matches tech-stack.md §3   | `git ls-files src/` diffed against the structure list in `plan.md` Group 4 | All directories exist and are tracked. |
+| 0.4.2 | No premature backend dirs       | `src/repositories/neon/` must **not** exist                                | Absent.                                |
+| 0.4.3 | Placeholder route groups render | App boots; `(auth)` and `(tabs)` placeholders reachable                    | No crash, no missing-route errors.     |
+| 0.4.4 | Skeleton passes tooling         | `npm run typecheck && npm run lint && npm run format:check`                | All exit 0.                            |
 
 ### Phase 0.5 — Configure assets
 
-Roadmap acceptance: *"Assets load correctly."*
+Roadmap acceptance: _"Assets load correctly."_
 
-| # | Check | Evidence | Pass condition |
-| - | ----- | -------- | -------------- |
-| 0.5.1 | `app.json` asset paths resolve | Every `icon`, `splash-icon`, `android-icon-*`, `favicon` path exists on disk | All present. |
-| 0.5.2 | No missing-asset warnings | Boot log on both platforms (or web fallback) | No asset warnings. |
-| 0.5.3 | Font infrastructure | `assets/fonts/` exists; font decision recorded | Directory present, decision noted in progress.md. |
-| 0.5.4 | Company logo directory | `assets/images/logos/` exists | Present with `.gitkeep`. |
+| #     | Check                          | Evidence                                                                     | Pass condition                                    |
+| ----- | ------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------- |
+| 0.5.1 | `app.json` asset paths resolve | Every `icon`, `splash-icon`, `android-icon-*`, `favicon` path exists on disk | All present.                                      |
+| 0.5.2 | No missing-asset warnings      | Boot log on both platforms (or web fallback)                                 | No asset warnings.                                |
+| 0.5.3 | Font infrastructure            | `assets/fonts/` exists; font decision recorded                               | Directory present, decision noted in progress.md. |
+| 0.5.4 | Company logo directory         | `assets/images/logos/` exists                                                | Present with `.gitkeep`.                          |
 
 ## 2. Definition of Done (roadmap §3) — merge-blocking checklist
 

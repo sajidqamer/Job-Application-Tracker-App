@@ -1,9 +1,6 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(npx expo-doctor *)",
-      "Bash(npx expo *)"
-    ]
+    "allow": ["Bash(npx expo-doctor *)", "Bash(npx expo *)"]
   },
   "enabledPlugins": {
     "expo@claude-plugins-official": true
