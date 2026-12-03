@@ -8,7 +8,7 @@
  */
 import { ScrollView, StyleSheet, View, Text } from "react-native";
 import { Plus, Briefcase, Bell } from "lucide-react-native";
-import { Button, type ButtonVariant } from "@/components/ui";
+import { Button, StatusBadge, type ButtonVariant, type ApplicationStatus } from "@/components/ui";
 import { colors, space, typography } from "@/theme";
 
 const buttonVariants: ButtonVariant[] = [
@@ -19,6 +19,8 @@ const buttonVariants: ButtonVariant[] = [
   "destructive",
   "iconButton",
 ];
+
+const statuses: ApplicationStatus[] = ["applied", "interview", "offer", "rejected"];
 
 export default function Components() {
   return (
@@ -55,6 +57,18 @@ export default function Components() {
       <Button variant="primary" label="Loading" loading onPress={() => undefined} />
       <Button variant="iconButton" icon={Bell} loading onPress={() => undefined} />
 
+      <Text style={styles.section}>Status badges</Text>
+      <View style={styles.badgeRow}>
+        {statuses.map((status) => (
+          <StatusBadge key={status} status={status} />
+        ))}
+      </View>
+      <View style={styles.badgeRow}>
+        {statuses.map((status) => (
+          <StatusBadge key={status} status={status} size="sm" />
+        ))}
+      </View>
+
       <View style={styles.spacer} />
     </ScrollView>
   );
@@ -73,6 +87,11 @@ const styles = StyleSheet.create({
     ...typography.sectionHeading,
     color: colors.text.primary,
     marginTop: space.lg,
+  },
+  badgeRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: space.sm,
   },
   spacer: {
     height: space.xxxl,

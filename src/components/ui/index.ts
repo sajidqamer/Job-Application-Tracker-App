@@ -5,3 +5,4 @@
  */
 export { Button, type ButtonVariant } from "./button";
 export { Icon, type IconSize } from "./icon-wrapper";
+export { StatusBadge, type ApplicationStatus } from "./status-badge";

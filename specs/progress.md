@@ -109,8 +109,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
-- Implementation: In Progress — icon setup (Group 0) + Phase 2.1 complete
-- Verification: Group 0 and Phase 2.1 verified (see §6); phases 2.2–2.6 pending
+- Implementation: In Progress — Group 0 + Phases 2.1, 2.4 complete
+- Verification: Group 0, Phase 2.1, and Phase 2.4 verified (see §6); phases 2.2–2.6 pending
 - Completed date: —
 
 **Notes:**
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                |
-| ----------------- | ---------------------------------------------------- |
-| Current Stage     | Stage 2 — Shared UI Components                       |
-| Current Phase     | Phase 2.1 — Buttons (completed)                      |
-| Phase Objective   | Six button variants, four states, token-only styling |
-| Phase Status      | Completed                                            |
-| Started Date      | 2026-12-03                                           |
-| Target Completion | 2026-12-03                                           |
-| Completed Date    | 2026-12-03                                           |
+| Field             | Value                                         |
+| ----------------- | --------------------------------------------- |
+| Current Stage     | Stage 2 — Shared UI Components                |
+| Current Phase     | Phase 2.4 — Status components (completed)     |
+| Phase Objective   | Four semantic status badges from color tokens |
+| Phase Status      | Completed                                     |
+| Started Date      | 2026-12-03                                    |
+| Target Completion | 2026-12-03                                    |
+| Completed Date    | 2026-12-03                                    |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,44 @@ Icon setup checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 2.4 — Status components
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: The four semantic status badges (Applied, Interview, Offer, Rejected).
+
+**Implemented:**
+
+- Created `src/components/ui/status-badge.tsx`: maps the `ApplicationStatus` union (documented stub matching tech-stack.md §6 naming until Stage 5 domain types land) to the `colors.status` `{ bg, text }` pairs; pill shape (`radii.full`), `sm`/`md` sizes, `accessibilityRole="text"` with status label.
+- Added to the barrel; showcase extended with all four badges in both sizes.
+
+**Files Created:**
+
+- `src/components/ui/status-badge.tsx`
+
+**Files Modified:**
+
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (showcase section)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass (2 prettier violations fixed by format). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles with the badge module. SSR output is an empty hydration shell (Expo Router client-side rendering) — final visual badge check happens on device/web, consistent with the D6 fallback pattern used throughout.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Status union kept as a stub in the component file rather than importing from `@/types` — the placeholder types module stays alias-proof-only until Stage 5.
+
+**Git Commit:**
+
+- `feat(2.4):` (this commit)
 
 #### 2.1 — Buttons
 
@@ -1070,10 +1108,10 @@ Update this section after each stage review.
 | Item                 | Current Value                         |
 | -------------------- | ------------------------------------- |
 | Last Completed Stage | Stage 1 — Design System               |
-| Last Completed Phase | Phase 2.1 — Buttons                   |
+| Last Completed Phase | Phase 2.4 — Status components         |
 | Current Stage        | Stage 2 — Shared UI Components        |
-| Current Phase        | Phase 2.4 — Status components         |
-| Next Action          | Implement Phase 2.4 (plan.md Group 2) |
+| Current Phase        | Phase 2.2 — Inputs                    |
+| Next Action          | Implement Phase 2.2 (plan.md Group 3) |
 | Active Blockers      | None                                  |
 | Last Updated         | 2026-12-03                            |
 
