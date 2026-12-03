@@ -44,12 +44,10 @@ export function Screen({
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
 
-  const screenStyle: StyleProp<ViewStyle> = [
-    styles.screen,
-    !noPadding && styles.horizontalPadding,
-    { paddingTop: insets.top, paddingBottom: insets.bottom },
-    contentContainerStyle,
-  ];
+  const insetsStyle: StyleProp<ViewStyle> = {
+    paddingTop: insets.top,
+    paddingBottom: insets.bottom,
+  };
 
   if (keyboardAvoiding) {
     const behavior = Platform.OS === "ios" ? "padding" : "height";
@@ -61,10 +59,17 @@ export function Screen({
   }
 
   if (scrollable) {
+    // The content container must NOT carry `flex: 1` — a fixed-height
+    // container cannot grow past the viewport and the ScrollView would
+    // never scroll. Background and insets go on the ScrollView itself.
     return (
       <ScrollView
-        style={styles.flex}
-        contentContainerStyle={screenStyle}
+        style={[styles.flex, styles.screen]}
+        contentContainerStyle={[
+          !noPadding && styles.horizontalPadding,
+          insetsStyle,
+          contentContainerStyle,
+        ]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
@@ -72,6 +77,13 @@ export function Screen({
       </ScrollView>
     );
   }
+
+  const screenStyle: StyleProp<ViewStyle> = [
+    styles.screen,
+    !noPadding && styles.horizontalPadding,
+    insetsStyle,
+    contentContainerStyle,
+  ];
 
   return <View style={screenStyle}>{children}</View>;
 }
