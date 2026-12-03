@@ -95,13 +95,13 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-1-design-system/`)
-- Implementation: In Progress — Phases 1.1–1.2 complete
-- Verification: Phases 1.1–1.2 verified (see §6); remaining phases pending
+- Implementation: In Progress — Phases 1.1–1.3 complete
+- Verification: Phases 1.1–1.3 verified (see §6); remaining phases pending
 - Completed date: —
 
 **Notes:**
 
-- Define colors, typography, spacing, borders, radii, and shadows. _(Colors done in 1.1; typography done in 1.2 — Inter loaded at the root with the splash-hold pattern, six-role type scale in `src/theme/typography.ts`.)_
+- Define colors, typography, spacing, borders, radii, and shadows. _(Colors 1.1; typography 1.2; spacing/sizing 1.3 — 4pt scale, radii, control heights, icon sizes, paddings in `src/theme/spacing.ts`.)_
 - Establish reusable theme tokens.
 - Support the intended light visual design. _(Done for colors: light-only palette per decision D2.)_
 
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                         |
-| ----------------- | ------------------------------------------------------------- |
-| Current Stage     | Stage 1 — Design System                                       |
-| Current Phase     | Phase 1.2 — Define typography (completed)                     |
-| Phase Objective   | Inter font loaded at the root; complete role-named type scale |
-| Phase Status      | Completed                                                     |
-| Started Date      | 2026-12-03                                                    |
-| Target Completion | 2026-12-03                                                    |
-| Completed Date    | 2026-12-03                                                    |
+| Field             | Value                                                   |
+| ----------------- | ------------------------------------------------------- |
+| Current Stage     | Stage 1 — Design System                                 |
+| Current Phase     | Phase 1.3 — Define spacing and sizing (completed)       |
+| Phase Objective   | One spacing/sizing vocabulary for all future components |
+| Phase Status      | Completed                                               |
+| Started Date      | 2026-12-03                                              |
+| Target Completion | 2026-12-03                                              |
+| Completed Date    | 2026-12-03                                              |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,46 @@ Phase 1.1 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 1.3 — Define spacing and sizing
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: One spacing/sizing vocabulary covering the roadmap bullets: spacing scale, radii, input/button heights, icon sizes, card padding, screen horizontal padding.
+
+**Implemented:**
+
+- Created `src/theme/spacing.ts` on a 4pt base grid: `space` (xs 4 → xxxl 32), `radii` (sm 12 inputs/chips, md 14 buttons, lg 16 cards, xl 20 hero containers, full pills), `controlHeight` (input 50, button 50, chip 34, tabBar 60, iconButton 40), `iconSize` (sm 16 / md 20 / lg 24 / xl 32), `padding` (card 16, cardLg 20, screen 20, sheet 24).
+- Values derived from the reference's proportions (inputs ≈ 50pt tall, chips ≈ 34pt, cards ≈ 16pt padding, ≈ 20pt screen margins).
+
+**Files Created:**
+
+- `src/theme/spacing.ts`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck`.
+- Lint: Pass — `npm run lint`.
+- Format: Pass — `npm run format:check`.
+- Manual QA: App boots — root page HTTP 200, Android entry bundle compiles, no errors.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- `radii.full = 9999` as the pill/circle constant (RN has no percentage-radius on all shapes without size coupling).
+- Control heights named by role (input/button/chip) rather than size names, so Stage 2 components pick semantically.
+
+**Git Commit:**
+
+- `feat(1.3):` (this commit)
 
 #### 1.2 — Define typography
 
@@ -860,10 +900,10 @@ Update this section after each stage review.
 | Item                 | Current Value                                               |
 | -------------------- | ----------------------------------------------------------- |
 | Last Completed Stage | Stage 0 — Project Foundation                                |
-| Last Completed Phase | 1.2 — Define typography                                     |
+| Last Completed Phase | 1.3 — Define spacing and sizing                             |
 | Current Stage        | Stage 1 — Design System                                     |
-| Current Phase        | 1.3 — Define spacing and sizing                             |
-| Next Action          | Implement Phase 1.3 (plan.md Group 3) on the feature branch |
+| Current Phase        | 1.4 — Define shadows and elevations                         |
+| Next Action          | Implement Phase 1.4 (plan.md Group 4) on the feature branch |
 | Active Blockers      | None                                                        |
 | Last Updated         | 2026-12-03                                                  |
 
