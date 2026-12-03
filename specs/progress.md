@@ -79,8 +79,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-0-project-foundation/`)
-- Implementation: In Progress — Phase 0.1 complete
-- Verification: Phase 0.1 verified (see §6); remaining phases pending
+- Implementation: In Progress — Phases 0.1–0.2 complete
+- Verification: Phases 0.1–0.2 verified (see §6); remaining phases pending
 - Completed date: —
 
 **Notes:**
@@ -369,8 +369,8 @@ Use this section to identify the exact phase currently being implemented.
 | Field             | Value                                            |
 | ----------------- | ------------------------------------------------ |
 | Current Stage     | Stage 0                                          |
-| Current Phase     | Phase 0.1 — Initialize Expo (completed)          |
-| Phase Objective   | Starter application runs on Android and iOS     |
+| Current Phase     | Phase 0.2 — Configure TypeScript (completed)     |
+| Phase Objective   | Strict TypeScript with path aliases, enforced by a script |
 | Phase Status      | Completed                                        |
 | Started Date      | 2026-12-03                                       |
 | Target Completion | 2026-12-03                                       |
@@ -378,7 +378,7 @@ Use this section to identify the exact phase currently being implemented.
 
 ### Current Phase Tasks
 
-Phase 0.1 checklist (all verified):
+Phase 0.2 checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -387,7 +387,7 @@ Phase 0.1 checklist (all verified):
 - [x] Approve implementation plan.
 - [x] Implement the phase.
 - [x] Run relevant checks and tests.
-- [x] Review visual and functional results. *(Web render confirmed; Android/iOS verified by clean bundle compilation — no emulators attached, fallback per decision D6.)*
+- [x] Review visual and functional results.
 - [x] Update progress tracker.
 - [x] Commit verified changes.
 
@@ -396,6 +396,49 @@ Phase 0.1 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 0.2 — Configure TypeScript
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Strict TypeScript with working path aliases, enforced by a script.
+
+**Implemented:**
+
+- Verified `tsconfig.json` already has `"strict": true` and both aliases (`@/*` → `./src/*`, `@/assets/*` → `./assets/*`) — confirmed, not redesigned.
+- Added the `typecheck` npm script.
+- Proved alias resolution with a placeholder `@/types` import in the home screen; both files are marked for removal in Stage 5 when real domain types land.
+- Documented naming conventions in the Stage 0 planning package (`naming-conventions.md`).
+
+**Files Created:**
+
+- `src/types/index.ts` (placeholder alias-proof module)
+- `specs/2026-12-03-stage-0-project-foundation/naming-conventions.md`
+
+**Files Modified:**
+
+- `package.json` (added `typecheck` script)
+- `src/app/index.tsx` (alias import)
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck` exits 0 with the alias import present.
+- Lint: Not Run (not configured yet — Phase 0.3)
+- Tests: Not Run (no test suite configured)
+- Manual QA: App boots after the change — dev server up, Android entry bundle compiles with HTTP 200.
+
+**Issues / Blockers:**
+
+- None (a stale dev-server process was left holding port 8081 from Phase 0.1's session; killed during verification).
+
+**Decisions Made:**
+
+- Alias proof kept as a comment-only placeholder module rather than a fake domain type, so Stage 5 cleanup is a two-file delete.
+
+**Git Commit:**
+
+- `build(0.2):` (this commit)
 
 #### 0.1 — Initialize Expo
 
@@ -598,10 +641,10 @@ Update this section after each stage review.
 | Item                 | Current Value                                              |
 | -------------------- | ---------------------------------------------------------- |
 | Last Completed Stage | None                                                       |
-| Last Completed Phase | 0.1 — Initialize Expo                                      |
+| Last Completed Phase | 0.2 — Configure TypeScript                                 |
 | Current Stage        | Stage 0 — Project Foundation                               |
-| Current Phase        | 0.2 — Configure TypeScript                                 |
-| Next Action          | Implement Phase 0.2 (plan.md Group 2) on the feature branch |
+| Current Phase        | 0.3 — Configure code quality                               |
+| Next Action          | Implement Phase 0.3 (plan.md Group 3) on the feature branch |
 | Active Blockers      | None                                                       |
 | Last Updated         | 2026-12-03                                                 |
 

@@ -1,5 +1,9 @@
 import { StyleSheet, Text, View } from "react-native";
 
+// Path-alias proof (Stage 0, Phase 0.2): resolves `@/*` → `./src/*`.
+// Remove together with src/types/index.ts in Stage 5 when real domain types land.
+import "@/types";
+
 export default function Index() {
   return (
     <View style={styles.container}>
