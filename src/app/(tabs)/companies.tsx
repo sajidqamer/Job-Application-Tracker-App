@@ -108,15 +108,17 @@ const styles = StyleSheet.create({
   stack: {
     gap: space.md,
   },
-  // Two cards per row (home's metric-grid trick): each cell grows to fill
-  // half the row minus its share of the gap.
+  // Two cards per row: each cell starts at half the row and shrinks by its
+  // share of the column gap, so a full row spans edge to edge and a lone
+  // trailing cell stays at exactly half width.
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: space.sm,
   },
   cell: {
-    flexBasis: "45%",
+    flexBasis: "50%",
+    flexShrink: 1,
   },
   logoText: {
     ...typography.label,
