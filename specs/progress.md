@@ -123,7 +123,7 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-3-navigation-app-shell/`)
-- Implementation: In Progress — Phases 3.1, 3.4, 3.2 completed (2026-12-03); Groups 3.3/3.5 next
+- Implementation: In Progress — Phases 3.1, 3.4, 3.2, 3.3 completed (2026-12-03); Group 3.5 next
 - Verification: Not Started (per-phase entries in §6)
 - Completed date: —
 
@@ -131,7 +131,7 @@ The AI coding agent must follow these rules throughout development:
 
 - Configure Expo Router. _(Route surface laid out in the planning package's planned route surface; Phase 3.1 created all planned routes as placeholders.)_
 - Implement authentication and main application route groups. _(Phase 3.1: `(auth)` Stack layout + placeholders; tab screens as placeholders pending 3.2.)_
-- Build tab navigation and shared layouts. _(3.4 done in Group 2: `Screen` container in `src/components/layout/` with safe-area insets, scrollable/no-padding variants, and iOS keyboard avoidance; placeholders render inside it. 3.2 done in Group 3: `(tabs)/_layout.tsx` is a real four-tab `Tabs` navigator — switching works; icon/label skinning lands in 3.3.)_
+- Build tab navigation and shared layouts. _(3.4 done in Group 2: `Screen` container in `src/components/layout/` with safe-area insets, scrollable/no-padding variants, and iOS keyboard avoidance; placeholders render inside it. 3.2 done in Group 3: `(tabs)/_layout.tsx` is a real four-tab `Tabs` navigator — switching works. 3.3 done in Group 4: tab bar skinned — Lucide icons (Home / FileText / Building2 / User), `colors.tabBar` tints/background, `controlHeight.tabBar` height + bottom safe-area inset, Inter labels.)_
 - Verify navigation and screen transitions. _(Not started — plan Group 5.)_
 
 #### Stage 4 — Authentication UI (Mock)
@@ -367,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                        |
-| ----------------- | ------------------------------------------------------------ |
-| Current Stage     | Stage 3 — Navigation and App Shell                           |
-| Current Phase     | Group 4 (Phase 3.3) — Tab layouts (next)                     |
-| Phase Objective   | Bottom navigation: four working tabs (Phase 3.2 — completed) |
-| Phase Status      | Completed (3.2); 3.3 not started                             |
-| Started Date      | 2026-12-03                                                   |
-| Target Completion | 2026-12-03                                                   |
-| Completed Date    | 2026-12-03                                                   |
+| Field             | Value                                                      |
+| ----------------- | ---------------------------------------------------------- |
+| Current Stage     | Stage 3 — Navigation and App Shell                         |
+| Current Phase     | Group 5 (Phase 3.5) — Navigation transitions (next)        |
+| Phase Objective   | Tab bar skinning: icons, labels, active states (Phase 3.3) |
+| Phase Status      | Completed (3.3); 3.5 not started                           |
+| Started Date      | 2026-12-03                                                 |
+| Target Completion | 2026-12-03                                                 |
+| Completed Date    | 2026-12-03                                                 |
 
 ### Current Phase Tasks
 
-Phase 3.2 checklist (all verified):
+Phase 3.3 checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -397,6 +397,45 @@ Phase 3.2 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 3.3 — Tab layouts
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Icons, labels, active states, and navigation behavior on the tab bar.
+
+**Implemented:**
+
+- Skinned `(tabs)/_layout.tsx`: one Lucide icon family per tab — Home / FileText / Building2 / User for home / applications / companies / profile — sized via `iconSize.md`, colored per focused state from `colors.tabBar.active` / `.inactive` (`tabBarActiveTintColor` / `tabBarInactiveTintColor`).
+- Bar background from `colors.tabBar.background`, height from `controlHeight.tabBar` plus the bottom safe-area inset (`useSafeAreaInsets`) so the bar clears the home indicator; labels use `typography.label` (Inter, 13pt).
+- No design values defined in the layout file — everything consumed through `@/theme` (token-discipline grep clean; the single `fontSize:` reference reads the token, not a value).
+
+**Files Created:**
+
+- None
+
+**Files Modified:**
+
+- `src/app/(tabs)/_layout.tsx` (placeholder icons/labels → full tab bar skin)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- Manual QA: Dev server boots (port 8095); `/`, `/home`, `/applications`, `/companies`, `/profile` all HTTP 200; Android entry bundle compiles HTTP 200 with the tab-bar skin in the graph (`tabBarActiveTintColor` / `tabBarIcon` / `tabBarStyle` present); zero errors in server output. Tab switching itself was proven in 3.2 — 3.3 changes only the skin.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Bottom safe-area inset added to the bar height explicitly — once a custom `tabBarStyle.height` is set, react-navigation no longer applies the safe area automatically, so `paddingBottom: insets.bottom` keeps the labels off the home indicator on iOS.
+- Icon stroke kept at Lucide's default (2) with no per-state weight change — the active state is carried by the `colors.tabBar` tint switch alone, keeping the skin token-only.
+
+**Git Commit:**
+
+- `feat(3.3):` (this commit)
 
 #### 3.2 — Bottom navigation
 
@@ -1426,14 +1465,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                          |
-| -------------------- | -------------------------------------- |
-| Last Completed Stage | Stage 2 — Shared UI Components         |
-| Last Completed Phase | Phase 3.2 — Bottom navigation          |
-| Current Stage        | Stage 3 — Navigation and App Shell     |
-| Current Phase        | Group 4 (Phase 3.3) — Tab layouts      |
-| Next Action          | Implement Phase 3.3 — tab bar skinning |
-| Active Blockers      | None                                   |
-| Last Updated         | 2026-12-03                             |
+| Item                 | Current Value                                |
+| -------------------- | -------------------------------------------- |
+| Last Completed Stage | Stage 2 — Shared UI Components               |
+| Last Completed Phase | Phase 3.3 — Tab layouts                      |
+| Current Stage        | Stage 3 — Navigation and App Shell           |
+| Current Phase        | Group 5 (Phase 3.5) — Navigation transitions |
+| Next Action          | Implement Phase 3.5 — stack transitions      |
+| Active Blockers      | None                                         |
+| Last Updated         | 2026-12-03                                   |
 
-**Next milestone:** Stage 3 in progress — 3.1, 3.4, 3.2 done (tabs navigate; all planned routes exist as placeholders); next Groups 4–5 (tab skinning, stack transitions) per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.
+**Next milestone:** Stage 3 in progress — 3.1, 3.4, 3.2, 3.3 done (tabs navigate and the bar is skinned; all planned routes exist as placeholders); next Group 5 (stack transitions, `feat(3.5)`) then Stage closeout per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.

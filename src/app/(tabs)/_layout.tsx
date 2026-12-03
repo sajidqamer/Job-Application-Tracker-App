@@ -1,21 +1,76 @@
 import { Tabs } from "expo-router";
+import { Building2, FileText, Home, User } from "lucide-react-native";
+import { ViewStyle } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { colors, controlHeight, iconSize, typography } from "@/theme";
 
 /**
- * Bottom tab navigator for the main application route group (Stage 3, Phase 3.2).
+ * Bottom tab navigator for the main application route group (Stage 3).
  *
- * Four tabs per the plan: Home, Applications, Companies, Profile. Headers are
- * disabled here — tab screens are plain `Screen` containers for now, and real
- * per-screen headers arrive with the domain stages (4, 6–9). Icons, labels,
- * and the styled tab bar skin land in Phase 3.3 (plan Group 4); this phase
- * proves tab switching works.
+ * Phase 3.3 (plan Group 4) skins the bar: one Lucide icon family per tab,
+ * active/inactive tints from `colors.tabBar`, background, bar height from
+ * `controlHeight.tabBar`, and Inter labels from the typography tokens.
+ * No design values are defined here — everything comes from `@/theme`.
  */
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
+
+  const tabBarStyle: ViewStyle = {
+    backgroundColor: colors.tabBar.background,
+    height: controlHeight.tabBar + insets.bottom,
+    paddingBottom: insets.bottom,
+  };
+
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
-      <Tabs.Screen name="home" options={{ title: "Home" }} />
-      <Tabs.Screen name="applications" options={{ title: "Applications" }} />
-      <Tabs.Screen name="companies" options={{ title: "Companies" }} />
-      <Tabs.Screen name="profile" options={{ title: "Profile" }} />
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: colors.tabBar.active,
+        tabBarInactiveTintColor: colors.tabBar.inactive,
+        tabBarStyle,
+        tabBarLabelStyle: {
+          fontFamily: typography.label.fontFamily,
+          fontSize: typography.label.fontSize,
+        },
+      }}
+    >
+      <Tabs.Screen
+        name="home"
+        options={{
+          title: "Home",
+          tabBarIcon: ({ color, focused }) => (
+            <Home size={iconSize.md} color={color} strokeWidth={focused ? 2.4 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="applications"
+        options={{
+          title: "Applications",
+          tabBarIcon: ({ color, focused }) => (
+            <FileText size={iconSize.md} color={color} strokeWidth={focused ? 2.4 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="companies"
+        options={{
+          title: "Companies",
+          tabBarIcon: ({ color, focused }) => (
+            <Building2 size={iconSize.md} color={color} strokeWidth={focused ? 2.4 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ color, focused }) => (
+            <User size={iconSize.md} color={color} strokeWidth={focused ? 2.4 : 2} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
