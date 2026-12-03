@@ -59,6 +59,23 @@ export const colors = {
   },
 
   /**
+   * Destructive-action family — distinct from the `status.rejected`
+   * badge tint: deeper red for fills/text on white, used by the
+   * destructive button, error feedback, and delete actions
+   * (Stage 2 decision D7).
+   */
+  destructive: {
+    /** Destructive button fill. */
+    default: "#DC2626",
+    /** Pressed state of destructive fills. */
+    pressed: "#B91C1C",
+    /** Soft red tint for error surfaces. */
+    light: "#FDE8E8",
+    /** Deep red text/icons on light surfaces. */
+    text: "#B91C1C",
+  },
+
+  /**
    * Semantic application-status colors, each as a tinted badge:
    * background + text pair, matching the reference badges.
    */
@@ -91,17 +108,30 @@ export const colors = {
 
   /**
    * Pastel dashboard metric-card tints (Total / Applied / Interviews /
-   * Offers cards on the home screen).
+   * Offers cards on the home screen), each with a deep accent for the
+   * card's icon and value (Stage 2 token amendment, like D7).
    */
   metricTints: {
     /** "24 Total" card. */
-    lavender: "#EDE9FB",
+    lavender: {
+      bg: "#EDE9FB",
+      icon: "#6C5CE7",
+    },
     /** "12 Applied" card. */
-    green: "#E6F6EC",
+    green: {
+      bg: "#E6F6EC",
+      icon: "#1B7A3D",
+    },
     /** "7 Interviews" card. */
-    orange: "#FDEFDD",
+    orange: {
+      bg: "#FDEFDD",
+      icon: "#D97706",
+    },
     /** "2 Offers" card. */
-    red: "#FDE8E8",
+    red: {
+      bg: "#FDE8E8",
+      icon: "#C43C3C",
+    },
   },
 
   /** Bottom tab bar. */
@@ -112,5 +142,10 @@ export const colors = {
     active: "#6C5CE7",
     /** Tab bar background. */
     background: "#FFFFFF",
+  },
+
+  /** Modal/sheet scrim over the screen (near-black at 40%). */
+  overlay: {
+    scrim: "rgba(26, 26, 46, 0.4)",
   },
 } as const;

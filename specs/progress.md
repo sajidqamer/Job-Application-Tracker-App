@@ -107,17 +107,17 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 2 — Shared UI Components
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
+- Status: Completed
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
+- Implementation: Completed — Group 0 + all phases (2.1–2.6) (2026-12-03)
+- Verification: Completed — full validation.md gate passed (2026-12-03): typecheck/lint/format clean; design-discipline greps green (no hexes, font sizes, or shadow values in `src/components/` or the showcase); all 30 components in the barrel; boot verified on web render + Android bundle. `expo-doctor`: 19/20 — the failing check is the network-dependent "React Native Directory metadata" lookup ("unexpected server response", twice), not a package mismatch; the SDK version-validation check passes. Recorded as environment note in §8.
+- Completed date: 2026-12-03
 
 **Notes:**
 
-- Build reusable buttons, inputs, cards, badges, avatars, toggles, modals, and other required UI primitives.
-- Include loading, empty, error, and confirmation states.
-- Verify components across relevant screen sizes.
+- Build reusable buttons, inputs, cards, badges, avatars, toggles, modals, and other required UI primitives. _(Done: 30 components across Phases 2.1–2.6, all token-only styling.)_
+- Include loading, empty, error, and confirmation states. _(Done in 2.5/2.6: modal family + confirmation dialog; loading/skeleton/empty/error/success.)_
+- Verify components across relevant screen sizes. _(Verification vehicle: dev-only showcase route `(dev)/components` per decision D2 — kept as an internal tool at closeout; visual device sweep belongs to Stage 11.)_
 
 #### Stage 3 — Navigation & App Shell
 
@@ -367,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                 |
-| ----------------- | ----------------------------------------------------- |
-| Current Stage     | Stage 1 — Stage closeout (plan.md Group 6)            |
-| Current Phase     | Stage 1 closeout (completed)                          |
-| Phase Objective   | Run the full validation.md gate and close out Stage 1 |
-| Phase Status      | Completed                                             |
-| Started Date      | 2026-12-03                                            |
-| Target Completion | 2026-12-03                                            |
-| Completed Date    | 2026-12-03                                            |
+| Field             | Value                                       |
+| ----------------- | ------------------------------------------- |
+| Current Stage     | Stage 2 — Stage closeout (plan.md Group 7)  |
+| Current Phase     | Stage 2 closeout (completed)                |
+| Phase Objective   | Run the full validation.md gate and close out Stage 2 |
+| Phase Status      | Completed                                   |
+| Started Date      | 2026-12-03                                  |
+| Target Completion | 2026-12-03                                  |
+| Completed Date    | 2026-12-03                                  |
 
 ### Current Phase Tasks
 
-Stage 1 closeout checklist (all verified):
+Icon setup checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -397,6 +397,313 @@ Stage 1 closeout checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 2.6 — Feedback components
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: The five feedback types — loading, skeleton, empty, error, success.
+
+**Implemented:**
+
+- `loading-indicator.tsx` — centered spinner (primary color) + optional label, `accessibilityRole="progressbar"`.
+- `skeleton.tsx` — muted rounded placeholder block, width/height/rounded props.
+- `empty-state.tsx` — icon bubble (primary tint), title, body, optional CTA — **composes** `Button` + `Icon`.
+- `error-state.tsx` — destructive icon bubble, retry outline button — **composes** `Button` + `Icon`.
+- `success-feedback.tsx` — green check bubble (reuses `colors.status.applied` pair for the success semantics).
+- All added to the barrel; showcase extended with all five.
+
+**Files Created:**
+
+- `src/components/ui/{loading-indicator,skeleton,empty-state,error-state,success-feedback}.tsx`
+
+**Files Modified:**
+
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (feedback section)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass (2 prettier violations fixed by format). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Success feedback reuses the `status.applied` color pair for its check bubble — one green family for both badges and success states, matching the reference.
+
+**Git Commit:**
+
+- `feat(2.6):` (this commit)
+
+#### 2.5 — Other shared components
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: The twelve shared primitives (icon wrapper already built in Phase 2.1's commit per D3).
+
+**Implemented:**
+
+- `avatar.tsx` — circular image/initials avatar, sm/md/lg.
+- `logo.tsx` — letter-mark/image logo box (company assets arrive in Stage 5).
+- `divider.tsx` — hairline using `colors.border`.
+- `section-heading.tsx` — section title + optional "View All" action.
+- `back-button.tsx` — circular chevron button, `router.back()` default.
+- `icon-wrapper.tsx` — built in Phase 2.1's commit; acceptance covered here.
+- `toggle.tsx` — accessible `Switch` with optional inline label.
+- `checkbox.tsx` — accessible checkbox with label (`Check` icon when on).
+- `radio-selector.tsx` — generic radio group with `radiogroup`/`radio` roles.
+- `modal.tsx` — RN `Modal` wrapper: scrim, centered white card, `radii.xl`.
+- `bottom-sheet.tsx` — slide-up sheet over Modal: drag handle, scrim dismiss.
+- `confirmation-dialog.tsx` — composes `Modal` + `Button` for destructive confirmations.
+- Token addition: `colors.overlay.scrim` — modal/sheet scrim token (raw rgba removed from components).
+- All added to the barrel; showcase extended with every component including live modal/sheet/dialog demos.
+
+**Files Created:**
+
+- `src/components/ui/{avatar,logo,divider,section-heading,back-button,toggle,checkbox,radio-selector,modal,bottom-sheet,confirmation-dialog}.tsx`
+
+**Files Modified:**
+
+- `src/theme/colors.ts` (`overlay.scrim` token)
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (primitives + overlay demos)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass (9 prettier violations + 1 unused-import warning fixed). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles with all primitives.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Modal/bottom sheet use plain `Modal` animations (fade/slide) without reanimated drag — D5's "no concrete need" rule; drag-to-dismiss revisits if the status-update flow (Stage 7) wants it.
+- Added `colors.overlay.scrim` token rather than inline rgba — keeps the hex-discipline grep meaningful.
+
+**Git Commit:**
+
+- `feat(2.5):` (this commit)
+
+#### 2.3 — Cards
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Five card types composing the badges and icon wrapper.
+
+**Implemented:**
+
+- Created `src/components/ui/card.tsx` — the base surface (white, `radii.lg`, `shadowCard`, `padding.card`); renders as `Pressable` when `onPress` is provided.
+- Created `metric-card.tsx` — pastel tile from `colors.metricTints` with deep-accent icon, big value, caption label; grid-ready.
+- Created `application-card.tsx` — logo slot, job title, company, metadata row, right-aligned `StatusBadge`; composes `StatusBadge` + `Card`.
+- Created `company-card.tsx` — centered logo, name, application count, last date; composes `Card`.
+- Created `settings-card.tsx` — leading purple icon, label, trailing value or chevron, hairline divider option; composes `Icon`.
+- All five added to the barrel; showcase extended: base card, four metric tints, application card, company card, settings group.
+- Logo slots accept any node; a tinted placeholder container centers initials/images until company logos arrive in Stage 5.
+- Token amendment: `colors.metricTints` extended from plain bg strings to `{ bg, icon }` pairs (deep accent per tint) — recorded below.
+
+**Files Created:**
+
+- `src/components/ui/{card,metric-card,application-card,company-card,settings-card}.tsx`
+
+**Files Modified:**
+
+- `src/theme/colors.ts` (metricTints → `{ bg, icon }` — Stage 1 token amendment)
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (cards sections)
+
+**Verification:**
+
+- TypeScript: Pass (caught a missing `View` import in metric-card).
+- Lint: Pass (2 unused-icon warnings fixed; prettier violations fixed by format). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- `metricTints` restructured to `{ bg, icon }` pairs — the reference shows a deep accent per pastel tile and no orange text token existed; recorded as a Stage 1 token amendment (same pattern as D7).
+
+**Git Commit:**
+
+- `feat(2.3):` (this commit)
+
+#### 2.2 — Inputs
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Six input types with a shared label/error/focus skin.
+
+**Implemented:**
+
+- Created `src/components/ui/text-input.tsx` — the base `TextField`: label, optional leading icon (purple on focus), focus border via `colors.border.focus`, error slot (`accessibilityRole="alert"`, destructive color), and a generic `rightSlot` for trailing elements. Exported as `TextField` to avoid shadowing RN `TextInput`.
+- Created the five composites, all consuming the base skin:
+  - `password-input.tsx` — `secureTextEntry` + eye/eye-off toggle in `rightSlot`.
+  - `search-input.tsx` — leading `Search` icon, clear button when text is present.
+  - `multiline-input.tsx` — multiline with taller min height, top-aligned text.
+  - `date-input.tsx` — read-only calendar-glyph display; `onPress` wires the Stage 7 picker (no picker library per D5).
+  - `select-input.tsx` — read-only selected-option display + chevron; `onPress` opens the Phase 2.5 bottom sheet.
+- All added to the barrel; showcase extended with one example per type plus an error-slot demo.
+
+**Files Created:**
+
+- `src/components/ui/{text-input,password-input,search-input,multiline-input,date-input,select-input}.tsx`
+
+**Files Modified:**
+
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (inputs section)
+
+**Verification:**
+
+- TypeScript: Pass (caught and fixed a stale `styles.placeholder` reference in `date-input.tsx`).
+- Lint: Pass (6 prettier violations fixed by format). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- `rightSlot` generic slot rather than hard-coding the password toggle into the base — keeps `TextField` reusable for any trailing element.
+- Stage 4 form wiring (RHF) consumes `value`/`onChangeText`/`error` props; no form library yet (D5).
+
+**Git Commit:**
+
+- `feat(2.2):` (this commit)
+
+#### 2.4 — Status components
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: The four semantic status badges (Applied, Interview, Offer, Rejected).
+
+**Implemented:**
+
+- Created `src/components/ui/status-badge.tsx`: maps the `ApplicationStatus` union (documented stub matching tech-stack.md §6 naming until Stage 5 domain types land) to the `colors.status` `{ bg, text }` pairs; pill shape (`radii.full`), `sm`/`md` sizes, `accessibilityRole="text"` with status label.
+- Added to the barrel; showcase extended with all four badges in both sizes.
+
+**Files Created:**
+
+- `src/components/ui/status-badge.tsx`
+
+**Files Modified:**
+
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (showcase section)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass (2 prettier violations fixed by format). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles with the badge module. SSR output is an empty hydration shell (Expo Router client-side rendering) — final visual badge check happens on device/web, consistent with the D6 fallback pattern used throughout.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Status union kept as a stub in the component file rather than importing from `@/types` — the placeholder types module stays alias-proof-only until Stage 5.
+
+**Git Commit:**
+
+- `feat(2.4):` (this commit)
+
+#### 2.1 — Buttons
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: All six button variants with all four states, token-only styling.
+
+**Implemented:**
+
+- Created `src/components/ui/button.tsx`: variants `primary | secondary | outline | ghost | destructive | iconButton`; states default/pressed/disabled/loading — pressed via the `Pressable` style callback, loading replaces content with `ActivityIndicator` while keeping height, disabled mutes via `surface.muted`.
+- Full-width support (`fullWidth`) for the reference's "Add Application" bar; icon support for all variants.
+- Created `src/components/ui/icon-wrapper.tsx` (the Phase 2.5 icon wrapper, built early per D3 because the icon button depends on it): standardizes Lucide size (`iconSize` map) / color / stroke over a `View` container.
+- Both re-exported from the `src/components/ui/index.ts` barrel.
+- Created the dev-only showcase `src/app/(dev)/components.tsx` rendering all variants/states (decision D2).
+
+**Files Created:**
+
+- `src/components/ui/button.tsx`, `src/components/ui/icon-wrapper.tsx`
+- `src/app/(dev)/components.tsx`
+
+**Files Modified:**
+
+- `src/components/ui/index.ts` (barrel exports)
+
+**Verification:**
+
+- TypeScript: Pass (forwardRef removed after tsc flagged the Pressable ref-type mismatch — refs not needed).
+- Lint: Pass (3 prettier violations caught and fixed by `npm run format`).
+- Format: Pass.
+- Manual QA: Dev server boots; the `/components` route renders server-side (SSR bundled the showcase + Lucide icons); Android entry bundle compiles; root route unaffected.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Icon wrapper pulled forward from Phase 2.5 into this commit (D3 allows it — the icon button needs it); its Phase 2.5 acceptance will reference this file.
+- Button has no `forwardRef` — Pressable ref typing mismatched under strict TS and no consumer needs refs.
+
+**Git Commit:**
+
+- `feat(2.1):` (this commit)
+
+#### Stage 2 — Icon library setup (plan.md Group 0)
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Lucide icons available; destructive token added; app boots with SVG in the graph.
+
+**Implemented:**
+
+- Installed `lucide-react-native@^1.86.0` + `react-native-svg@15.16.0` via `npx expo install` (user-confirmed decision D1).
+- Added the `colors.destructive` group (`{ default, pressed, light, text }`) to `src/theme/colors.ts` — the Stage 1 token amendment (decision D7), distinct from the `status.rejected` badge tint.
+
+**Files Created:**
+
+- None
+
+**Files Modified:**
+
+- `package.json`, `package-lock.json` (Lucide packages)
+- `src/theme/colors.ts` (destructive group)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- `expo-doctor`: 20/20 with the new packages.
+- Manual QA: App boots — web render + Android bundle compile with SVG in the graph, no errors.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- None beyond D1/D7 (recorded in the planning package).
+
+**Git Commit:**
+
+- `feat(2.0):` (this commit)
 
 #### 1.5 — Create theme configuration
 
@@ -880,6 +1187,10 @@ Record decisions that affect architecture, dependencies, data flow, or future im
 | 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)   | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58 | Stage 1      |
 | 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)               | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                        | Stage 1+     |
 | 2026-12-03 | Token files use role-based names from the reference's vocabulary | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                               | Stage 1+     |
+| 2026-12-03 | Lucide + react-native-svg as the icon system (Stage 2 D1)         | User-confirmed; planned stack §2.1; icon buttons/feedback need icons                                            | Stage 2+     |
+| 2026-12-03 | Dev showcase `(dev)/components` kept as an internal tool (D2)     | Visual verification for Stages 2 and 11 QA; unlinked route, no production impact                                | Stage 2+     |
+| 2026-12-03 | Build order 2.1→2.4→2.2→2.3→2.5→2.6 (D3)                          | Badges embed in cards; feedback composes buttons/modal family                                                   | Stage 2      |
+| 2026-12-03 | Token amendments: `colors.destructive`, `metricTints {bg, icon}`, `overlay.scrim` | Distinct destructive family, per-tint accents, scrim token — each recorded rather than inline values | Stage 2+     |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -887,9 +1198,10 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date | Issue                   | Impact | Status | Resolution |
-| ---- | ----------------------- | ------ | ------ | ---------- |
-| —    | None currently recorded | —      | —      | —          |
+| Date       | Issue                                                                                        | Impact                                       | Status         | Resolution                                                                                  |
+| ---------- | -------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081 | Verification noise (checks may hit a stale port) | Recurring env note | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill` |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response" | Doctor reports 19/20                          | Not a blocker  | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists |
 
 Use this section to track:
 
@@ -984,14 +1296,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                    |
-| -------------------- | ------------------------------------------------ |
-| Last Completed Stage | Stage 1 — Design System                          |
-| Last Completed Phase | Stage 1 closeout (plan.md Group 6)               |
-| Current Stage        | Stage 2 — Shared UI Components                   |
-| Current Phase        | Not Started                                      |
-| Next Action          | Open the Stage 1 PR, merge it, then plan Stage 2 |
-| Active Blockers      | None                                             |
-| Last Updated         | 2026-12-03                                       |
+| Item                 | Current Value                                     |
+| -------------------- | ------------------------------------------------- |
+| Last Completed Stage | Stage 2 — Shared UI Components                    |
+| Last Completed Phase | Stage 2 closeout (plan.md Group 7)                |
+| Current Stage        | Stage 3 — Navigation and App Shell                |
+| Current Phase        | Not Started                                       |
+| Next Action          | Open the Stage 2 PR, merge it, then plan Stage 3  |
+| Active Blockers      | None                                              |
+| Last Updated         | 2026-12-03                                        |
 
-**Next milestone:** Merge the Stage 1 feature branch (all validation.md gates passed), then plan Stage 2 — Shared UI Components (buttons first, per roadmap Phase 2.1).
+**Next milestone:** Merge the Stage 2 feature branch (validation gate passed), then plan Stage 3 — Navigation and App Shell (route groups, bottom navigation, screen layouts).
