@@ -97,9 +97,6 @@ export default function CompaniesScreen() {
                 onPress={() => router.push(`/companies/${summary.company.id}`)}
               />
             ))}
-            {/* Odd count: invisible filler keeps the lone last card at the
-              same half-width column as the rows above. */}
-            {summaries.length % 2 === 1 ? <View style={styles.cell} /> : null}
           </View>
         )}
       </View>
@@ -111,17 +108,17 @@ const styles = StyleSheet.create({
   stack: {
     gap: space.md,
   },
-  // Two cards per row (home's metric-grid trick): each cell grows to fill
-  // half the row minus its share of the gap. An invisible filler cell
-  // balances an odd trailing card (see render).
+  // Two cards per row, each cell exactly half the row: horizontal spacing
+  // comes from the cell padding (a `gap` would overflow the 50/50 line and
+  // force one card per row, since wrap happens before shrink).
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: space.sm,
+    rowGap: space.sm,
   },
   cell: {
-    flexBasis: "45%",
-    flexGrow: 1,
+    flexBasis: "50%",
+    paddingHorizontal: space.xs,
   },
   logoText: {
     ...typography.label,
