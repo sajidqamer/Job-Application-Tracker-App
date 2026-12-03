@@ -15,7 +15,7 @@
 | Project             | Job Application Tracker           |
 | Platform            | React Native (Expo)               |
 | Current Part        | Part A — UI-First Development     |
-| Current Stage       | Stage 0 — Project Foundation      |
+| Current Stage       | Stage 1 — Design System           |
 | Overall Status      | In Progress                       |
 | Backend Integration | Not Started                       |
 | Backend Platform    | Neon                              |
@@ -60,7 +60,7 @@ The AI coding agent must follow these rules throughout development:
 
 | Stage | Description               | Status      |
 | ----- | ------------------------- | ----------- |
-| 0     | Project Foundation        | In Progress |
+| 0     | Project Foundation        | Completed   |
 | 1     | Design System             | Not Started |
 | 2     | Shared UI Components      | Not Started |
 | 3     | Navigation & App Shell    | Not Started |
@@ -77,11 +77,11 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 0 — Project Foundation
 
-- Status: In Progress
+- Status: Completed
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-0-project-foundation/`)
-- Implementation: In Progress — Phases 0.1–0.5 complete
-- Verification: Phases 0.1–0.5 verified (see §6); stage closeout (Group 6) pending
-- Completed date: —
+- Implementation: Completed — Phases 0.1–0.5 (2026-12-03)
+- Verification: Completed — full validation.md gate passed (2026-12-03): `expo-doctor` 20/20, typecheck, lint, and format all clean; no dangling starter references; no backend artifacts; app boots with web render and Android/iOS bundle compilation
+- Completed date: 2026-12-03
 
 **Notes:**
 
@@ -367,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                    |
-| ----------------- | ---------------------------------------- |
-| Current Stage     | Stage 0                                  |
-| Current Phase     | Phase 0.5 — Configure assets (completed) |
-| Phase Objective   | Assets load correctly                    |
-| Phase Status      | Completed                                |
-| Started Date      | 2026-12-03                               |
-| Target Completion | 2026-12-03                               |
-| Completed Date    | 2026-12-03                               |
+| Field             | Value                                                 |
+| ----------------- | ----------------------------------------------------- |
+| Current Stage     | Stage 0 — Stage closeout (plan.md Group 6)            |
+| Current Phase     | Stage 0 closeout (completed)                          |
+| Phase Objective   | Run the full validation.md gate and close out Stage 0 |
+| Phase Status      | Completed                                             |
+| Started Date      | 2026-12-03                                            |
+| Target Completion | 2026-12-03                                            |
+| Completed Date    | 2026-12-03                                            |
 
 ### Current Phase Tasks
 
-Phase 0.5 checklist (all verified):
+Stage 0 closeout checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -657,12 +657,17 @@ Append a new entry whenever a phase is completed.
 
 Record decisions that affect architecture, dependencies, data flow, or future implementation.
 
-| Date       | Decision                                            | Reason                                                                   | Impact     |
-| ---------- | --------------------------------------------------- | ------------------------------------------------------------------------ | ---------- |
-| 2026-12-02 | Use Neon as the backend platform                    | Selected platform for database and backend services                      | Part B     |
-| 2026-12-02 | Use mock repositories during UI development         | Complete UI independently of backend readiness                           | Part A     |
-| 2026-12-02 | Separate repository interfaces from implementations | Allow mock-to-Neon replacement without rewriting screens                 | Part A & B |
-| 2026-12-02 | Use Neon MCP during backend development             | Allow the coding agent to inspect and work with supported Neon resources | Part B     |
+| Date       | Decision                                                       | Reason                                                                   | Impact       |
+| ---------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------ |
+| 2026-12-02 | Use Neon as the backend platform                               | Selected platform for database and backend services                      | Part B       |
+| 2026-12-02 | Use mock repositories during UI development                    | Complete UI independently of backend readiness                           | Part A       |
+| 2026-12-02 | Separate repository interfaces from implementations            | Allow mock-to-Neon replacement without rewriting screens                 | Part A & B   |
+| 2026-12-02 | Use Neon MCP during backend development                        | Allow the coding agent to inspect and work with supported Neon resources | Part B       |
+| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch | The Expo SDK 58 project already existed from the starter                 | Stage 0      |
+| 2026-12-03 | Defer font choice to Stage 1                                   | Reference design does not name a typeface; app boots on system fonts     | Stage 0–1    |
+| 2026-12-03 | No placeholder `index.tsx` inside route groups                 | Would conflict with the root placeholder route (`/`)                     | Stage 0, 3–4 |
+| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                  | Docs-recommended integration; keeps `npm run lint` as the single gate    | Project      |
+| 2026-12-03 | One commit per roadmap phase on the feature branch             | Clean, reviewable history; merge only after the stage gate passes        | Project      |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -691,12 +696,12 @@ Update this checklist as the project progresses.
 
 ### Code Quality
 
-- [ ] TypeScript strict checks pass.
-- [ ] ESLint passes.
-- [ ] Formatting is consistent.
-- [ ] No unnecessary `any` types.
-- [ ] No duplicated components or business logic.
-- [ ] No unused dependencies or dead code.
+- [x] TypeScript strict checks pass. _(verified at Stage 0 closeout — `npm run typecheck`)_
+- [x] ESLint passes. _(verified at Stage 0 closeout — `npm run lint`)_
+- [x] Formatting is consistent. _(verified at Stage 0 closeout — `npm run format:check`)_
+- [x] No unnecessary `any` types. _(no source code beyond placeholder modules yet)_
+- [x] No duplicated components or business logic. _(no components built yet)_
+- [ ] No unused dependencies or dead code. _(starter-bundled deps such as `@expo/ui`, `expo-glass-effect`, `expo-symbols` remain — retained intentionally with the starter template; candidate for pruning during Stage 1–2 review)_
 
 ### UI Quality
 
@@ -767,14 +772,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                               |
-| -------------------- | ----------------------------------------------------------- |
-| Last Completed Stage | None                                                        |
-| Last Completed Phase | 0.5 — Configure assets                                      |
-| Current Stage        | Stage 0 — Project Foundation                                |
-| Current Phase        | Stage 0 closeout (plan.md Group 6)                          |
-| Next Action          | Run Stage 0 closeout: validation.md gate, then PR to master |
-| Active Blockers      | None                                                        |
-| Last Updated         | 2026-12-03                                                  |
+| Item                 | Current Value                                                               |
+| -------------------- | --------------------------------------------------------------------------- |
+| Last Completed Stage | Stage 0 — Project Foundation                                                |
+| Last Completed Phase | Stage 0 closeout (plan.md Group 6)                                          |
+| Current Stage        | Stage 1 — Design System                                                     |
+| Current Phase        | Not Started                                                                 |
+| Next Action          | Merge `feature/stage-0-project-foundation` into `master`, then plan Stage 1 |
+| Active Blockers      | None                                                                        |
+| Last Updated         | 2026-12-03                                                                  |
 
-**Next milestone:** Complete the remaining Stage 0 phases (0.2–0.5) on `feature/stage-0-project-foundation`, then proceed to Stage 1 — Design System.
+**Next milestone:** Merge the Stage 0 feature branch (all validation.md gates passed), then plan Stage 1 — Design System (color tokens first, per roadmap Phase 1.1).
