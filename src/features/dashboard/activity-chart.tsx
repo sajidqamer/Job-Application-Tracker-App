@@ -36,6 +36,11 @@ function toAxisLabel(dateKey: string, period: "7d" | "30d"): string {
   });
 }
 
+/** ISO date key (yyyy-mm-dd) → day-of-month number ("27"). */
+function dayNumberOf(dateKey: string): string {
+  return String(Number(dateKey.split("-")[2]));
+}
+
 /**
  * Bucket → gifted-charts bar. Filled bars use a vertical linear gradient
  * (lighter `primary.gradientStart` at the top down to `primary.default`);
@@ -77,14 +82,18 @@ export function ActivityChart({ applications }: { applications: Application[] })
   const { series, period, setPeriod } = useActivitySeries(applications);
   const isEmpty = series.every((bucket) => bucket.count === 0);
 
-  // For 30 days the per-day labels do not fit; label every 5th day and
-  // leave the rest blank so the axis stays readable. In the 7-day view
-  // every bar keeps its weekday label, spaced so they never run together.
-  const bars = series.map((bucket, index) =>
-    period === "30d" && index % 5 !== 0
-      ? { ...toBar(bucket, period), label: "" }
-      : toBar(bucket, period),
-  );
+  // For 30 days the per-day labels do not fit; label every 3rd day and
+  // leave the rest blank so the axis stays readable. The first labeled
+  // bar carries the full short date ("Nov 27"), the rest just the day
+  // number so consecutive labels stay clear of each other. In the 7-day
+  // view every bar keeps its weekday label.
+  const bars = series.map((bucket, index) => {
+    const bar = toBar(bucket, period);
+    if (period === "7d" || index % 3 === 0) {
+      return { ...bar, label: index === 0 ? bar.label : dayNumberOf(bucket.date) };
+    }
+    return { ...bar, label: "" };
+  });
 
   return (
     <View style={styles.card}>
