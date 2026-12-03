@@ -10,16 +10,16 @@
 
 ## 1. Project Status
 
-| Item                | Status                            |
-| ------------------- | --------------------------------- |
-| Project             | Job Application Tracker           |
-| Platform            | React Native (Expo)               |
-| Current Part        | Part A — UI-First Development     |
-| Current Stage       | Stage 3 — Navigation & App Shell  |
-| Overall Status      | In Progress                       |
-| Backend Integration | Not Started                       |
-| Backend Platform    | Neon                              |
-| Authentication      | Neon Managed Better Auth (Part B) |
+| Item                | Status                             |
+| ------------------- | ---------------------------------- |
+| Project             | Job Application Tracker            |
+| Platform            | React Native (Expo)                |
+| Current Part        | Part A — UI-First Development      |
+| Current Stage       | Stage 4 — Authentication UI (Mock) |
+| Overall Status      | In Progress                        |
+| Backend Integration | Not Started                        |
+| Backend Platform    | Neon                               |
+| Authentication      | Neon Managed Better Auth (Part B)  |
 
 ### Status Definitions
 
@@ -63,7 +63,7 @@ The AI coding agent must follow these rules throughout development:
 | 0     | Project Foundation        | Completed   |
 | 1     | Design System             | Completed   |
 | 2     | Shared UI Components      | Completed   |
-| 3     | Navigation & App Shell    | In Progress |
+| 3     | Navigation & App Shell    | Completed   |
 | 4     | Authentication UI (Mock)  | Not Started |
 | 5     | Domain Models & Mock Data | Not Started |
 | 6     | Dashboard                 | Not Started |
@@ -121,11 +121,11 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 3 — Navigation & App Shell
 
-- Status: In Progress
+- Status: Completed
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-3-navigation-app-shell/`)
-- Implementation: Completed — Phases 3.1, 3.4, 3.2, 3.3, 3.5 (2026-12-03); Group 6 stage closeout next
-- Verification: Not Started (per-phase entries in §6; full `validation.md` gate runs at closeout)
-- Completed date: —
+- Implementation: Completed — Phases 3.1, 3.4, 3.2, 3.3, 3.5 (2026-12-03)
+- Verification: Completed — full validation.md gate passed (2026-12-03): all 19 planned routes reached from app start via the full navigation walk (4 tabs, 3 auth, 6 detail/add/edit, 4 settings, dev navigation hub — every route HTTP 200 on web render); typecheck/lint/format clean; design-discipline greps green; zero new dependencies (branch diff touches no package files); unrelated screens untouched (`src/app/index.tsx`, `(dev)/components.tsx`, `src/components/ui/*` absent from the branch diff); no backend artifacts; boot verified on web render + Android (3830 modules) and iOS entry-bundle compilation
+- Completed date: 2026-12-03
 
 **Notes:**
 
@@ -133,6 +133,7 @@ The AI coding agent must follow these rules throughout development:
 - Implement authentication and main application route groups. _(Phase 3.1: `(auth)` Stack layout + placeholders; tab screens as placeholders pending 3.2.)_
 - Build tab navigation and shared layouts. _(3.4 done in Group 2: `Screen` container in `src/components/layout/` with safe-area insets, scrollable/no-padding variants, and iOS keyboard avoidance; placeholders render inside it. 3.2 done in Group 3: `(tabs)/_layout.tsx` is a real four-tab `Tabs` navigator — switching works. 3.3 done in Group 4: tab bar skinned — Lucide icons (Home / FileText / Building2 / User), `colors.tabBar` tints/background, `controlHeight.tabBar` height + bottom safe-area inset, Inter labels.)_
 - Verify navigation and screen transitions. _(3.5 done in Group 5: root Stack configured per screen kind — detail/edit/settings push, add screens `presentation: "modal"` (D5); native headers hidden on all pushed screens in favor of the token-styled `ScreenHeader` (BackButton + title); dev-only `/navigation` hub reaches every planned route.)_
+- Stage closeout. _(Group 6: full navigation walk re-run against a fresh dev server — all 19 routes 200; full validation.md gate green; two SSR 500s during the walk were the known warmup noise (§8) and cleared on retry.)_
 
 #### Stage 4 — Authentication UI (Mock)
 
@@ -367,36 +368,68 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                         |
-| ----------------- | --------------------------------------------- |
-| Current Stage     | Stage 3 — Navigation and App Shell            |
-| Current Phase     | Group 6 — Stage closeout (next)               |
-| Phase Objective   | Stack transitions per screen kind (Phase 3.5) |
-| Phase Status      | Completed (3.5); closeout not started         |
-| Started Date      | 2026-12-03                                    |
-| Target Completion | 2026-12-03                                    |
-| Completed Date    | 2026-12-03                                    |
+| Field             | Value                              |
+| ----------------- | ---------------------------------- |
+| Current Stage     | Stage 4 — Authentication UI (Mock) |
+| Current Phase     | Planning Stage 4 (next)            |
+| Phase Objective   | Group 6 — Stage closeout (Stage 3) |
+| Phase Status      | Completed                          |
+| Started Date      | 2026-12-03                         |
+| Target Completion | 2026-12-03                         |
+| Completed Date    | 2026-12-03                         |
 
 ### Current Phase Tasks
 
-Phase 3.5 checklist (all verified):
+Group 6 — Stage closeout checklist (all verified):
 
-- [x] Review phase requirements.
-- [x] Inspect existing project structure.
-- [x] Identify files and components to create or modify.
-- [x] Identify dependencies and potential risks.
-- [x] Approve implementation plan.
-- [x] Implement the phase.
-- [x] Run relevant checks and tests.
-- [x] Review visual and functional results.
-- [x] Update progress tracker.
-- [x] Commit verified changes.
+- [x] Full navigation walk: every planned route reached from app start.
+- [x] Run the full `validation.md` gate.
+- [x] Update `specs/progress.md` (Stage 3 → Completed; §6 history; §7 decisions).
+- [x] PR to `master`.
 
 ---
 
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 3.x — Stage closeout (Group 6)
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Stage 3 verified and merged.
+
+**Implemented:**
+
+- Full navigation walk against a fresh dev server (port 8097): root, the 4 tabs (`/home`, `/applications`, `/companies`, `/profile`), the 3 auth routes, the 6 detail/add/edit routes (`/applications/1`, `/applications/add`, `/applications/edit/1`, `/companies/1`, `/companies/add`, `/companies/edit/1`), the 4 settings routes, and the `/navigation` hub — all HTTP 200 on web render (validation 3.5.4 / DoD 1).
+- Full `validation.md` gate: typecheck, lint, and format all clean; design-discipline greps green (no raw hexes; the single `fontSize` hit in `(tabs)/_layout.tsx` reads `typography.label.fontSize` — token consumption, accepted since 3.3); route-surface check (all 20 files present, no `index.tsx` inside `(auth)`/`(tabs)`); backend-artifact grep empty; DoD 6 proven from the branch diff (`master...HEAD` touches no `package.json`/lockfile — zero new deps); DoD 7 proven the same way (`src/app/index.tsx`, `(dev)/components.tsx`, `src/components/ui/` absent from the diff); boot verified on web render + Android entry bundle (3830 modules) + iOS entry bundle (HTTP 200); root `_layout.bundle` carries the modal Stack config (validation 3.5.2 evidence).
+- `specs/progress.md` updated: Stage 3 → Completed; §5 tracker → plan Stage 4; §6 closeout entry; §7 decisions D1–D6; §11 summary → next action: plan Stage 4.
+
+**Files Created:**
+
+- None (verification + documentation phase)
+
+**Files Modified:**
+
+- `specs/progress.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- Manual QA: Full navigation walk all 200 (two transient SSR 500s on first-hit settings routes were the known §8 warmup noise — cleared on retry, matching the documented pattern); Android + iOS entry bundles compile; no errors in server output after warmup.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- None new — Stage 3 decisions D1–D6 recorded in §7 below.
+
+**Git Commit:**
+
+- `docs(3.x):` (this commit)
 
 #### 3.5 — Navigation transitions
 
@@ -1385,25 +1418,31 @@ Append a new entry whenever a phase is completed.
 
 Record decisions that affect architecture, dependencies, data flow, or future implementation.
 
-| Date       | Decision                                                                          | Reason                                                                                                            | Impact       |
-| ---------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------ |
-| 2026-12-02 | Use Neon as the backend platform                                                  | Selected platform for database and backend services                                                               | Part B       |
-| 2026-12-02 | Use mock repositories during UI development                                       | Complete UI independently of backend readiness                                                                    | Part A       |
-| 2026-12-02 | Separate repository interfaces from implementations                               | Allow mock-to-Neon replacement without rewriting screens                                                          | Part A & B   |
-| 2026-12-02 | Use Neon MCP during backend development                                           | Allow the coding agent to inspect and work with supported Neon resources                                          | Part B       |
-| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch                    | The Expo SDK 58 project already existed from the starter                                                          | Stage 0      |
-| 2026-12-03 | Defer font choice to Stage 1                                                      | Reference design does not name a typeface; app boots on system fonts                                              | Stage 0–1    |
-| 2026-12-03 | No placeholder `index.tsx` inside route groups                                    | Would conflict with the root placeholder route (`/`)                                                              | Stage 0, 3–4 |
-| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                                     | Docs-recommended integration; keeps `npm run lint` as the single gate                                             | Project      |
-| 2026-12-03 | One commit per roadmap phase on the feature branch                                | Clean, reviewable history; merge only after the stage gate passes                                                 | Project      |
-| 2026-12-03 | Palette sampled from the design reference, light-only (D1, D2)                    | mission §5 names the reference as the visual source of truth; dark theme deferred behind the same token interface | Stage 1      |
-| 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)                    | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58 | Stage 1      |
-| 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)                                | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                        | Stage 1+     |
-| 2026-12-03 | Token files use role-based names from the reference's vocabulary                  | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                               | Stage 1+     |
-| 2026-12-03 | Lucide + react-native-svg as the icon system (Stage 2 D1)                         | User-confirmed; planned stack §2.1; icon buttons/feedback need icons                                              | Stage 2+     |
-| 2026-12-03 | Dev showcase `(dev)/components` kept as an internal tool (D2)                     | Visual verification for Stages 2 and 11 QA; unlinked route, no production impact                                  | Stage 2+     |
-| 2026-12-03 | Build order 2.1→2.4→2.2→2.3→2.5→2.6 (D3)                                          | Badges embed in cards; feedback composes buttons/modal family                                                     | Stage 2      |
-| 2026-12-03 | Token amendments: `colors.destructive`, `metricTints {bg, icon}`, `overlay.scrim` | Distinct destructive family, per-tint accents, scrim token — each recorded rather than inline values              | Stage 2+     |
+| Date       | Decision                                                                                 | Reason                                                                                                            | Impact       |
+| ---------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------ |
+| 2026-12-02 | Use Neon as the backend platform                                                         | Selected platform for database and backend services                                                               | Part B       |
+| 2026-12-02 | Use mock repositories during UI development                                              | Complete UI independently of backend readiness                                                                    | Part A       |
+| 2026-12-02 | Separate repository interfaces from implementations                                      | Allow mock-to-Neon replacement without rewriting screens                                                          | Part A & B   |
+| 2026-12-02 | Use Neon MCP during backend development                                                  | Allow the coding agent to inspect and work with supported Neon resources                                          | Part B       |
+| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch                           | The Expo SDK 58 project already existed from the starter                                                          | Stage 0      |
+| 2026-12-03 | Defer font choice to Stage 1                                                             | Reference design does not name a typeface; app boots on system fonts                                              | Stage 0–1    |
+| 2026-12-03 | No placeholder `index.tsx` inside route groups                                           | Would conflict with the root placeholder route (`/`)                                                              | Stage 0, 3–4 |
+| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                                            | Docs-recommended integration; keeps `npm run lint` as the single gate                                             | Project      |
+| 2026-12-03 | One commit per roadmap phase on the feature branch                                       | Clean, reviewable history; merge only after the stage gate passes                                                 | Project      |
+| 2026-12-03 | Palette sampled from the design reference, light-only (D1, D2)                           | mission §5 names the reference as the visual source of truth; dark theme deferred behind the same token interface | Stage 1      |
+| 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)                           | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58 | Stage 1      |
+| 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)                                       | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                        | Stage 1+     |
+| 2026-12-03 | Token files use role-based names from the reference's vocabulary                         | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                               | Stage 1+     |
+| 2026-12-03 | Lucide + react-native-svg as the icon system (Stage 2 D1)                                | User-confirmed; planned stack §2.1; icon buttons/feedback need icons                                              | Stage 2+     |
+| 2026-12-03 | Dev showcase `(dev)/components` kept as an internal tool (D2)                            | Visual verification for Stages 2 and 11 QA; unlinked route, no production impact                                  | Stage 2+     |
+| 2026-12-03 | Build order 2.1→2.4→2.2→2.3→2.5→2.6 (D3)                                                 | Badges embed in cards; feedback composes buttons/modal family                                                     | Stage 2      |
+| 2026-12-03 | Token amendments: `colors.destructive`, `metricTints {bg, icon}`, `overlay.scrim`        | Distinct destructive family, per-tint accents, scrim token — each recorded rather than inline values              | Stage 2+     |
+| 2026-12-03 | Build order 3.1 → 3.4 → 3.2 → 3.3 → 3.5 (Stage 3 D1)                                     | Containers exist before tab screens need them; 3.3 only skins what 3.2 creates                                    | Stage 3      |
+| 2026-12-03 | Screen container lives in `src/components/layout/` (Stage 3 D2)                          | tech-stack.md §3 reserves `components/layout` for it; `components/ui/` stays for visual primitives                | Stage 3+     |
+| 2026-12-03 | Placeholders render `Screen` + centered title only (Stage 3 D3)                          | Prevents redesign churn when real screens land in Stages 4, 6–9                                                   | Stage 3–9    |
+| 2026-12-03 | Bottom tabs via expo-router `Tabs` with Lucide icons + `colors.tabBar` skin (Stage 3 D4) | Mission §4 fixes exactly four destinations; tech-stack.md §2.1 mandates Lucide                                    | Stage 3+     |
+| 2026-12-03 | Stack presentation by screen kind: detail/edit/settings push, add modal (Stage 3 D5)     | Roadmap 3.5 lists exactly these kinds; confirmations stay in Stage 2 dialogs, not routes                          | Stage 3+     |
+| 2026-12-03 | No new dependencies for the app shell (Stage 3 D6)                                       | Navigation uses expo-router built-ins + already-installed safe-area/screens/gesture-handler                       | Stage 3      |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -1462,7 +1501,7 @@ Update this checklist as the project progresses.
 - [ ] Dashboard calculations are correct.
 - [ ] Timeline events are preserved.
 - [ ] Application/company relationships are correct.
-- [ ] Navigation works without unexpected resets.
+- [x] Navigation works without unexpected resets. _(verified at Stage 3 closeout — full navigation walk: all 19 routes reachable, tab switching, pushes/modals, no route conflicts)_
 
 ### Backend Quality (Part B)
 
@@ -1511,14 +1550,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                             |
-| -------------------- | ----------------------------------------- |
-| Last Completed Stage | Stage 2 — Shared UI Components            |
-| Last Completed Phase | Phase 3.5 — Navigation transitions        |
-| Current Stage        | Stage 3 — Navigation and App Shell        |
-| Current Phase        | Group 6 — Stage closeout (next)           |
-| Next Action          | Run the full Stage 3 `validation.md` gate |
-| Active Blockers      | None                                      |
-| Last Updated         | 2026-12-03                                |
+| Item                 | Current Value                      |
+| -------------------- | ---------------------------------- |
+| Last Completed Stage | Stage 3 — Navigation and App Shell |
+| Last Completed Phase | Group 6 — Stage closeout           |
+| Current Stage        | Stage 4 — Authentication UI (Mock) |
+| Current Phase        | Planning Stage 4 (next)            |
+| Next Action          | Plan Stage 4 (planning package)    |
+| Active Blockers      | None                               |
+| Last Updated         | 2026-12-03                         |
 
-**Next milestone:** Stage 3 in progress — 3.1, 3.4, 3.2, 3.3, 3.5 done (all planned routes exist, tabs navigate, the bar is skinned, and every pushed screen kind has its stack behavior); next Group 6 stage closeout — full `validation.md` gate, then PR per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.
+**Next milestone:** Stage 3 complete and merged — all planned routes exist and are navigable, the tab bar is skinned, and every screen kind has its stack behavior. Next: plan Stage 4 — Authentication UI (Mock).
