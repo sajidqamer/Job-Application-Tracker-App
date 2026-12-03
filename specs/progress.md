@@ -374,10 +374,10 @@ Use this section to identify the exact phase currently being implemented.
 | Field             | Value                                                                                    |
 | ----------------- | ---------------------------------------------------------------------------------------- |
 | Current Stage     | Stage 7 — Applications and Companies                                                     |
-| Current Phase     | Group 3 — Add application form (roadmap Phase 7.2)                                       |
-| Phase Objective   | Add form (RHF + Zod), company select + quick-add sheet, date picker sheet (`feat(7.2):`) |
-| Phase Status      | In Progress                                                                              |
-| Started Date      | 2026-12-04                                                                               |
+| Current Phase     | Group 4 — Application detail: timeline, status update, delete (roadmap Phase 7.3 + 7.4)  |
+| Phase Objective   | Detail hook, timeline component, detail screen with status sheet + delete (`feat(7.3):`) |
+| Phase Status      | Not Started (next)                                                                       |
+| Started Date      | —                                                                                        |
 | Target Completion | 2026-12-04                                                                               |
 | Completed Date    | —                                                                                        |
 
@@ -387,8 +387,8 @@ Stage 7 branch `feature/stage-7-applications-and-companies`, plan `specs/2026-12
 
 - [x] Group 1 — Repository surface + shared primitives (`feat(7.1):`).
 - [x] Group 2 — Applications list screen (`feat(7.1):`).
-- [ ] Group 3 — Add application form (`feat(7.2):`) — **in progress**.
-- [ ] Group 4 — Application detail: timeline, status update, delete (`feat(7.3):`).
+- [x] Group 3 — Add application form (`feat(7.2):`).
+- [ ] Group 4 — Application detail: timeline, status update, delete (`feat(7.3):`) — **next**.
 - [ ] Group 5 — Companies list (`feat(7.5):`).
 - [ ] Group 6 — Company add and edit (`feat(7.6):`).
 - [ ] Group 7 — Company detail + safe delete (`feat(7.7):`).
@@ -399,6 +399,53 @@ Stage 7 branch `feature/stage-7-applications-and-companies`, plan `specs/2026-12
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 7.2 — Add application form (plan Group 3)
+
+- Status: Completed
+- Started: 2026-12-04
+- Completed: 2026-12-04
+- Objective: Modal add-application form with validation, mid-form company quick-add, and the native date picker (roadmap Phase 7.2).
+
+**Implemented:**
+
+- `src/features/companies/schemas.ts` — `companyFormSchema` (D3; Zod 4 `z.url()` idiom) + barrel; first consumer is the quick-add.
+- `src/features/applications/schemas.ts` — `addApplicationSchema` (jobTitle/companyId required, `z.enum` types from `options.ts`, empty-or-valid `jobUrl`, date-parseable `appliedAt`, status enum; salary fields omitted per D7); `options.ts` — enum value arrays for `z.enum`.
+- `src/features/applications/use-add-application.ts` — injectable repos; companies read; `createApplication`; `quickAddCompany` (create → re-read → return created).
+- `src/features/applications/date-picker-sheet.tsx` — platform-split picker per the probe (Android: default `presentation="dialog"` native Material 3 dialog, unmounted on select/dismiss; iOS: inline picker inside the shared `BottomSheet` + Done). Probe vehicle `(dev)/date-picker.tsx` committed.
+- `src/features/applications/company-select-sheet.tsx` — `BottomSheet` with search filter, selectable initials rows (selected highlighted), collapsed "New Company" quick-add form validated by `companyFormSchema`; success resets, selects the created company, closes.
+- `src/app/applications/add.tsx` — `ScreenHeader` + `Screen keyboardAvoiding scrollable`; RHF + `zodResolver`; defaults `appliedAt` = today, status `applied` (D7); fields per plan (manual error text under the display-only Select/Date rows); submit trims/drops empty optionals → `CreateApplicationInput` → `router.back()`; create failure surfaced via the hook's error state (DoD 5).
+- Barrel updated (`use-add-application`, schemas, both sheets).
+
+**Files Created:**
+
+- `src/features/applications/{options,schemas,use-add-application,date-picker-sheet,company-select-sheet}` + `.ts(x)`
+- `src/features/companies/{schemas.ts,index.ts}`
+- `src/app/(dev)/date-picker.tsx`
+
+**Files Modified:**
+
+- `src/app/applications/add.tsx`, `src/features/applications/index.ts`, `specs/progress.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- Route walk: `/`, `/applications`, `/applications/add`, `/date-picker` all HTTP 200; add-route bundle contains `addApplicationSchema`/`CompanySelectSheet`/`DatePickerSheet`/`quickAddCompany`; Android entry bundle compiles HTTP 200; zero errors in server output.
+- Interactive form QA (typing, quick-add flow, date dialog on device) deferred to Stage 11 per the §8 no-emulator note.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Date picker platform-split per the probe result — see the §8 environment note; no new dependency (the `@expo/ui` picker ships with the SDK).
+
+**Git Commit:**
+
+- `8236575` — `feat(7.2):`
+
+#### 7.1 — Applications list (plan Groups 1–2)
 
 #### 7.1 — Repository list query + applications list (plan Groups 1–2)
 
@@ -1794,14 +1841,15 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date       | Issue                                                                                                                                                             | Impact                                                                                  | Status                   | Resolution                                                                                                                                                                         |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                                                                   | Verification noise (checks may hit a stale port)                                        | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
-| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                                                                     | Doctor reports 19/20                                                                    | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
-| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes                                           | Root `/` returns 500 once, then 200 on every retry                                      | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
-| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)                                                     | Entry-bundle greps miss screen code                                                     | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
-| 2026-12-03 | No emulator/browser automation attached — interactive QA (typing into forms, toggles, full sign-in→sign-out walk) cannot be exercised by the verification harness | Stage 4 form/gate UX verified by HTTP route walk + per-route bundle evidence only       | Deferred to Stage 11 QA  | Re-run the interactive walk in Stage 11 (or with an attached emulator) before the Part A completion gate                                                                           |
-| 2026-12-03 | Device run through Expo Go crashed with "Cannot read property 'EventEmitter' of undefined" on module load                                                         | Native binary/SDK mismatch, not a project bug (expo-doctor 20/20, versions SDK-aligned) | Resolved                 | Updating Expo Go to the latest store version + `npx expo start -c` cleared it; keep Expo Go current when SDK versions bump                                                         |
+| Date       | Issue                                                                                                                                                             | Impact                                                                                                                             | Status                   | Resolution                                                                                                                                                                         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                                                                   | Verification noise (checks may hit a stale port)                                                                                   | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                                                                     | Doctor reports 19/20                                                                                                               | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
+| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes                                           | Root `/` returns 500 once, then 200 on every retry                                                                                 | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
+| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)                                                     | Entry-bundle greps miss screen code                                                                                                | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
+| 2026-12-03 | No emulator/browser automation attached — interactive QA (typing into forms, toggles, full sign-in→sign-out walk) cannot be exercised by the verification harness | Stage 4 form/gate UX verified by HTTP route walk + per-route bundle evidence only                                                  | Deferred to Stage 11 QA  | Re-run the interactive walk in Stage 11 (or with an attached emulator) before the Part A completion gate                                                                           |
+| 2026-12-03 | Device run through Expo Go crashed with "Cannot read property 'EventEmitter' of undefined" on module load                                                         | Native binary/SDK mismatch, not a project bug (expo-doctor 20/20, versions SDK-aligned)                                            | Resolved                 | Updating Expo Go to the latest store version + `npx expo start -c` cleared it; keep Expo Go current when SDK versions bump                                                         |
+| 2026-12-04 | `@expo/ui` DateTimePicker: inline presentation renders glitched in Expo Go on Android; default dialog presentation opens the native Material 3 dialog cleanly     | Android ignores the custom sheet (dialog opens on mount, unmount after select/dismiss); iOS ignores `presentation` (always inline) | Verification note        | Probe vehicle `(dev)/date-picker.tsx`; the 7.2 `DatePickerSheet` platform-splits accordingly — re-check on device in Stage 11 QA                                                   |
 
 Use this section to track:
 
@@ -1899,10 +1947,10 @@ Update this section after each stage review.
 | Item                 | Current Value                                         |
 | -------------------- | ----------------------------------------------------- |
 | Last Completed Stage | Stage 6 — Dashboard                                   |
-| Last Completed Phase | 7.1 — Repository list query + applications list       |
+| Last Completed Phase | 7.2 — Add application form                            |
 | Current Stage        | Stage 7 — Applications and Companies (merged)         |
-| Current Phase        | Group 3 — Add application form (7.2)                  |
-| Next Action          | Verify + commit the in-flight add form (`feat(7.2):`) |
+| Current Phase        | Group 4 — Application detail / timeline (7.3)         |
+| Next Action          | Implement the detail screen + timeline (`feat(7.3):`) |
 | Active Blockers      | None                                                  |
 | Last Updated         | 2026-12-04                                            |
 
