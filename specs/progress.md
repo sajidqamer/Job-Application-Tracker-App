@@ -109,8 +109,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
-- Implementation: In Progress — Group 0 + Phases 2.1, 2.4 complete
-- Verification: Group 0, Phase 2.1, and Phase 2.4 verified (see §6); phases 2.2–2.6 pending
+- Implementation: In Progress — Group 0 + Phases 2.1, 2.4, 2.2 complete
+- Verification: Group 0 and Phases 2.1, 2.4, 2.2 verified (see §6); phases 2.3, 2.5, 2.6 pending
 - Completed date: —
 
 **Notes:**
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                         |
-| ----------------- | --------------------------------------------- |
-| Current Stage     | Stage 2 — Shared UI Components                |
-| Current Phase     | Phase 2.4 — Status components (completed)     |
-| Phase Objective   | Four semantic status badges from color tokens |
-| Phase Status      | Completed                                     |
-| Started Date      | 2026-12-03                                    |
-| Target Completion | 2026-12-03                                    |
-| Completed Date    | 2026-12-03                                    |
+| Field             | Value                                              |
+| ----------------- | -------------------------------------------------- |
+| Current Stage     | Stage 2 — Shared UI Components                     |
+| Current Phase     | Phase 2.2 — Inputs (completed)                     |
+| Phase Objective   | Six input types sharing one label/error/focus skin |
+| Phase Status      | Completed                                          |
+| Started Date      | 2026-12-03                                         |
+| Target Completion | 2026-12-03                                         |
+| Completed Date    | 2026-12-03                                         |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,52 @@ Icon setup checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 2.2 — Inputs
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Six input types with a shared label/error/focus skin.
+
+**Implemented:**
+
+- Created `src/components/ui/text-input.tsx` — the base `TextField`: label, optional leading icon (purple on focus), focus border via `colors.border.focus`, error slot (`accessibilityRole="alert"`, destructive color), and a generic `rightSlot` for trailing elements. Exported as `TextField` to avoid shadowing RN `TextInput`.
+- Created the five composites, all consuming the base skin:
+  - `password-input.tsx` — `secureTextEntry` + eye/eye-off toggle in `rightSlot`.
+  - `search-input.tsx` — leading `Search` icon, clear button when text is present.
+  - `multiline-input.tsx` — multiline with taller min height, top-aligned text.
+  - `date-input.tsx` — read-only calendar-glyph display; `onPress` wires the Stage 7 picker (no picker library per D5).
+  - `select-input.tsx` — read-only selected-option display + chevron; `onPress` opens the Phase 2.5 bottom sheet.
+- All added to the barrel; showcase extended with one example per type plus an error-slot demo.
+
+**Files Created:**
+
+- `src/components/ui/{text-input,password-input,search-input,multiline-input,date-input,select-input}.tsx`
+
+**Files Modified:**
+
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (inputs section)
+
+**Verification:**
+
+- TypeScript: Pass (caught and fixed a stale `styles.placeholder` reference in `date-input.tsx`).
+- Lint: Pass (6 prettier violations fixed by format). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- `rightSlot` generic slot rather than hard-coding the password toggle into the base — keeps `TextField` reusable for any trailing element.
+- Stage 4 form wiring (RHF) consumes `value`/`onChangeText`/`error` props; no form library yet (D5).
+
+**Git Commit:**
+
+- `feat(2.2):` (this commit)
 
 #### 2.4 — Status components
 
@@ -1108,10 +1154,10 @@ Update this section after each stage review.
 | Item                 | Current Value                         |
 | -------------------- | ------------------------------------- |
 | Last Completed Stage | Stage 1 — Design System               |
-| Last Completed Phase | Phase 2.4 — Status components         |
+| Last Completed Phase | Phase 2.2 — Inputs                    |
 | Current Stage        | Stage 2 — Shared UI Components        |
-| Current Phase        | Phase 2.2 — Inputs                    |
-| Next Action          | Implement Phase 2.2 (plan.md Group 3) |
+| Current Phase        | Phase 2.3 — Cards                     |
+| Next Action          | Implement Phase 2.3 (plan.md Group 4) |
 | Active Blockers      | None                                  |
 | Last Updated         | 2026-12-03                            |
 

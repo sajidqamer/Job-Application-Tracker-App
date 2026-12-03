@@ -8,7 +8,18 @@
  */
 import { ScrollView, StyleSheet, View, Text } from "react-native";
 import { Plus, Briefcase, Bell } from "lucide-react-native";
-import { Button, StatusBadge, type ButtonVariant, type ApplicationStatus } from "@/components/ui";
+import {
+  Button,
+  StatusBadge,
+  TextField,
+  PasswordInput,
+  SearchInput,
+  MultilineInput,
+  DateInput,
+  SelectInput,
+  type ButtonVariant,
+  type ApplicationStatus,
+} from "@/components/ui";
 import { colors, space, typography } from "@/theme";
 
 const buttonVariants: ButtonVariant[] = [
@@ -68,6 +79,19 @@ export default function Components() {
           <StatusBadge key={status} status={status} size="sm" />
         ))}
       </View>
+
+      <Text style={styles.section}>Inputs</Text>
+      <TextField label="Job Title" placeholder="Frontend Developer" />
+      <TextField
+        label="Job Title (error)"
+        placeholder="Frontend Developer"
+        error="Job title is required"
+      />
+      <PasswordInput label="Password" placeholder="Enter your password" />
+      <SearchInput label="Search" placeholder="Search jobs or companies..." />
+      <MultilineInput label="Notes (Optional)" placeholder="Scheduled for technical interview..." />
+      <DateInput label="Application Date" value="Sep 15, 2025" />
+      <SelectInput label="Status" value="Interview" />
 
       <View style={styles.spacer} />
     </ScrollView>
