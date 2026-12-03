@@ -18,6 +18,7 @@ import {
   Globe,
   Bell as BellIcon,
   Trash2,
+  Inbox,
 } from "lucide-react-native";
 import {
   Button,
@@ -44,6 +45,11 @@ import {
   Modal,
   BottomSheet,
   ConfirmationDialog,
+  LoadingIndicator,
+  Skeleton,
+  EmptyState,
+  ErrorState,
+  SuccessFeedback,
   type ButtonVariant,
   type ApplicationStatus,
 } from "@/components/ui";
@@ -230,6 +236,26 @@ export default function Components() {
         onCancel={() => setShowDialog(false)}
         onConfirm={() => setShowDialog(false)}
       />
+
+      <Text style={styles.section}>Feedback components</Text>
+      <LoadingIndicator label="Loading applications…" />
+      <Skeleton width="100%" height={24} />
+      <Skeleton width="100%" height={24} style={{ opacity: 0.7 }} />
+      <Skeleton width="60%" height={24} style={{ opacity: 0.4 }} />
+      <EmptyState
+        icon={Inbox}
+        title="No applications yet"
+        body="Track your first opportunity to see it here."
+        actionLabel="Add Application"
+        onActionPress={() => undefined}
+      />
+      <ErrorState
+        title="Something went wrong"
+        body="We couldn't load your applications."
+        retryLabel="Try Again"
+        onRetry={() => undefined}
+      />
+      <SuccessFeedback title="Application saved" body="Your changes have been updated." />
 
       <View style={styles.spacer} />
     </ScrollView>

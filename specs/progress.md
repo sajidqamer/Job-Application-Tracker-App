@@ -109,8 +109,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
-- Implementation: In Progress — Group 0 + Phases 2.1–2.5 complete
-- Verification: Group 0 and Phases 2.1–2.5 verified (see §6); Phase 2.6 pending
+- Implementation: In Progress — Group 0 + all phases (2.1–2.6) complete
+- Verification: Group 0 and Phases 2.1–2.6 verified (see §6); stage closeout (Group 7) pending
 - Completed date: —
 
 **Notes:**
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                           |
-| ----------------- | ----------------------------------------------- |
-| Current Stage     | Stage 2 — Shared UI Components                  |
-| Current Phase     | Phase 2.5 — Other shared components (completed) |
-| Phase Objective   | Twelve shared primitives composing each other   |
-| Phase Status      | Completed                                       |
-| Started Date      | 2026-12-03                                      |
-| Target Completion | 2026-12-03                                      |
-| Completed Date    | 2026-12-03                                      |
+| Field             | Value                                       |
+| ----------------- | ------------------------------------------- |
+| Current Stage     | Stage 2 — Shared UI Components              |
+| Current Phase     | Phase 2.6 — Feedback components (completed) |
+| Phase Objective   | Five feedback types composing Button + Icon |
+| Phase Status      | Completed                                   |
+| Started Date      | 2026-12-03                                  |
+| Target Completion | 2026-12-03                                  |
+| Completed Date    | 2026-12-03                                  |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,48 @@ Icon setup checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 2.6 — Feedback components
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: The five feedback types — loading, skeleton, empty, error, success.
+
+**Implemented:**
+
+- `loading-indicator.tsx` — centered spinner (primary color) + optional label, `accessibilityRole="progressbar"`.
+- `skeleton.tsx` — muted rounded placeholder block, width/height/rounded props.
+- `empty-state.tsx` — icon bubble (primary tint), title, body, optional CTA — **composes** `Button` + `Icon`.
+- `error-state.tsx` — destructive icon bubble, retry outline button — **composes** `Button` + `Icon`.
+- `success-feedback.tsx` — green check bubble (reuses `colors.status.applied` pair for the success semantics).
+- All added to the barrel; showcase extended with all five.
+
+**Files Created:**
+
+- `src/components/ui/{loading-indicator,skeleton,empty-state,error-state,success-feedback}.tsx`
+
+**Files Modified:**
+
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (feedback section)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass (2 prettier violations fixed by format). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Success feedback reuses the `status.applied` color pair for its check bubble — one green family for both badges and success states, matching the reference.
+
+**Git Commit:**
+
+- `feat(2.6):` (this commit)
 
 #### 2.5 — Other shared components
 
@@ -1249,14 +1291,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                         |
-| -------------------- | ------------------------------------- |
-| Last Completed Stage | Stage 1 — Design System               |
-| Last Completed Phase | Phase 2.5 — Other shared components   |
-| Current Stage        | Stage 2 — Shared UI Components        |
-| Current Phase        | Phase 2.6 — Feedback components       |
-| Next Action          | Implement Phase 2.6 (plan.md Group 6) |
-| Active Blockers      | None                                  |
-| Last Updated         | 2026-12-03                            |
+| Item                 | Current Value                                     |
+| -------------------- | ------------------------------------------------- |
+| Last Completed Stage | Stage 1 — Design System                           |
+| Last Completed Phase | Phase 2.6 — Feedback components                   |
+| Current Stage        | Stage 2 — Shared UI Components                    |
+| Current Phase        | Stage 2 closeout (plan.md Group 7)                |
+| Next Action          | Run Stage 2 closeout: validation.md gate, then PR |
+| Active Blockers      | None                                              |
+| Last Updated         | 2026-12-03                                        |
 
 **Next milestone:** Complete Stage 2 — Shared UI Components (buttons, badges, inputs, cards, shared primitives, feedback), then proceed to Stage 3 — Navigation and App Shell.
