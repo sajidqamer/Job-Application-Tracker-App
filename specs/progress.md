@@ -138,7 +138,7 @@ The AI coding agent must follow these rules throughout development:
 #### Stage 4 — Authentication UI (Mock)
 
 - Status: Not Started
-- Planning: Not Started
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-4-authentication-mock/`; branch `feature/stage-4-authentication-mock`)
 - Implementation: Not Started
 - Verification: Not Started
 - Completed date: —
@@ -372,8 +372,8 @@ Use this section to identify the exact phase currently being implemented.
 | ----------------- | ---------------------------------- |
 | Current Stage     | Stage 4 — Authentication UI (Mock) |
 | Current Phase     | Planning Stage 4 (next)            |
-| Phase Objective   | Group 6 — Stage closeout (Stage 3) |
-| Phase Status      | Completed                          |
+| Phase Objective   | Implement Stage 4 planning package (plan.md Groups 1–6) |
+| Phase Status      | Planning                           |
 | Started Date      | 2026-12-03                         |
 | Target Completion | 2026-12-03                         |
 | Completed Date    | 2026-12-03                         |
@@ -1560,4 +1560,4 @@ Update this section after each stage review.
 | Active Blockers      | None                               |
 | Last Updated         | 2026-12-03                         |
 
-**Next milestone:** Stage 3 complete and merged — all planned routes exist and are navigable, the tab bar is skinned, and every screen kind has its stack behavior. Next: plan Stage 4 — Authentication UI (Mock).
+**Next milestone:** Stage 3 complete and merged — all planned routes exist and are navigable, the tab bar is skinned, and every screen kind has its stack behavior. Stage 4 planning package created (`specs/2026-12-03-stage-4-authentication-mock/`) on branch `feature/stage-4-authentication-mock`; next: implement plan.md Groups 1–6 (mock session → sign-in → gate → profile tab → route cleanup → closeout). Open planning decisions: mock session shape; RHF+Zod vs local validation for the sign-in form.
