@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   },
   cell: {
     flexGrow: 1,
-    flexBasis: "100%",
+    flexBasis: "45%",
   },
   logoText: {
     ...typography.label,
