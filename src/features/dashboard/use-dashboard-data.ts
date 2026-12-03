@@ -8,6 +8,7 @@
  * by Phase 6.2 mutation-responsiveness verification.
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useFocusEffect } from "expo-router";
 
 import { computeDashboardMetrics, type DashboardMetrics } from "@/domain/dashboard";
 import type {
@@ -116,6 +117,25 @@ export function useDashboardData(
       active = false;
     };
   }, [applicationRepository, companyRepository, profileRepository]);
+
+  // Silent focus refetch (Stage 7, plan step 9 / D2): returning from the
+  // Stage 7 screens after a mutation (add/edit/delete, status change)
+  // refreshes the dashboard without toggling `loading`, so metrics, the
+  // recent list, and the activity chart stay derived from live records.
+  useFocusEffect(
+    useCallback(() => {
+      void fetchDashboardData(applicationRepository, companyRepository, profileRepository)
+        .then((data) => {
+          setApplications(data.applications);
+          setCompanies(data.companies);
+          setProfile(data.profile);
+          setError(null);
+        })
+        .catch((cause: unknown) => {
+          setError(cause instanceof Error ? cause : new Error(String(cause)));
+        });
+    }, [applicationRepository, companyRepository, profileRepository]),
+  );
 
   const refresh = useCallback(async () => {
     setLoading(true);

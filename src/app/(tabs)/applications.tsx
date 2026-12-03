@@ -1,6 +1,168 @@
-import { PlaceholderScreen } from "@/components/layout";
+import { StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Inbox, Plus, SearchX } from "lucide-react-native";
 
-/** Applications list placeholder — real screen lands in Stage 7. */
-export default function ApplicationsScreen() {
-  return <PlaceholderScreen title="Applications" />;
+import { Screen, ScreenTitleHeader } from "@/components/layout";
+import {
+  ApplicationCard,
+  EmptyState,
+  ErrorState,
+  FilterChips,
+  SearchInput,
+  Skeleton,
+} from "@/components/ui";
+import {
+  EMPLOYMENT_TYPE_LABELS,
+  SORT_ORDER_OPTIONS,
+  STATUS_FILTER_OPTIONS,
+  WORK_TYPE_LABELS,
+  formatDate,
+  initialsOf,
+} from "@/domain/application";
+import { useApplicationsList } from "@/features/applications";
+import { colors, space, typography } from "@/theme";
+import type { Application, ApplicationSortOrder, ApplicationStatusFilter } from "@/types";
+
+/** One list row: card fed from records + the company lookup. */
+function ApplicationRow({
+  application,
+  companyName,
+  onPress,
+}: {
+  application: Application;
+  companyName: string;
+  onPress: () => void;
+}) {
+  return (
+    <ApplicationCard
+      logo={<Text style={styles.logoText}>{initialsOf(companyName)}</Text>}
+      jobTitle={application.jobTitle}
+      company={companyName}
+      workType={WORK_TYPE_LABELS[application.workType]}
+      employmentType={EMPLOYMENT_TYPE_LABELS[application.employmentType]}
+      appliedAt={formatDate(application.appliedAt)}
+      status={application.status}
+      onPress={onPress}
+    />
+  );
 }
+
+/** Applications list — Stage 7, roadmap Phase 7.1 (plan Group 2). */
+export default function ApplicationsScreen() {
+  const router = useRouter();
+  const {
+    applications,
+    totalCount,
+    companiesById,
+    search,
+    setSearch,
+    status,
+    setStatus,
+    sort,
+    setSort,
+    loading,
+    error,
+    refresh,
+    emptyVariant,
+  } = useApplicationsList();
+
+  const navigateToDetail = (application: Application) =>
+    router.push(`/applications/${application.id}`);
+
+  return (
+    <Screen scrollable>
+      <View style={styles.stack}>
+        <ScreenTitleHeader
+          title="Applications"
+          subtitle="Track every application in one place."
+          actionIcon={Plus}
+          onActionPress={() => router.push("/applications/add")}
+        />
+
+        {/* List controls: search, status chips, sort chips. */}
+        <SearchInput
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search jobs or companies..."
+        />
+        <FilterChips
+          options={STATUS_FILTER_OPTIONS}
+          value={status}
+          onChange={(value) => setStatus(value as ApplicationStatusFilter)}
+        />
+        <FilterChips
+          options={SORT_ORDER_OPTIONS}
+          value={sort}
+          onChange={(value) => setSort(value as ApplicationSortOrder)}
+        />
+
+        {error ? (
+          <ErrorState
+            title="Couldn't load your applications"
+            body="Something went wrong while reading your applications. Please try again."
+            retryLabel="Retry"
+            onRetry={() => {
+              void refresh();
+            }}
+          />
+        ) : loading ? (
+          // Loading state: list-shaped skeletons matching the card rhythm.
+          <View style={styles.stack}>
+            <Skeleton height={112} rounded={16} />
+            <Skeleton height={112} rounded={16} />
+            <Skeleton height={112} rounded={16} />
+          </View>
+        ) : applications.length === 0 ? (
+          emptyVariant === "no_applications" ? (
+            // Phase 7.4: nothing tracked at all — onboarding CTA.
+            <EmptyState
+              icon={Inbox}
+              title="No applications yet"
+              body="Track your first job application to get started."
+              actionLabel="Add Application"
+              onActionPress={() => router.push("/applications/add")}
+            />
+          ) : (
+            // Phase 7.4: filters/search matched nothing — no CTA.
+            <EmptyState
+              icon={SearchX}
+              title="No results found"
+              body={`No applications match your search${status === "all" ? "" : " and filter"}. Try different keywords or clear the filters.`}
+            />
+          )
+        ) : (
+          <View style={styles.stack}>
+            <Text style={styles.count}>
+              {applications.length} of {totalCount}{" "}
+              {totalCount === 1 ? "application" : "applications"}
+            </Text>
+            {applications.map((application) => (
+              <ApplicationRow
+                key={application.id}
+                application={application}
+                // companyId → name via repository-read companies (never mock
+                // data imports — D1).
+                companyName={companiesById[application.companyId]?.name ?? "Unknown company"}
+                onPress={() => navigateToDetail(application)}
+              />
+            ))}
+          </View>
+        )}
+      </View>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  stack: {
+    gap: space.md,
+  },
+  count: {
+    ...typography.caption,
+    color: colors.text.tertiary,
+  },
+  logoText: {
+    ...typography.label,
+    color: colors.primary.default,
+  },
+});
