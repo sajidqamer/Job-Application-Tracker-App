@@ -123,8 +123,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-3-navigation-app-shell/`)
-- Implementation: In Progress — Phases 3.1, 3.4, 3.2, 3.3 completed (2026-12-03); Group 3.5 next
-- Verification: Not Started (per-phase entries in §6)
+- Implementation: Completed — Phases 3.1, 3.4, 3.2, 3.3, 3.5 (2026-12-03); Group 6 stage closeout next
+- Verification: Not Started (per-phase entries in §6; full `validation.md` gate runs at closeout)
 - Completed date: —
 
 **Notes:**
@@ -132,7 +132,7 @@ The AI coding agent must follow these rules throughout development:
 - Configure Expo Router. _(Route surface laid out in the planning package's planned route surface; Phase 3.1 created all planned routes as placeholders.)_
 - Implement authentication and main application route groups. _(Phase 3.1: `(auth)` Stack layout + placeholders; tab screens as placeholders pending 3.2.)_
 - Build tab navigation and shared layouts. _(3.4 done in Group 2: `Screen` container in `src/components/layout/` with safe-area insets, scrollable/no-padding variants, and iOS keyboard avoidance; placeholders render inside it. 3.2 done in Group 3: `(tabs)/_layout.tsx` is a real four-tab `Tabs` navigator — switching works. 3.3 done in Group 4: tab bar skinned — Lucide icons (Home / FileText / Building2 / User), `colors.tabBar` tints/background, `controlHeight.tabBar` height + bottom safe-area inset, Inter labels.)_
-- Verify navigation and screen transitions. _(Not started — plan Group 5.)_
+- Verify navigation and screen transitions. _(3.5 done in Group 5: root Stack configured per screen kind — detail/edit/settings push, add screens `presentation: "modal"` (D5); native headers hidden on all pushed screens in favor of the token-styled `ScreenHeader` (BackButton + title); dev-only `/navigation` hub reaches every planned route.)_
 
 #### Stage 4 — Authentication UI (Mock)
 
@@ -367,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                      |
-| ----------------- | ---------------------------------------------------------- |
-| Current Stage     | Stage 3 — Navigation and App Shell                         |
-| Current Phase     | Group 5 (Phase 3.5) — Navigation transitions (next)        |
-| Phase Objective   | Tab bar skinning: icons, labels, active states (Phase 3.3) |
-| Phase Status      | Completed (3.3); 3.5 not started                           |
-| Started Date      | 2026-12-03                                                 |
-| Target Completion | 2026-12-03                                                 |
-| Completed Date    | 2026-12-03                                                 |
+| Field             | Value                                         |
+| ----------------- | --------------------------------------------- |
+| Current Stage     | Stage 3 — Navigation and App Shell            |
+| Current Phase     | Group 6 — Stage closeout (next)               |
+| Phase Objective   | Stack transitions per screen kind (Phase 3.5) |
+| Phase Status      | Completed (3.5); closeout not started         |
+| Started Date      | 2026-12-03                                    |
+| Target Completion | 2026-12-03                                    |
+| Completed Date    | 2026-12-03                                    |
 
 ### Current Phase Tasks
 
-Phase 3.3 checklist (all verified):
+Phase 3.5 checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -397,6 +397,51 @@ Phase 3.3 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 3.5 — Navigation transitions
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Correct stack behavior for every non-tab screen kind (detail / add / edit / settings / modal).
+
+**Implemented:**
+
+- Root `src/app/_layout.tsx`: explicit `Stack.Screen` config per screen kind (plan D5) — detail (`applications/[id]`, `companies/[id]`), edit (`applications/edit/[id]`, `companies/edit/[id]`), and the four `settings/*` screens push normally; the add screens (`applications/add`, `companies/add`) present as modals; `(auth)` and the `(dev)` routes hide the native header.
+- All pushed screens hide the native header (`headerShown: false`) and own their chrome — back behavior comes from the Stage 2 `BackButton` inside the new `ScreenHeader`, plus the platform back gesture/swipe.
+- Created `src/components/layout/screen-header.tsx` — token-styled header row (circular back button + title, `typography.sectionHeading`) that every pushed screen composes; reusable by the real screens in Stages 6–9.
+- `PlaceholderScreen` grew a `back?: boolean` prop rendering `ScreenHeader`; the ten pushed placeholders (detail/add/edit/settings) opt in. Auth placeholders stay header-less — Stage 4 owns their navigation.
+- Dev-only verification vehicle `(dev)/navigation.tsx` (`/navigation`): one outline button per planned route — tabs, auth, detail pushes, add modals, edit pushes, settings — proving "all planned screens can be navigated to" from a single screen (roadmap Phase 3.5 acceptance).
+
+**Files Created:**
+
+- `src/components/layout/screen-header.tsx`
+- `src/app/(dev)/navigation.tsx`
+
+**Files Modified:**
+
+- `src/app/_layout.tsx` (per-screen-kind Stack config)
+- `src/components/layout/placeholder-screen.tsx` (`back` prop)
+- `src/components/layout/index.ts` (barrel: `ScreenHeader`)
+- 10 pushed placeholders (`applications/[id]`, `applications/add`, `applications/edit/[id]`, `companies/[id]`, `companies/add`, `companies/edit/[id]`, `settings/personal-information`, `settings/change-password`, `settings/notification-preferences`, `settings/preferences` — `back` added)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- Manual QA: Dev server boots (port 8086); `/navigation` and all 12 remaining routes under test (`/home`, `/applications/1`, `/companies/1`, `/applications/add`, `/companies/add`, `/applications/edit/1`, `/companies/edit/1`, `/settings/*` ×4, `/sign-in`) HTTP 200; Android entry bundle compiles HTTP 200. SDK 58 ships routes as lazy per-route bundles — grepped the graph directly: root `_layout.bundle` carries both `presentation: "modal"` entries; the `applications/edit/[id]` route bundle contains `ScreenHeader`/`BackButton` markers (`Go back`, `ChevronLeft`); zero errors/warnings in server output.
+
+**Issues / Blockers:**
+
+- None (SDK 58 lazy route bundles recorded as a verification note in §8).
+
+**Decisions Made:**
+
+- Native header hidden on every pushed screen (`headerShown: false`) with back carried by the `ScreenHeader` back button + platform gesture — the app's headers are custom (reference design); native headers would fight the design system. Modals keep the same header pattern on iOS; Android `react-native-screens` presents `modal` full-screen (documented fallback, recorded per plan risk table).
+- Dev navigation hub rather than URL-only checks — one screen proving pushes, modals, and back behavior exercise real router interactions.
+
+**Git Commit:**
+
+- `feat(3.5):` (this commit)
 
 #### 3.3 — Tab layouts
 
@@ -1366,11 +1411,12 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date       | Issue                                                                                                                   | Impact                                             | Status                   | Resolution                                                                                                                                      |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                         | Verification noise (checks may hit a stale port)   | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                         |
-| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                           | Doctor reports 19/20                               | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists |
-| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes | Root `/` returns 500 once, then 200 on every retry | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                 |
+| Date       | Issue                                                                                                                   | Impact                                             | Status                   | Resolution                                                                                                                                                                         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                         | Verification noise (checks may hit a stale port)   | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                           | Doctor reports 19/20                               | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
+| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes | Root `/` returns 500 once, then 200 on every retry | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
+| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)           | Entry-bundle greps miss screen code                | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
 
 Use this section to track:
 
@@ -1465,14 +1511,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                |
-| -------------------- | -------------------------------------------- |
-| Last Completed Stage | Stage 2 — Shared UI Components               |
-| Last Completed Phase | Phase 3.3 — Tab layouts                      |
-| Current Stage        | Stage 3 — Navigation and App Shell           |
-| Current Phase        | Group 5 (Phase 3.5) — Navigation transitions |
-| Next Action          | Implement Phase 3.5 — stack transitions      |
-| Active Blockers      | None                                         |
-| Last Updated         | 2026-12-03                                   |
+| Item                 | Current Value                             |
+| -------------------- | ----------------------------------------- |
+| Last Completed Stage | Stage 2 — Shared UI Components            |
+| Last Completed Phase | Phase 3.5 — Navigation transitions        |
+| Current Stage        | Stage 3 — Navigation and App Shell        |
+| Current Phase        | Group 6 — Stage closeout (next)           |
+| Next Action          | Run the full Stage 3 `validation.md` gate |
+| Active Blockers      | None                                      |
+| Last Updated         | 2026-12-03                                |
 
-**Next milestone:** Stage 3 in progress — 3.1, 3.4, 3.2, 3.3 done (tabs navigate and the bar is skinned; all planned routes exist as placeholders); next Group 5 (stack transitions, `feat(3.5)`) then Stage closeout per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.
+**Next milestone:** Stage 3 in progress — 3.1, 3.4, 3.2, 3.3, 3.5 done (all planned routes exist, tabs navigate, the bar is skinned, and every pushed screen kind has its stack behavior); next Group 6 stage closeout — full `validation.md` gate, then PR per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.
