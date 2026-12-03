@@ -6,6 +6,7 @@
  * production navigation; kept out of the shipped app at closeout or
  * retained as an internal tool (decided in plan.md Group 7).
  */
+import { useState } from "react";
 import { ScrollView, StyleSheet, View, Text } from "react-native";
 import {
   Plus,
@@ -16,6 +17,7 @@ import {
   User,
   Globe,
   Bell as BellIcon,
+  Trash2,
 } from "lucide-react-native";
 import {
   Button,
@@ -31,6 +33,17 @@ import {
   ApplicationCard,
   CompanyCard,
   SettingsCard,
+  Avatar,
+  Logo,
+  Divider,
+  SectionHeading,
+  BackButton,
+  Toggle,
+  Checkbox,
+  RadioSelector,
+  Modal,
+  BottomSheet,
+  ConfirmationDialog,
   type ButtonVariant,
   type ApplicationStatus,
 } from "@/components/ui";
@@ -47,7 +60,20 @@ const buttonVariants: ButtonVariant[] = [
 
 const statuses: ApplicationStatus[] = ["applied", "interview", "offer", "rejected"];
 
+const workTypeOptions = [
+  { value: "remote", label: "Remote" },
+  { value: "hybrid", label: "Hybrid" },
+  { value: "onsite", label: "On-site" },
+];
+
 export default function Components() {
+  const [showModal, setShowModal] = useState(false);
+  const [showSheet, setShowSheet] = useState(false);
+  const [showDialog, setShowDialog] = useState(false);
+  const [toggleValue, setToggleValue] = useState(true);
+  const [checked, setChecked] = useState(false);
+  const [radioValue, setRadioValue] = useState<string | undefined>("remote");
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Text style={styles.section}>Buttons — variants</Text>
@@ -152,6 +178,59 @@ export default function Components() {
         <SettingsCard icon={Globe} label="Theme" value="Light" />
       </Card>
 
+      <Text style={styles.section}>Other shared components</Text>
+      <View style={styles.rowWrap}>
+        <Avatar initials="AM" size="lg" />
+        <Avatar initials="AM" />
+        <Avatar initials="AM" size="sm" />
+        <Logo letter="G" />
+      </View>
+      <SectionHeading
+        title="Recent Applications"
+        actionLabel="View All"
+        onActionPress={() => undefined}
+      />
+      <BackButton onPress={() => undefined} />
+      <Divider />
+      <Toggle value={toggleValue} onValueChange={setToggleValue} label="Notification Preferences" />
+      <Checkbox
+        checked={checked}
+        onCheckedChange={setChecked}
+        label="I agree to the Terms &amp; Conditions"
+      />
+      <RadioSelector options={workTypeOptions} value={radioValue} onChange={setRadioValue} />
+
+      <Text style={styles.section}>Overlays</Text>
+      <Button variant="outline" label="Open Modal" onPress={() => setShowModal(true)} />
+      <Button variant="outline" label="Open Bottom Sheet" onPress={() => setShowSheet(true)} />
+      <Button
+        variant="destructive"
+        label="Delete Application"
+        icon={Trash2}
+        onPress={() => setShowDialog(true)}
+      />
+
+      <Modal visible={showModal} onClose={() => setShowModal(false)}>
+        <SectionHeading title="Modal" />
+        <Text style={styles.bodyText}>Centered white card over the scrim.</Text>
+        <Button variant="primary" label="Close" onPress={() => setShowModal(false)} />
+      </Modal>
+
+      <BottomSheet visible={showSheet} onClose={() => setShowSheet(false)}>
+        <SectionHeading title="Bottom Sheet" />
+        <Text style={styles.bodyText}>Slide-up panel with drag handle.</Text>
+        <Button variant="secondary" label="Close" onPress={() => setShowSheet(false)} />
+      </BottomSheet>
+
+      <ConfirmationDialog
+        visible={showDialog}
+        title="Delete Application"
+        message="This application and its timeline history will be permanently removed. This cannot be undone."
+        confirmLabel="Delete"
+        onCancel={() => setShowDialog(false)}
+        onConfirm={() => setShowDialog(false)}
+      />
+
       <View style={styles.spacer} />
     </ScrollView>
   );
@@ -179,6 +258,16 @@ const styles = StyleSheet.create({
   metricRow: {
     flexDirection: "row",
     gap: space.sm,
+  },
+  rowWrap: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: space.md,
+  },
+  bodyText: {
+    ...typography.body,
+    color: colors.text.secondary,
   },
   logoText: {
     color: colors.primary.default,

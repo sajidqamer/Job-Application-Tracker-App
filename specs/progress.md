@@ -109,8 +109,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
-- Implementation: In Progress — Group 0 + Phases 2.1, 2.4, 2.2, 2.3 complete
-- Verification: Group 0 and Phases 2.1–2.4 verified (see §6); phases 2.5, 2.6 pending
+- Implementation: In Progress — Group 0 + Phases 2.1–2.5 complete
+- Verification: Group 0 and Phases 2.1–2.5 verified (see §6); Phase 2.6 pending
 - Completed date: —
 
 **Notes:**
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                      |
-| ----------------- | ------------------------------------------ |
-| Current Stage     | Stage 2 — Shared UI Components             |
-| Current Phase     | Phase 2.3 — Cards (completed)              |
-| Phase Objective   | Five card types composing badges and icons |
-| Phase Status      | Completed                                  |
-| Started Date      | 2026-12-03                                 |
-| Target Completion | 2026-12-03                                 |
-| Completed Date    | 2026-12-03                                 |
+| Field             | Value                                           |
+| ----------------- | ----------------------------------------------- |
+| Current Stage     | Stage 2 — Shared UI Components                  |
+| Current Phase     | Phase 2.5 — Other shared components (completed) |
+| Phase Objective   | Twelve shared primitives composing each other   |
+| Phase Status      | Completed                                       |
+| Started Date      | 2026-12-03                                      |
+| Target Completion | 2026-12-03                                      |
+| Completed Date    | 2026-12-03                                      |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,58 @@ Icon setup checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 2.5 — Other shared components
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: The twelve shared primitives (icon wrapper already built in Phase 2.1's commit per D3).
+
+**Implemented:**
+
+- `avatar.tsx` — circular image/initials avatar, sm/md/lg.
+- `logo.tsx` — letter-mark/image logo box (company assets arrive in Stage 5).
+- `divider.tsx` — hairline using `colors.border`.
+- `section-heading.tsx` — section title + optional "View All" action.
+- `back-button.tsx` — circular chevron button, `router.back()` default.
+- `icon-wrapper.tsx` — built in Phase 2.1's commit; acceptance covered here.
+- `toggle.tsx` — accessible `Switch` with optional inline label.
+- `checkbox.tsx` — accessible checkbox with label (`Check` icon when on).
+- `radio-selector.tsx` — generic radio group with `radiogroup`/`radio` roles.
+- `modal.tsx` — RN `Modal` wrapper: scrim, centered white card, `radii.xl`.
+- `bottom-sheet.tsx` — slide-up sheet over Modal: drag handle, scrim dismiss.
+- `confirmation-dialog.tsx` — composes `Modal` + `Button` for destructive confirmations.
+- Token addition: `colors.overlay.scrim` — modal/sheet scrim token (raw rgba removed from components).
+- All added to the barrel; showcase extended with every component including live modal/sheet/dialog demos.
+
+**Files Created:**
+
+- `src/components/ui/{avatar,logo,divider,section-heading,back-button,toggle,checkbox,radio-selector,modal,bottom-sheet,confirmation-dialog}.tsx`
+
+**Files Modified:**
+
+- `src/theme/colors.ts` (`overlay.scrim` token)
+- `src/components/ui/index.ts` (barrel)
+- `src/app/(dev)/components.tsx` (primitives + overlay demos)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass (9 prettier violations + 1 unused-import warning fixed). Format: Pass.
+- Manual QA: Dev server boots; `/components` HTTP 200; Android bundle compiles with all primitives.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Modal/bottom sheet use plain `Modal` animations (fade/slide) without reanimated drag — D5's "no concrete need" rule; drag-to-dismiss revisits if the status-update flow (Stage 7) wants it.
+- Added `colors.overlay.scrim` token rather than inline rgba — keeps the hex-discipline grep meaningful.
+
+**Git Commit:**
+
+- `feat(2.5):` (this commit)
 
 #### 2.3 — Cards
 
@@ -1200,10 +1252,10 @@ Update this section after each stage review.
 | Item                 | Current Value                         |
 | -------------------- | ------------------------------------- |
 | Last Completed Stage | Stage 1 — Design System               |
-| Last Completed Phase | Phase 2.3 — Cards                     |
+| Last Completed Phase | Phase 2.5 — Other shared components   |
 | Current Stage        | Stage 2 — Shared UI Components        |
-| Current Phase        | Phase 2.5 — Other shared components   |
-| Next Action          | Implement Phase 2.5 (plan.md Group 5) |
+| Current Phase        | Phase 2.6 — Feedback components       |
+| Next Action          | Implement Phase 2.6 (plan.md Group 6) |
 | Active Blockers      | None                                  |
 | Last Updated         | 2026-12-03                            |
 

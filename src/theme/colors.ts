@@ -143,4 +143,9 @@ export const colors = {
     /** Tab bar background. */
     background: "#FFFFFF",
   },
+
+  /** Modal/sheet scrim over the screen (near-black at 40%). */
+  overlay: {
+    scrim: "rgba(26, 26, 46, 0.4)",
+  },
 } as const;
