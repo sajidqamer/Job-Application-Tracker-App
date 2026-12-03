@@ -392,6 +392,50 @@ Group 6 — Stage closeout checklist (all verified):
 
 Append a new entry whenever a phase is completed.
 
+#### 4.1b — Sign-up screen (scope restoration)
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Restore the mock sign-up screen (user decision, roadmap Phase 4.1b).
+
+**Implemented:**
+
+- Created `(auth)/sign-up.tsx` — name, email, password (visibility toggle), confirm password; RHF + Zod with a cross-field "Passwords do not match" refine; submit calls `signIn({ name, email })` and lands on Home.
+- Extracted the shared `AuthShell` layout (`src/components/layout/auth-shell.tsx`) so sign-in and sign-up render one hero/form markup source; sign-in refactored onto it.
+- `useMockSession().signIn` now accepts an optional `{ name, email }` override for the sign-up path (still no Better Auth shape assumptions).
+- Cross-links added both ways (sign-in footer → `/sign-up`, sign-up footer → back).
+- Roadmap updated: scope-reduction note amended (sign-up restored), Phase 4.1b added; planning package requirements/validation synced.
+
+**Files Created:**
+
+- `src/app/(auth)/sign-up.tsx`
+- `src/components/layout/auth-shell.tsx`
+
+**Files Modified:**
+
+- `src/app/(auth)/sign-in.tsx` (onto AuthShell, sign-up footer link, placeholder/lock-icon fixes)
+- `src/components/ui/password-input.tsx` (`leadingIcon` no longer omitted — Lock icon on password fields)
+- `src/features/auth/mock-session.tsx` (signIn profile override)
+- `src/components/layout/index.ts`, `src/app/(dev)/navigation.tsx`
+- `specs/roadmap.md`, `specs/2026-12-03-stage-4-authentication-mock/{requirements,validation}.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass (one unescaped-apostrophe error caught and fixed). Format: Pass.
+
+**Issues / Blockers:**
+
+- None (device-runtime EventEmitter crash earlier in the session was the Expo Go/SDK mismatch, resolved by updating Expo Go — recorded in §8).
+
+**Decisions Made:**
+
+- Stage 4 D4: sign-up restored as a mock screen mirroring sign-in; roadmap scope note amended accordingly.
+
+**Git Commit:**
+
+- `cea4987` (`feat(4.1b):`)
+
 #### 4.x — Stage closeout (Group 6)
 
 - Status: Completed
@@ -1484,6 +1528,7 @@ Record decisions that affect architecture, dependencies, data flow, or future im
 | 2026-12-03 | Sign-in form uses React Hook Form + Zod (Stage 4 D1)                                     | User-confirmed; planned stack §2.1 — Stage 7 forms reuse the same mechanism                                       | Stage 4+     |
 | 2026-12-03 | Mock session = React context + hook in `src/features/auth/` (Stage 4 D2)                 | User-confirmed; in-memory per roadmap 4.2, minimal `MockSession` shape with no Better Auth assumptions            | Stage 4–8    |
 | 2026-12-03 | Gate lives on the `(tabs)` group, root `index.tsx` redirects by session (Stage 4 D3)     | One gate covers every tab route incl. deep links; the root entry just routes by session state                     | Stage 4–8    |
+| 2026-12-03 | Sign-up restored as a mock screen mirroring sign-in (Stage 4 D4)                         | User decision 2026-12-03; roadmap scope note amended, Phase 4.1b added                                            | Stage 4      |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -1491,13 +1536,14 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date       | Issue                                                                                                                                                             | Impact                                                                            | Status                   | Resolution                                                                                                                                                                         |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                                                                   | Verification noise (checks may hit a stale port)                                  | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
-| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                                                                     | Doctor reports 19/20                                                              | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
-| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes                                           | Root `/` returns 500 once, then 200 on every retry                                | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
-| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)                                                     | Entry-bundle greps miss screen code                                               | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
-| 2026-12-03 | No emulator/browser automation attached — interactive QA (typing into forms, toggles, full sign-in→sign-out walk) cannot be exercised by the verification harness | Stage 4 form/gate UX verified by HTTP route walk + per-route bundle evidence only | Deferred to Stage 11 QA  | Re-run the interactive walk in Stage 11 (or with an attached emulator) before the Part A completion gate                                                                           |
+| Date       | Issue                                                                                                                                                             | Impact                                                                                  | Status                   | Resolution                                                                                                                                                                         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                                                                   | Verification noise (checks may hit a stale port)                                        | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                                                                     | Doctor reports 19/20                                                                    | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
+| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes                                           | Root `/` returns 500 once, then 200 on every retry                                      | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
+| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)                                                     | Entry-bundle greps miss screen code                                                     | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
+| 2026-12-03 | No emulator/browser automation attached — interactive QA (typing into forms, toggles, full sign-in→sign-out walk) cannot be exercised by the verification harness | Stage 4 form/gate UX verified by HTTP route walk + per-route bundle evidence only       | Deferred to Stage 11 QA  | Re-run the interactive walk in Stage 11 (or with an attached emulator) before the Part A completion gate                                                                           |
+| 2026-12-03 | Device run through Expo Go crashed with "Cannot read property 'EventEmitter' of undefined" on module load                                                         | Native binary/SDK mismatch, not a project bug (expo-doctor 20/20, versions SDK-aligned) | Resolved                 | Updating Expo Go to the latest store version + `npx expo start -c` cleared it; keep Expo Go current when SDK versions bump                                                         |
 
 Use this section to track:
 
