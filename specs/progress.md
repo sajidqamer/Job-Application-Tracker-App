@@ -93,17 +93,17 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 1 — Design System
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
+- Status: Completed
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-1-design-system/`)
+- Implementation: Completed — Phases 1.1–1.5 (2026-12-03)
+- Verification: Completed — full validation.md gate passed (2026-12-03): `expo-doctor` 20/20 with Inter installed, typecheck/lint/format all clean, token-discipline greps green (no hexes, font sizes, or shadow values outside `src/theme/`), no backend artifacts, boot verified on web render + Android and iOS bundle compilation
+- Completed date: 2026-12-03
 
 **Notes:**
 
-- Define colors, typography, spacing, borders, radii, and shadows.
-- Establish reusable theme tokens.
-- Support the intended light visual design.
+- Define colors, typography, spacing, borders, radii, and shadows. _(All four token files complete: colors 1.1, typography 1.2, spacing/sizing 1.3, shadows 1.4.)_
+- Establish reusable theme tokens. _(Done in 1.5: `src/theme/index.ts` barrel re-exports all groups plus an assembled `theme` object; acceptance grep proves no design values outside `src/theme/`.)_
+- Support the intended light visual design. _(Done: light-only palette per decision D2; Inter as the typeface per D3.)_
 
 #### Stage 2 — Shared UI Components
 
@@ -369,9 +369,9 @@ Use this section to identify the exact phase currently being implemented.
 
 | Field             | Value                                                 |
 | ----------------- | ----------------------------------------------------- |
-| Current Stage     | Stage 0 — Stage closeout (plan.md Group 6)            |
-| Current Phase     | Stage 0 closeout (completed)                          |
-| Phase Objective   | Run the full validation.md gate and close out Stage 0 |
+| Current Stage     | Stage 1 — Stage closeout (plan.md Group 6)            |
+| Current Phase     | Stage 1 closeout (completed)                          |
+| Phase Objective   | Run the full validation.md gate and close out Stage 1 |
 | Phase Status      | Completed                                             |
 | Started Date      | 2026-12-03                                            |
 | Target Completion | 2026-12-03                                            |
@@ -379,7 +379,7 @@ Use this section to identify the exact phase currently being implemented.
 
 ### Current Phase Tasks
 
-Stage 0 closeout checklist (all verified):
+Stage 1 closeout checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -397,6 +397,214 @@ Stage 0 closeout checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 1.5 — Create theme configuration
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: All design tokens centralized behind `@/theme`; no screen requires its own design tokens.
+
+**Implemented:**
+
+- Created `src/theme/index.ts` — the barrel re-exports `colors`, `typography` (+ `TypeScaleEntry`), `space`, `radii`, `controlHeight`, `iconSize`, `padding`, and the shadow tiers (aliased `shadowCard`/`shadowFloating`/`shadowOverlay` to avoid generic names), plus an assembled `theme` object for single-import consumers.
+- Confirmed decision D6: plain-object exports, no React context — a dark palette slots in behind the same interface later (D2).
+
+**Files Created:**
+
+- `src/theme/index.ts`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck`, plus a temporary compile-time smoke test importing every export through the barrel (removed before commit). The smoke test caught a real error on the first draft: `export {}` re-exports do not bind names into local scope for the `theme` object (TS18004), fixed by importing the groups explicitly.
+- Lint: Pass — `npm run lint`.
+- Format: Pass — `npm run format:check`.
+- Token-discipline grep: no raw hexes and no `fontSize`/`fontWeight`/`shadowColor`/`shadowOpacity` outside `src/theme/` — the Phase 1.5 acceptance holds.
+- Manual QA: App boots — root page HTTP 200, Android entry bundle compiles with the barrel in the graph, no errors.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Barrel re-exports shadow tiers under `shadow*` aliases so generic names (`card`) don't leak into consumers' namespaces.
+
+**Git Commit:**
+
+- `feat(1.5):` (this commit)
+
+#### 1.4 — Define shadows and elevations
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Consistent card and floating-element elevation.
+
+**Implemented:**
+
+- Created `src/theme/shadows.ts` with three `ViewStyle`-compatible elevation tiers, each carrying iOS shadow props plus the Android `elevation` counterpart:
+  - `card` — barely-there lift (opacity 0.06, blur 8, y-offset 2, elevation 2): metric/application cards, inputs. The reference separates cards by background contrast first, shadow second — deliberately softer than default Material elevations.
+  - `floating` — header widgets, FAB, dropdowns (opacity 0.1, blur 12, y-offset 4, elevation 6).
+  - `overlay` — modals and bottom sheets (upward offset, opacity 0.16, blur 20, elevation 12).
+- Shadow color pulled from the `text.primary` near-black (`#1A1A2E`) rather than pure black — matches the reference's soft gray shadows.
+- Fixed the file's doc-comment to import `ViewStyle` from `react-native` (not `expo-router`, as originally drafted).
+
+**Files Created:**
+
+- `src/theme/shadows.ts`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck` (the `ViewStyle` typing is checked by tsc).
+- Lint: Pass — `npm run lint`.
+- Format: Pass — `npm run format:check`.
+- Manual QA: App boots — root page HTTP 200, Android entry bundle compiles, no errors.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Three tiers (card/floating/overlay) rather than a numeric ladder — Stage 2 components pick by role, and the tiers match the reference's visible elevation steps.
+
+**Git Commit:**
+
+- `feat(1.4):` (this commit)
+
+#### 1.3 — Define spacing and sizing
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: One spacing/sizing vocabulary covering the roadmap bullets: spacing scale, radii, input/button heights, icon sizes, card padding, screen horizontal padding.
+
+**Implemented:**
+
+- Created `src/theme/spacing.ts` on a 4pt base grid: `space` (xs 4 → xxxl 32), `radii` (sm 12 inputs/chips, md 14 buttons, lg 16 cards, xl 20 hero containers, full pills), `controlHeight` (input 50, button 50, chip 34, tabBar 60, iconButton 40), `iconSize` (sm 16 / md 20 / lg 24 / xl 32), `padding` (card 16, cardLg 20, screen 20, sheet 24).
+- Values derived from the reference's proportions (inputs ≈ 50pt tall, chips ≈ 34pt, cards ≈ 16pt padding, ≈ 20pt screen margins).
+
+**Files Created:**
+
+- `src/theme/spacing.ts`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck`.
+- Lint: Pass — `npm run lint`.
+- Format: Pass — `npm run format:check`.
+- Manual QA: App boots — root page HTTP 200, Android entry bundle compiles, no errors.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- `radii.full = 9999` as the pill/circle constant (RN has no percentage-radius on all shapes without size coupling).
+- Control heights named by role (input/button/chip) rather than size names, so Stage 2 components pick semantically.
+
+**Git Commit:**
+
+- `feat(1.3):` (this commit)
+
+#### 1.2 — Define typography
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Inter loaded at the app root; complete role-named type scale with weights and line heights.
+
+**Implemented:**
+
+- Checked current SDK 58 docs (per AGENTS.md) before writing code: confirmed the `useFonts` + `SplashScreen.preventAutoHideAsync()`/`hideAsync()` hold pattern and that `@expo-google-fonts/inter` (0.4.2) exposes the five needed faces.
+- Installed `@expo-google-fonts/inter` via `npx expo install` (`expo-font` was already a dependency at ~58.0.12).
+- Updated `src/app/_layout.tsx`: loads Inter 400/500/600/700/800 and holds the splash screen until fonts resolve or error; renders nothing (splash) while loading.
+- Created `src/theme/typography.ts`: `fontFamily` map (regular/medium/semiBold/bold/extraBold → Inter faces) and six role-named scale entries — `displayHeading` (28/34 extraBold), `pageTitle` (26/32 bold), `sectionHeading` (18/24 semiBold), `body` (15/21 regular), `label` (13/18 medium), `caption` (12/16 regular) — proportions taken from the reference sheet.
+
+**Files Created:**
+
+- `src/theme/typography.ts`
+
+**Files Modified:**
+
+- `package.json`, `package-lock.json` (`@expo-google-fonts/inter@^0.4.2`)
+- `src/app/_layout.tsx` (font loading with splash hold)
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck`.
+- Lint: Pass — `npm run lint` (caught one long import line via `prettier/prettier`; fixed by `npm run format`).
+- Format: Pass — `npm run format:check`.
+- `expo-doctor`: 20/20 with the new package.
+- Manual QA: App boots — root page HTTP 200, web render + Android entry bundle compile with the font package in the graph, no errors in server output.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Runtime `useFonts` loading (works on all platforms incl. web) rather than the `expo-font` config plugin — the plugin is more efficient on native but doesn't serve web, and per docs the runtime hook is the cross-platform pattern; revisit at Part B release builds.
+- Scale sizes derived from the reference's proportions (greeting ≈ 28pt, titles ≈ 26pt, body ≈ 15pt, captions ≈ 12pt) — pixel-exact values are finalized visually in Stage 11 QA.
+
+**Git Commit:**
+
+- `feat(1.2):` (this commit)
+
+#### 1.1 — Define color tokens
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Role-named color tokens for every color in the reference, centralized in `src/theme/colors.ts`.
+
+**Implemented:**
+
+- Created `src/theme/colors.ts` with `as const` grouped exports: `primary` (default/pressed/light/gradientStart), `background` (default/blob), `surface` (default/muted), `text` (primary/secondary/tertiary/inverse), `border` (default/focus), `status` (applied green, interview purple, offer teal, rejected red — each `{ bg, text }`), `metricTints` (lavender/green/orange/red), `tabBar` (active/inactive/background).
+- Palette sampled from `design/job app tracker reference.png` and cross-checked against mission.md §5 descriptors.
+- Removed `src/theme/.gitkeep` (directory now has real content).
+
+**Files Created:**
+
+- `src/theme/colors.ts`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck`.
+- Lint: Pass — `npm run lint`.
+- Format: Pass — `npm run format:check`.
+- Stray-hex gate: `grep -rE "#[0-9a-fA-F]{3,8}" src/ --exclude-dir=theme` → no matches outside the theme directory.
+- Manual QA: App boots (root HTTP 200, Android entry bundle compiles, no errors). A stale dev server again held port 8081 from the previous session — killed; verified against the fresh server on 8082.
+
+**Issues / Blockers:**
+
+- None (the recurring stale-port issue is an environment artifact, tracked as a known working pattern: always check the "Waiting on" port line).
+
+**Decisions Made:**
+
+- Per planning decisions D1 (palette from reference) and D2 (light-only); token grouping uses role names from the reference's own vocabulary (status badges, metric tints, tab bar) so Stage 2 components map 1:1.
+
+**Git Commit:**
+
+- `feat(1.1):` (this commit)
 
 #### 0.5 — Configure assets
 
@@ -657,17 +865,21 @@ Append a new entry whenever a phase is completed.
 
 Record decisions that affect architecture, dependencies, data flow, or future implementation.
 
-| Date       | Decision                                                       | Reason                                                                   | Impact       |
-| ---------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------ |
-| 2026-12-02 | Use Neon as the backend platform                               | Selected platform for database and backend services                      | Part B       |
-| 2026-12-02 | Use mock repositories during UI development                    | Complete UI independently of backend readiness                           | Part A       |
-| 2026-12-02 | Separate repository interfaces from implementations            | Allow mock-to-Neon replacement without rewriting screens                 | Part A & B   |
-| 2026-12-02 | Use Neon MCP during backend development                        | Allow the coding agent to inspect and work with supported Neon resources | Part B       |
-| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch | The Expo SDK 58 project already existed from the starter                 | Stage 0      |
-| 2026-12-03 | Defer font choice to Stage 1                                   | Reference design does not name a typeface; app boots on system fonts     | Stage 0–1    |
-| 2026-12-03 | No placeholder `index.tsx` inside route groups                 | Would conflict with the root placeholder route (`/`)                     | Stage 0, 3–4 |
-| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                  | Docs-recommended integration; keeps `npm run lint` as the single gate    | Project      |
-| 2026-12-03 | One commit per roadmap phase on the feature branch             | Clean, reviewable history; merge only after the stage gate passes        | Project      |
+| Date       | Decision                                                         | Reason                                                                                                            | Impact       |
+| ---------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------ |
+| 2026-12-02 | Use Neon as the backend platform                                 | Selected platform for database and backend services                                                               | Part B       |
+| 2026-12-02 | Use mock repositories during UI development                      | Complete UI independently of backend readiness                                                                    | Part A       |
+| 2026-12-02 | Separate repository interfaces from implementations              | Allow mock-to-Neon replacement without rewriting screens                                                          | Part A & B   |
+| 2026-12-02 | Use Neon MCP during backend development                          | Allow the coding agent to inspect and work with supported Neon resources                                          | Part B       |
+| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch   | The Expo SDK 58 project already existed from the starter                                                          | Stage 0      |
+| 2026-12-03 | Defer font choice to Stage 1                                     | Reference design does not name a typeface; app boots on system fonts                                              | Stage 0–1    |
+| 2026-12-03 | No placeholder `index.tsx` inside route groups                   | Would conflict with the root placeholder route (`/`)                                                              | Stage 0, 3–4 |
+| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                    | Docs-recommended integration; keeps `npm run lint` as the single gate                                             | Project      |
+| 2026-12-03 | One commit per roadmap phase on the feature branch               | Clean, reviewable history; merge only after the stage gate passes                                                 | Project      |
+| 2026-12-03 | Palette sampled from the design reference, light-only (D1, D2)   | mission §5 names the reference as the visual source of truth; dark theme deferred behind the same token interface | Stage 1      |
+| 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)   | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58 | Stage 1      |
+| 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)               | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                        | Stage 1+     |
+| 2026-12-03 | Token files use role-based names from the reference's vocabulary | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                               | Stage 1+     |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -699,14 +911,14 @@ Update this checklist as the project progresses.
 - [x] TypeScript strict checks pass. _(verified at Stage 0 closeout — `npm run typecheck`)_
 - [x] ESLint passes. _(verified at Stage 0 closeout — `npm run lint`)_
 - [x] Formatting is consistent. _(verified at Stage 0 closeout — `npm run format:check`)_
-- [x] No unnecessary `any` types. _(no source code beyond placeholder modules yet)_
-- [x] No duplicated components or business logic. _(no components built yet)_
-- [ ] No unused dependencies or dead code. _(starter-bundled deps such as `@expo/ui`, `expo-glass-effect`, `expo-symbols` remain — retained intentionally with the starter template; candidate for pruning during Stage 1–2 review)_
+- [x] No unnecessary `any` types. _(verified at Stage 1 closeout — tokens are `as const`; the only `any` was removed with the 0.4 smoke module)_
+- [x] No duplicated components or business logic. _(verified at Stage 1 closeout — single token source per value)_
+- [ ] No unused dependencies or dead code. _(starter-bundled deps such as `@expo/ui`, `expo-glass-effect`, `expo-symbols` remain — retained intentionally with the starter template; candidate for pruning during Stage 2 review)_
 
 ### UI Quality
 
-- [ ] Consistent design tokens.
-- [ ] Consistent typography and spacing.
+- [x] Consistent design tokens. _(verified at Stage 1 closeout — all tokens in `src/theme/`, grep proves nothing outside defines design values)_
+- [x] Consistent typography and spacing. _(verified at Stage 1 closeout — Inter scale + 4pt spacing grid tokenized)_
 - [ ] Consistent cards, inputs, buttons, and status badges.
 - [ ] Correct screen layouts and navigation.
 - [ ] Loading, empty, error, and success states.
@@ -772,14 +984,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                                               |
-| -------------------- | --------------------------------------------------------------------------- |
-| Last Completed Stage | Stage 0 — Project Foundation                                                |
-| Last Completed Phase | Stage 0 closeout (plan.md Group 6)                                          |
-| Current Stage        | Stage 1 — Design System                                                     |
-| Current Phase        | Not Started                                                                 |
-| Next Action          | Merge `feature/stage-0-project-foundation` into `master`, then plan Stage 1 |
-| Active Blockers      | None                                                                        |
-| Last Updated         | 2026-12-03                                                                  |
+| Item                 | Current Value                                    |
+| -------------------- | ------------------------------------------------ |
+| Last Completed Stage | Stage 1 — Design System                          |
+| Last Completed Phase | Stage 1 closeout (plan.md Group 6)               |
+| Current Stage        | Stage 2 — Shared UI Components                   |
+| Current Phase        | Not Started                                      |
+| Next Action          | Open the Stage 1 PR, merge it, then plan Stage 2 |
+| Active Blockers      | None                                             |
+| Last Updated         | 2026-12-03                                       |
 
-**Next milestone:** Merge the Stage 0 feature branch (all validation.md gates passed), then plan Stage 1 — Design System (color tokens first, per roadmap Phase 1.1).
+**Next milestone:** Merge the Stage 1 feature branch (all validation.md gates passed), then plan Stage 2 — Shared UI Components (buttons first, per roadmap Phase 2.1).
