@@ -18,8 +18,11 @@ type ScreenProps = {
   noPadding?: boolean;
   /**
    * Keep content reachable above the keyboard. iOS pads by the keyboard
-   * height; Android uses the KAV "height" behavior (resize-like), since
-   * the system resize mode is not guaranteed in Expo Go / all builds.
+   * height (RN has no system resize on iOS). Android gets no KAV layer:
+   * Expo's default `softwareKeyboardLayoutMode: resize` (app.json unset)
+   * already shrinks the window, and the system scrolls the focused input
+   * into view inside the ScrollView. An extra KAV "height" layer here
+   * fights the resize and leaves text hidden behind the keypad.
    */
   keyboardAvoiding?: boolean;
   /** Applied to the inner content container (after the base screen styles). */
@@ -53,10 +56,9 @@ export function Screen({
     paddingBottom: insets.bottom + space.lg,
   };
 
-  if (keyboardAvoiding) {
-    const behavior = Platform.OS === "ios" ? "padding" : "height";
+  if (keyboardAvoiding && Platform.OS === "ios") {
     children = (
-      <KeyboardAvoidingView style={styles.flex} behavior={behavior}>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         {children}
       </KeyboardAvoidingView>
     );
