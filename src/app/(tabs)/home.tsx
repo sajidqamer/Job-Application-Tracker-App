@@ -110,35 +110,36 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {/* Metric cards — values always from computeDashboardMetrics (never literals). */}
+        {/* Metric cards — 2×2 grid per the reference; values always from
+          computeDashboardMetrics (never literals). */}
         <View style={styles.metricRow}>
           <MetricCard
             icon={Briefcase}
             value={String(metrics.total)}
             label="Total"
             tint="lavender"
-            style={{ flex: 1 }}
+            style={styles.metricCell}
           />
           <MetricCard
             icon={Send}
             value={String(metrics.applied)}
             label="Applied"
             tint="green"
-            style={{ flex: 1 }}
+            style={styles.metricCell}
           />
           <MetricCard
             icon={Calendar}
             value={String(metrics.interview)}
             label="Interviews"
             tint="orange"
-            style={{ flex: 1 }}
+            style={styles.metricCell}
           />
           <MetricCard
             icon={Trophy}
             value={String(metrics.offer)}
             label="Offers"
             tint="red"
-            style={{ flex: 1 }}
+            style={styles.metricCell}
           />
         </View>
 
@@ -210,7 +211,14 @@ const styles = StyleSheet.create({
   },
   metricRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
     gap: space.sm,
+  },
+  // Two cards per row (reference layout): each cell grows to fill half the
+  // row minus its share of the gap.
+  metricCell: {
+    flexGrow: 1,
+    flexBasis: "45%",
   },
   logoText: {
     ...typography.label,

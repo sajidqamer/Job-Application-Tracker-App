@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { StatusBar } from "expo-status-bar";
 import { SplashScreen, Stack } from "expo-router";
 import {
   useFonts,
@@ -33,6 +34,9 @@ export default function RootLayout() {
 
   return (
     <MockSessionProvider>
+      {/* Light theme app-wide (Stage 1 D2) — dark icons so the status bar
+        stays legible over the lavender background. */}
+      <StatusBar style="dark" />
       <Stack>
         {/* The tab screens are full-bleed `Screen` containers; the tab group
           manages its own chrome (Phase 3.2). */}

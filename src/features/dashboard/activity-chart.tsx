@@ -22,24 +22,32 @@ const PERIOD_OPTIONS = [
   { key: "30d", label: "30 Days" },
 ] as const;
 
-/** ISO date key (yyyy-mm-dd) → short axis label ("Dec 3"). */
-function toAxisLabel(dateKey: string): string {
+/**
+ * ISO date key (yyyy-mm-dd) → axis label. The 7-day view uses weekday
+ * names ("Mon") like the reference — they fit under each bar; the 30-day
+ * view uses short dates ("Dec 3") shown every 5th bar.
+ */
+function toAxisLabel(dateKey: string, period: "7d" | "30d"): string {
   const [year, month, day] = dateKey.split("-").map(Number);
   return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
+    month: period === "30d" ? "short" : undefined,
+    day: period === "30d" ? "numeric" : undefined,
+    weekday: period === "7d" ? "short" : undefined,
   });
 }
 
 /** Bucket → gifted-charts bar; zero days get a faint lavender stub. */
-function toBar(bucket: ActivityBucket): {
+function toBar(
+  bucket: ActivityBucket,
+  period: "7d" | "30d",
+): {
   value: number;
   label: string;
   frontColor: string;
 } {
   return {
     value: bucket.count,
-    label: toAxisLabel(bucket.date),
+    label: toAxisLabel(bucket.date, period),
     frontColor: bucket.count === 0 ? colors.primary.light : colors.primary.default,
   };
 }
@@ -61,9 +69,12 @@ export function ActivityChart({ applications }: { applications: Application[] })
   const isEmpty = series.every((bucket) => bucket.count === 0);
 
   // For 30 days the per-day labels do not fit; label every 5th day and
-  // leave the rest blank so the axis stays readable.
+  // leave the rest blank so the axis stays readable. In the 7-day view
+  // every bar keeps its weekday label, spaced so they never run together.
   const bars = series.map((bucket, index) =>
-    period === "30d" && index % 5 !== 0 ? { ...toBar(bucket), label: "" } : toBar(bucket),
+    period === "30d" && index % 5 !== 0
+      ? { ...toBar(bucket, period), label: "" }
+      : toBar(bucket, period),
   );
 
   return (
@@ -105,8 +116,8 @@ export function ActivityChart({ applications }: { applications: Application[] })
       ) : (
         <BarChart
           data={bars}
-          barWidth={period === "7d" ? 22 : 7}
-          spacing={period === "7d" ? space.lg : 3}
+          barWidth={period === "7d" ? 16 : 7}
+          spacing={period === "7d" ? 22 : 3}
           initialSpacing={space.sm}
           roundedTop
           barBorderRadius={4}
