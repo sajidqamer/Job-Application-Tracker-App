@@ -14,7 +14,7 @@ import { colors, radii, controlHeight, space, typography } from "@/theme";
 import { Icon } from "@/components/ui/icon-wrapper";
 
 export type ButtonVariant =
-  "primary" | "secondary" | "outline" | "ghost" | "destructive" | "iconButton";
+  "primary" | "secondary" | "outline" | "ghost" | "destructive" | "iconButton" | "iconGhost";
 
 export type ButtonState = {
   /** Disables the button and mutes its appearance. */
@@ -65,6 +65,12 @@ const variantStyles = StyleSheet.create({
     borderRadius: radii.full,
     width: controlHeight.iconButton,
   },
+  /** Borderless icon button (no fill): the icon itself carries the color. */
+  iconGhost: {
+    backgroundColor: "transparent",
+    borderRadius: radii.full,
+    width: controlHeight.iconButton,
+  },
 });
 
 const pressedStyles = StyleSheet.create({
@@ -86,6 +92,9 @@ const pressedStyles = StyleSheet.create({
   iconButton: {
     backgroundColor: colors.primary.pressed,
   },
+  iconGhost: {
+    backgroundColor: colors.primary.light,
+  },
 });
 
 const labelColors: Record<ButtonVariant, string> = {
@@ -95,6 +104,7 @@ const labelColors: Record<ButtonVariant, string> = {
   ghost: colors.primary.default,
   destructive: colors.text.inverse,
   iconButton: colors.text.inverse,
+  iconGhost: colors.primary.default,
 };
 
 const disabledStyles = {
@@ -126,7 +136,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         variantStyles[variant],
-        fullWidth && variant !== "iconButton" && styles.fullWidth,
+        fullWidth && variant !== "iconButton" && variant !== "iconGhost" && styles.fullWidth,
         pressed && !isDisabled && pressedStyles[variant],
         isDisabled && disabledStyles,
         style,
@@ -134,7 +144,7 @@ export function Button({
     >
       {loading ? (
         <ActivityIndicator color={labelColors[variant]} size="small" />
-      ) : variant === "iconButton" ? (
+      ) : variant === "iconButton" || variant === "iconGhost" ? (
         IconSource ? (
           <Icon icon={IconSource} size="md" color={resolvedIconColor} />
         ) : null

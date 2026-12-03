@@ -147,10 +147,9 @@ export default function ApplicationDetailScreen() {
           <ScreenHeader title={application.jobTitle} />
         </View>
         <Button
-          variant="iconButton"
+          variant="iconGhost"
           icon={Trash2}
-          iconColor={colors.text.inverse}
-          style={{ backgroundColor: colors.destructive.default }}
+          iconColor={colors.destructive.default}
           onPress={() => {
             setDeleteDialogOpen(true);
           }}
