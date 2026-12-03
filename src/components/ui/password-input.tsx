@@ -11,7 +11,7 @@ import { colors } from "@/theme";
 import { Icon } from "@/components/ui/icon-wrapper";
 import { TextField, type TextFieldProps } from "@/components/ui/text-input";
 
-export type PasswordInputProps = Omit<TextFieldProps, "secureTextEntry" | "leadingIcon">;
+export type PasswordInputProps = Omit<TextFieldProps, "secureTextEntry">;
 
 export function PasswordInput({ style, ...props }: PasswordInputProps) {
   const [visible, setVisible] = useState(false);

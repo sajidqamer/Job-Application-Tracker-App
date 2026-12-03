@@ -64,7 +64,7 @@ The AI coding agent must follow these rules throughout development:
 | 1     | Design System             | Completed   |
 | 2     | Shared UI Components      | Completed   |
 | 3     | Navigation & App Shell    | Completed   |
-| 4     | Authentication UI (Mock)  | Not Started |
+| 4     | Authentication UI (Mock)  | Completed   |
 | 5     | Domain Models & Mock Data | Not Started |
 | 6     | Dashboard                 | Not Started |
 | 7     | Applications Management   | Not Started |
@@ -137,18 +137,18 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 4 — Authentication UI (Mock)
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
+- Status: Completed
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-4-authentication-mock/`; branch `feature/stage-4-authentication-mock`)
+- Implementation: Completed — Groups 1–5 (2026-12-03)
+- Verification: Completed — full validation.md gate passed (2026-12-03): typecheck/lint/format clean, `expo-doctor` 20/20, design-discipline and backend-artifact greps green, all 12 live routes HTTP 200 on web render, gate code (`useMockSession` + `Redirect`) proven in the per-route bundles for the root index and tabs layout, Android entry bundle compiles 200, zero errors in server output. Interactive form-typing/toggle QA deferred to Stage 11 (no emulator attached — D6 fallback); flagged in §8.
+- Completed date: 2026-12-03
 
 **Notes:**
 
-- Implement sign-in, sign-up, and forgot-password screens.
-- Add form validation.
-- Simulate authentication without connecting a real authentication provider.
-- Verify protected navigation using mock session state.
+- Implement the sign-in screen with email/password validation and a visibility toggle. _(Done in Group 2 — RHF + Zod, decision recorded in §7.)_
+- Simulate authentication without connecting a real authentication provider. _(Done in Group 1: in-memory `MockSessionProvider` + `useMockSession()` in `src/features/auth/` — minimal `MockSession` shape, no Better Auth assumptions.)_
+- Verify protected navigation using mock session state. _(Done in Group 3: root `index.tsx` redirects by session; `(tabs)/_layout.tsx` redirects to sign-in whenever the session is null, covering deep links into tab routes.)_
+- Static profile tab with mock sign-out; routes cut by the scope reduction removed. _(Done in Groups 4–5: profile card with initials avatar + sign-out; deleted `(auth)/sign-up`, `(auth)/forgot-password`, `settings/*` ×4, `applications/edit/[id]`; dev navigation hub route list updated; no dangling references.)_
 
 #### Stage 5 — Domain Models & Mock Data
 
@@ -368,23 +368,22 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                              |
-| ----------------- | ---------------------------------- |
-| Current Stage     | Stage 4 — Authentication UI (Mock) |
-| Current Phase     | Planning Stage 4 (next)            |
-| Phase Objective   | Group 6 — Stage closeout (Stage 3) |
-| Phase Status      | Completed                          |
-| Started Date      | 2026-12-03                         |
-| Target Completion | 2026-12-03                         |
-| Completed Date    | 2026-12-03                         |
+| Field             | Value                               |
+| ----------------- | ----------------------------------- |
+| Current Stage     | Stage 5 — Domain Models & Mock Data |
+| Current Phase     | Plan Stage 5 (next)                 |
+| Phase Objective   | Stage 4 completed — plan Stage 5    |
+| Phase Status      | Completed                           |
+| Started Date      | 2026-12-03                          |
+| Target Completion | 2026-12-03                          |
+| Completed Date    | 2026-12-03                          |
 
 ### Current Phase Tasks
 
 Group 6 — Stage closeout checklist (all verified):
 
-- [x] Full navigation walk: every planned route reached from app start.
-- [x] Run the full `validation.md` gate.
-- [x] Update `specs/progress.md` (Stage 3 → Completed; §6 history; §7 decisions).
+- [x] Full validation.md gate (automated checks, greps, route walk, bundle evidence).
+- [x] Update `specs/progress.md` (Stage 4 → Completed; §6 history; §7 decisions).
 - [x] PR to `master`.
 
 ---
@@ -392,6 +391,89 @@ Group 6 — Stage closeout checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 4.1b — Sign-up screen (scope restoration)
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Restore the mock sign-up screen (user decision, roadmap Phase 4.1b).
+
+**Implemented:**
+
+- Created `(auth)/sign-up.tsx` — name, email, password (visibility toggle), confirm password; RHF + Zod with a cross-field "Passwords do not match" refine; submit calls `signIn({ name, email })` and lands on Home.
+- Extracted the shared `AuthShell` layout (`src/components/layout/auth-shell.tsx`) so sign-in and sign-up render one hero/form markup source; sign-in refactored onto it.
+- `useMockSession().signIn` now accepts an optional `{ name, email }` override for the sign-up path (still no Better Auth shape assumptions).
+- Cross-links added both ways (sign-in footer → `/sign-up`, sign-up footer → back).
+- Roadmap updated: scope-reduction note amended (sign-up restored), Phase 4.1b added; planning package requirements/validation synced.
+
+**Files Created:**
+
+- `src/app/(auth)/sign-up.tsx`
+- `src/components/layout/auth-shell.tsx`
+
+**Files Modified:**
+
+- `src/app/(auth)/sign-in.tsx` (onto AuthShell, sign-up footer link, placeholder/lock-icon fixes)
+- `src/components/ui/password-input.tsx` (`leadingIcon` no longer omitted — Lock icon on password fields)
+- `src/features/auth/mock-session.tsx` (signIn profile override)
+- `src/components/layout/index.ts`, `src/app/(dev)/navigation.tsx`
+- `specs/roadmap.md`, `specs/2026-12-03-stage-4-authentication-mock/{requirements,validation}.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass (one unescaped-apostrophe error caught and fixed). Format: Pass.
+
+**Issues / Blockers:**
+
+- None (device-runtime EventEmitter crash earlier in the session was the Expo Go/SDK mismatch, resolved by updating Expo Go — recorded in §8).
+
+**Decisions Made:**
+
+- Stage 4 D4: sign-up restored as a mock screen mirroring sign-in; roadmap scope note amended accordingly.
+
+**Git Commit:**
+
+- `cea4987` (`feat(4.1b):`)
+
+#### 4.x — Stage closeout (Group 6)
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Stage 4 verified and merged.
+
+**Implemented:**
+
+- Full `validation.md` gate: typecheck, lint, and format clean; `expo-doctor` 20/20; design-discipline greps green (no raw hexes, no non-token `fontSize`/shadow keys in the touched screens); backend-artifact grep empty (no Neon/Better Auth/Drizzle references).
+- Route walk against a fresh dev server (port 8110): `/`, `/sign-in`, `/home`, `/applications`, `/companies`, `/profile`, `/components`, `/navigation`, `/applications/1`, `/companies/1`, `/applications/add`, `/companies/add`, `/companies/edit/1` — all HTTP 200.
+- Gate evidence: SDK 58 SSR returns empty hydration shells (§8), so the session gate was proven by requesting the per-route Metro bundles — `src/app/index.bundle` and `(tabs)/_layout.bundle` both contain `useMockSession` + `Redirect`; Android entry bundle compiles HTTP 200; zero errors in server output.
+- Interactive form-typing QA (error rendering, visibility toggle, sign-in → tabs → sign-out walk) deferred to Stage 11 QA — no emulator/browser automation attached (D6 fallback); recorded in §8.
+
+**Files Created:**
+
+- None (verification + documentation phase)
+
+**Files Modified:**
+
+- `specs/progress.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass. `expo-doctor`: 20/20.
+- Manual QA: Route walk all 200; bundle greps prove the gate; Android entry bundle compiles.
+
+**Issues / Blockers:**
+
+- None (interactive-QA deferral recorded in §8).
+
+**Decisions Made:**
+
+- None new — Stage 4 decisions D1–D3 recorded in §7 below.
+
+**Git Commit:**
+
+- `docs(4.x):` (this commit)
 
 #### 3.x — Stage closeout (Group 6)
 
@@ -1443,6 +1525,10 @@ Record decisions that affect architecture, dependencies, data flow, or future im
 | 2026-12-03 | Bottom tabs via expo-router `Tabs` with Lucide icons + `colors.tabBar` skin (Stage 3 D4) | Mission §4 fixes exactly four destinations; tech-stack.md §2.1 mandates Lucide                                    | Stage 3+     |
 | 2026-12-03 | Stack presentation by screen kind: detail/edit/settings push, add modal (Stage 3 D5)     | Roadmap 3.5 lists exactly these kinds; confirmations stay in Stage 2 dialogs, not routes                          | Stage 3+     |
 | 2026-12-03 | No new dependencies for the app shell (Stage 3 D6)                                       | Navigation uses expo-router built-ins + already-installed safe-area/screens/gesture-handler                       | Stage 3      |
+| 2026-12-03 | Sign-in form uses React Hook Form + Zod (Stage 4 D1)                                     | User-confirmed; planned stack §2.1 — Stage 7 forms reuse the same mechanism                                       | Stage 4+     |
+| 2026-12-03 | Mock session = React context + hook in `src/features/auth/` (Stage 4 D2)                 | User-confirmed; in-memory per roadmap 4.2, minimal `MockSession` shape with no Better Auth assumptions            | Stage 4–8    |
+| 2026-12-03 | Gate lives on the `(tabs)` group, root `index.tsx` redirects by session (Stage 4 D3)     | One gate covers every tab route incl. deep links; the root entry just routes by session state                     | Stage 4–8    |
+| 2026-12-03 | Sign-up restored as a mock screen mirroring sign-in (Stage 4 D4)                         | User decision 2026-12-03; roadmap scope note amended, Phase 4.1b added                                            | Stage 4      |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -1450,12 +1536,14 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date       | Issue                                                                                                                   | Impact                                             | Status                   | Resolution                                                                                                                                                                         |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                         | Verification noise (checks may hit a stale port)   | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
-| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                           | Doctor reports 19/20                               | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
-| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes | Root `/` returns 500 once, then 200 on every retry | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
-| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)           | Entry-bundle greps miss screen code                | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
+| Date       | Issue                                                                                                                                                             | Impact                                                                                  | Status                   | Resolution                                                                                                                                                                         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                                                                   | Verification noise (checks may hit a stale port)                                        | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                                                                     | Doctor reports 19/20                                                                    | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
+| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes                                           | Root `/` returns 500 once, then 200 on every retry                                      | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
+| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)                                                     | Entry-bundle greps miss screen code                                                     | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
+| 2026-12-03 | No emulator/browser automation attached — interactive QA (typing into forms, toggles, full sign-in→sign-out walk) cannot be exercised by the verification harness | Stage 4 form/gate UX verified by HTTP route walk + per-route bundle evidence only       | Deferred to Stage 11 QA  | Re-run the interactive walk in Stage 11 (or with an attached emulator) before the Part A completion gate                                                                           |
+| 2026-12-03 | Device run through Expo Go crashed with "Cannot read property 'EventEmitter' of undefined" on module load                                                         | Native binary/SDK mismatch, not a project bug (expo-doctor 20/20, versions SDK-aligned) | Resolved                 | Updating Expo Go to the latest store version + `npx expo start -c` cleared it; keep Expo Go current when SDK versions bump                                                         |
 
 Use this section to track:
 
@@ -1550,14 +1638,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                      |
-| -------------------- | ---------------------------------- |
-| Last Completed Stage | Stage 3 — Navigation and App Shell |
-| Last Completed Phase | Group 6 — Stage closeout           |
-| Current Stage        | Stage 4 — Authentication UI (Mock) |
-| Current Phase        | Planning Stage 4 (next)            |
-| Next Action          | Plan Stage 4 (planning package)    |
-| Active Blockers      | None                               |
-| Last Updated         | 2026-12-03                         |
+| Item                 | Current Value                       |
+| -------------------- | ----------------------------------- |
+| Last Completed Stage | Stage 4 — Authentication UI (Mock)  |
+| Last Completed Phase | Group 6 — Stage closeout            |
+| Current Stage        | Stage 5 — Domain Models & Mock Data |
+| Current Phase        | Plan Stage 5 (next)                 |
+| Next Action          | Plan Stage 5 (planning package)     |
+| Active Blockers      | None                                |
+| Last Updated         | 2026-12-03                          |
 
-**Next milestone:** Stage 3 complete and merged — all planned routes exist and are navigable, the tab bar is skinned, and every screen kind has its stack behavior. Next: plan Stage 4 — Authentication UI (Mock).
+**Next milestone:** Stage 4 complete — mock sign-in (RHF + Zod) gates the tabs via an in-memory `MockSessionProvider`, and the profile tab signs out. Routes cut by the scope reduction are removed. Next: plan Stage 5 — Domain Models & Mock Data (typed domain models, fixtures, repository interfaces, mock repositories).

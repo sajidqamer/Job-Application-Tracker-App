@@ -1,6 +1,17 @@
 {
   "permissions": {
-    "allow": ["Bash(npx expo-doctor *)", "Bash(npx expo *)"]
+    "allow": [
+      "Bash(npx expo-doctor *)",
+      "Bash(npx expo *)",
+      "Bash(npm run *)",
+      "Bash(git restore *)",
+      "Bash(npx prettier *)",
+      "WebFetch(domain:docs.expo.dev)",
+      "Bash(npx tsc *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8097/node_modules/expo-router/entry.bundle?platform=ios&dev=true&hot=false&lazy=true\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8097/src/app/_layout.bundle?platform=android&dev=true&hot=false&lazy=true\")",
+      "Bash(curl -s \"http://localhost:8097/src/app/_layout.bundle?platform=android&dev=true&hot=false&lazy=true\")"
+    ]
   },
   "enabledPlugins": {
     "expo@claude-plugins-official": true
