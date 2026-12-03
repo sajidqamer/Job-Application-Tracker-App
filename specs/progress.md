@@ -15,7 +15,7 @@
 | Project             | Job Application Tracker           |
 | Platform            | React Native (Expo)               |
 | Current Part        | Part A — UI-First Development     |
-| Current Stage       | Stage 1 — Design System           |
+| Current Stage       | Stage 3 — Navigation & App Shell  |
 | Overall Status      | In Progress                       |
 | Backend Integration | Not Started                       |
 | Backend Platform    | Neon                              |
@@ -61,8 +61,8 @@ The AI coding agent must follow these rules throughout development:
 | Stage | Description               | Status      |
 | ----- | ------------------------- | ----------- |
 | 0     | Project Foundation        | Completed   |
-| 1     | Design System             | Not Started |
-| 2     | Shared UI Components      | Not Started |
+| 1     | Design System             | Completed   |
+| 2     | Shared UI Components      | Completed   |
 | 3     | Navigation & App Shell    | Not Started |
 | 4     | Authentication UI (Mock)  | Not Started |
 | 5     | Domain Models & Mock Data | Not Started |
@@ -1302,8 +1302,8 @@ Update this section after each stage review.
 | Last Completed Phase | Stage 2 closeout (plan.md Group 7)                |
 | Current Stage        | Stage 3 — Navigation and App Shell                |
 | Current Phase        | Not Started                                       |
-| Next Action          | Open the Stage 2 PR, merge it, then plan Stage 3  |
+| Next Action          | Plan Stage 3 — Navigation and App Shell           |
 | Active Blockers      | None                                              |
 | Last Updated         | 2026-12-03                                        |
 
-**Next milestone:** Merge the Stage 2 feature branch (validation gate passed), then plan Stage 3 — Navigation and App Shell (route groups, bottom navigation, screen layouts).
+**Next milestone:** Plan Stage 3 — Navigation and App Shell (route groups, bottom navigation, screen layouts). Stage 2 was merged to master via PR #3 (2026-12-03).
