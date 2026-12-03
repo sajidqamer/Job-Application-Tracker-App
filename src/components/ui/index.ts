@@ -1,8 +1,7 @@
 /**
- * Barrel for shared UI components (Stage 0, Phase 0.4).
+ * Barrel for shared UI components (Stage 0, Phase 0.4; filled from Stage 2).
  *
- * Real components arrive in Stage 2 — see specs/roadmap.md Stage 2.
- * Components are exported as they are built:
- *
- * export { Button } from "./button";
+ * Components are exported as they are built (one per kebab-case file):
  */
+export { Button, type ButtonVariant } from "./button";
+export { Icon, type IconSize } from "./icon-wrapper";

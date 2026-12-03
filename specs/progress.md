@@ -109,8 +109,8 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
-- Implementation: In Progress — icon setup (Group 0) complete
-- Verification: Group 0 verified (see §6); phases 2.1–2.6 pending
+- Implementation: In Progress — icon setup (Group 0) + Phase 2.1 complete
+- Verification: Group 0 and Phase 2.1 verified (see §6); phases 2.2–2.6 pending
 - Completed date: —
 
 **Notes:**
@@ -367,15 +367,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                           |
-| ----------------- | ----------------------------------------------- |
-| Current Stage     | Stage 2 — Shared UI Components                  |
-| Current Phase     | Icon library setup (plan.md Group 0, completed) |
-| Phase Objective   | Lucide + SVG installed; destructive token added |
-| Phase Status      | Completed                                       |
-| Started Date      | 2026-12-03                                      |
-| Target Completion | 2026-12-03                                      |
-| Completed Date    | 2026-12-03                                      |
+| Field             | Value                                                |
+| ----------------- | ---------------------------------------------------- |
+| Current Stage     | Stage 2 — Shared UI Components                       |
+| Current Phase     | Phase 2.1 — Buttons (completed)                      |
+| Phase Objective   | Six button variants, four states, token-only styling |
+| Phase Status      | Completed                                            |
+| Started Date      | 2026-12-03                                           |
+| Target Completion | 2026-12-03                                           |
+| Completed Date    | 2026-12-03                                           |
 
 ### Current Phase Tasks
 
@@ -397,6 +397,50 @@ Icon setup checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 2.1 — Buttons
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: All six button variants with all four states, token-only styling.
+
+**Implemented:**
+
+- Created `src/components/ui/button.tsx`: variants `primary | secondary | outline | ghost | destructive | iconButton`; states default/pressed/disabled/loading — pressed via the `Pressable` style callback, loading replaces content with `ActivityIndicator` while keeping height, disabled mutes via `surface.muted`.
+- Full-width support (`fullWidth`) for the reference's "Add Application" bar; icon support for all variants.
+- Created `src/components/ui/icon-wrapper.tsx` (the Phase 2.5 icon wrapper, built early per D3 because the icon button depends on it): standardizes Lucide size (`iconSize` map) / color / stroke over a `View` container.
+- Both re-exported from the `src/components/ui/index.ts` barrel.
+- Created the dev-only showcase `src/app/(dev)/components.tsx` rendering all variants/states (decision D2).
+
+**Files Created:**
+
+- `src/components/ui/button.tsx`, `src/components/ui/icon-wrapper.tsx`
+- `src/app/(dev)/components.tsx`
+
+**Files Modified:**
+
+- `src/components/ui/index.ts` (barrel exports)
+
+**Verification:**
+
+- TypeScript: Pass (forwardRef removed after tsc flagged the Pressable ref-type mismatch — refs not needed).
+- Lint: Pass (3 prettier violations caught and fixed by `npm run format`).
+- Format: Pass.
+- Manual QA: Dev server boots; the `/components` route renders server-side (SSR bundled the showcase + Lucide icons); Android entry bundle compiles; root route unaffected.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Icon wrapper pulled forward from Phase 2.5 into this commit (D3 allows it — the icon button needs it); its Phase 2.5 acceptance will reference this file.
+- Button has no `forwardRef` — Pressable ref typing mismatched under strict TS and no consumer needs refs.
+
+**Git Commit:**
+
+- `feat(2.1):` (this commit)
 
 #### Stage 2 — Icon library setup (plan.md Group 0)
 
@@ -1023,14 +1067,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                          |
-| -------------------- | -------------------------------------- |
-| Last Completed Stage | Stage 1 — Design System                |
-| Last Completed Phase | Stage 2 — Icon library setup (Group 0) |
-| Current Stage        | Stage 2 — Shared UI Components         |
-| Current Phase        | Phase 2.1 — Buttons                    |
-| Next Action          | Implement Phase 2.1 (plan.md Group 1)  |
-| Active Blockers      | None                                   |
-| Last Updated         | 2026-12-03                             |
+| Item                 | Current Value                         |
+| -------------------- | ------------------------------------- |
+| Last Completed Stage | Stage 1 — Design System               |
+| Last Completed Phase | Phase 2.1 — Buttons                   |
+| Current Stage        | Stage 2 — Shared UI Components        |
+| Current Phase        | Phase 2.4 — Status components         |
+| Next Action          | Implement Phase 2.4 (plan.md Group 2) |
+| Active Blockers      | None                                  |
+| Last Updated         | 2026-12-03                            |
 
 **Next milestone:** Complete Stage 2 — Shared UI Components (buttons, badges, inputs, cards, shared primitives, feedback), then proceed to Stage 3 — Navigation and App Shell.
