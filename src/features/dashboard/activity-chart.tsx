@@ -8,7 +8,8 @@
  * 7/30-day toggle is pill chips with the purple accent as the active state.
  * All colors/typography come from `@/theme` — token-only styling.
  */
-import { Pressable, View, StyleSheet, Text } from "react-native";
+import { Pressable, View, StyleSheet, Text, type LayoutChangeEvent } from "react-native";
+import { useCallback, useState } from "react";
 import { BarChart } from "react-native-gifted-charts";
 import { CalendarX } from "lucide-react-native";
 
@@ -82,6 +83,15 @@ export function ActivityChart({ applications }: { applications: Application[] })
   const { series, period, setPeriod } = useActivitySeries(applications);
   const isEmpty = series.every((bucket) => bucket.count === 0);
 
+  // The chart's x-axis line spans the raw chart width, which in the 30-day
+  // view is wider than the card; passing the measured container width keeps
+  // the chart (and its axis) inside the card — the 30-day view then scrolls
+  // horizontally within it.
+  const [chartWidth, setChartWidth] = useState(0);
+  const onChartLayout = useCallback((event: LayoutChangeEvent) => {
+    setChartWidth(event.nativeEvent.layout.width);
+  }, []);
+
   // For 30 days the per-day labels do not fit; label every 3rd day and
   // leave the rest blank so the axis stays readable. The first labeled
   // bar carries the full short date ("Nov 27"), the rest just the day
@@ -132,26 +142,31 @@ export function ActivityChart({ applications }: { applications: Application[] })
       {isEmpty ? (
         <EmptyWindow period={period} />
       ) : (
-        <BarChart
-          data={bars}
-          barWidth={period === "7d" ? 16 : 8}
-          spacing={period === "7d" ? 22 : 5}
-          initialSpacing={space.sm}
-          roundedTop
-          barBorderRadius={4}
-          isAnimated={false}
-          // Y axis: labeled counts + light rules, per the reference.
-          yAxisThickness={1}
-          yAxisColor={colors.border.default}
-          yAxisTextStyle={styles.yAxisLabel}
-          noOfSections={3}
-          rulesColor={colors.border.default}
-          // X axis.
-          xAxisThickness={1}
-          xAxisColor={colors.border.default}
-          xAxisLabelTextStyle={styles.xAxisLabel}
-          labelsExtraHeight={space.xs}
-        />
+        <View onLayout={onChartLayout}>
+          {chartWidth > 0 && (
+            <BarChart
+              width={chartWidth}
+              data={bars}
+              barWidth={period === "7d" ? 16 : 8}
+              spacing={period === "7d" ? 22 : 5}
+              initialSpacing={space.sm}
+              roundedTop
+              barBorderRadius={4}
+              isAnimated={false}
+              // Y axis: labeled counts + light rules, per the reference.
+              yAxisThickness={1}
+              yAxisColor={colors.border.default}
+              yAxisTextStyle={styles.yAxisLabel}
+              noOfSections={3}
+              rulesColor={colors.border.default}
+              // X axis.
+              xAxisThickness={1}
+              xAxisColor={colors.border.default}
+              xAxisLabelTextStyle={styles.xAxisLabel}
+              labelsExtraHeight={space.xs}
+            />
+          )}
+        </View>
       )}
     </View>
   );
