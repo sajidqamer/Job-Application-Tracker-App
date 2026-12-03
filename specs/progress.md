@@ -123,7 +123,7 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-3-navigation-app-shell/`)
-- Implementation: In Progress — Phase 3.1 completed (2026-12-03); Groups 3.4/3.2/3.3/3.5 next
+- Implementation: In Progress — Phases 3.1, 3.4 completed (2026-12-03); Groups 3.2/3.3/3.5 next
 - Verification: Not Started (per-phase entries in §6)
 - Completed date: —
 
@@ -131,7 +131,7 @@ The AI coding agent must follow these rules throughout development:
 
 - Configure Expo Router. _(Route surface laid out in the planning package's planned route surface; Phase 3.1 created all planned routes as placeholders.)_
 - Implement authentication and main application route groups. _(Phase 3.1: `(auth)` Stack layout + placeholders; tab screens as placeholders pending 3.2.)_
-- Build tab navigation and shared layouts. _(Not started — plan Groups 2–4.)_
+- Build tab navigation and shared layouts. _(3.4 done in Group 2: `Screen` container in `src/components/layout/` with safe-area insets, scrollable/no-padding variants, and iOS keyboard avoidance; placeholders render inside it. Tabs — plan Groups 3–4.)_
 - Verify navigation and screen transitions. _(Not started — plan Group 5.)_
 
 #### Stage 4 — Authentication UI (Mock)
@@ -367,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| Current Stage     | Stage 3 — Navigation and App Shell                                                   |
-| Current Phase     | Phase 3.1 — Route groups and skeleton screens (completed); next: Group 2 (Phase 3.4) |
-| Phase Objective   | Every planned screen exists and is reachable as a placeholder                        |
-| Phase Status      | Completed                                                                            |
-| Started Date      | 2026-12-03                                                                           |
-| Target Completion | 2026-12-03                                                                           |
-| Completed Date    | 2026-12-03                                                                           |
+| Field             | Value                                                             |
+| ----------------- | ----------------------------------------------------------------- |
+| Current Stage     | Stage 3 — Navigation and App Shell                                |
+| Current Phase     | Phase 3.4 — Screen layouts (completed); next: Group 3 (Phase 3.2) |
+| Phase Objective   | Reusable screen containers with safe-area and keyboard handling   |
+| Phase Status      | Completed                                                         |
+| Started Date      | 2026-12-03                                                        |
+| Target Completion | 2026-12-03                                                        |
+| Completed Date    | 2026-12-03                                                        |
 
 ### Current Phase Tasks
 
-Phase 3.1 checklist (all verified):
+Phase 3.4 checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -397,6 +397,48 @@ Phase 3.1 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 3.4 — Screen layouts
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Reusable screen containers with safe-area and keyboard handling.
+
+**Implemented:**
+
+- Created `src/components/layout/screen.tsx` — the `Screen` container every screen renders inside: lavender background from `colors.background`, safe-area top/bottom insets via `useSafeAreaInsets`, standard `padding.screen` horizontal padding, plus `scrollable` (ScrollView with `keyboardShouldPersistTaps="handled"`) and `noPadding` variants.
+- Keyboard handling (`keyboardAvoiding` prop): iOS wraps children in `KeyboardAvoidingView` (padding behavior); Android relies on Expo's default resize mode, so no extra wrapper there.
+- `PlaceholderScreen` re-rendered inside `Screen` — all 14 placeholders inherit the container; no screen defines its own safe-area logic.
+- Added a dev-only demo route `(dev)/screen.tsx` (reached at `/screen`) proving the safe-area inset and keyboard avoidance — validation.md evidence 3.4.2.
+
+**Files Created:**
+
+- `src/components/layout/screen.tsx`
+- `src/app/(dev)/screen.tsx`
+
+**Files Modified:**
+
+- `src/components/layout/placeholder-screen.tsx` (renders inside `Screen` now)
+- `src/components/layout/index.ts` (barrel: `Screen` export)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- Manual QA: Dev server boots; `/` and `/screen` HTTP 200; Android entry bundle compiles HTTP 200; no resolution errors in server output.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Keyboard avoidance: iOS-only `KeyboardAvoidingView` — Expo's Android `softwareKeyboardLayoutMode: resize` already keeps inputs reachable; revisit only if Android behavior regresses on device.
+- Keyboard demo as a separate dev route rather than a showcase section — the showcase is one big ScrollView and nesting a `KeyboardAvoidingView` inside it wouldn't prove the real behavior.
+
+**Git Commit:**
+
+- `feat(3.4):` (this commit)
 
 #### 3.1 — Route groups and skeleton screens
 
@@ -1342,14 +1384,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                    |
-| -------------------- | ------------------------------------------------ |
-| Last Completed Stage | Stage 2 — Shared UI Components                   |
-| Last Completed Phase | Phase 3.1 — Route groups and skeleton screens    |
-| Current Stage        | Stage 3 — Navigation and App Shell               |
-| Current Phase        | Group 2 (Phase 3.4) — Screen layouts             |
-| Next Action          | Implement Phase 3.4 — reusable screen containers |
-| Active Blockers      | None                                             |
-| Last Updated         | 2026-12-03                                       |
+| Item                 | Current Value                              |
+| -------------------- | ------------------------------------------ |
+| Last Completed Stage | Stage 2 — Shared UI Components             |
+| Last Completed Phase | Phase 3.4 — Screen layouts                 |
+| Current Stage        | Stage 3 — Navigation and App Shell         |
+| Current Phase        | Group 3 (Phase 3.2) — Bottom navigation    |
+| Next Action          | Implement Phase 3.2 — bottom tab navigator |
+| Active Blockers      | None                                       |
+| Last Updated         | 2026-12-03                                 |
 
 **Next milestone:** Stage 3 in progress — 3.1 done (all planned routes exist as placeholders); next Groups 2–5 (screen containers, bottom tabs, tab skinning, transitions) per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.
