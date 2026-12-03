@@ -368,15 +368,15 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                              |
-| ----------------- | ---------------------------------- |
-| Current Stage     | Stage 4 — Authentication UI (Mock) |
-| Current Phase     | Planning Stage 4 (next)            |
+| Field             | Value                                                   |
+| ----------------- | ------------------------------------------------------- |
+| Current Stage     | Stage 4 — Authentication UI (Mock)                      |
+| Current Phase     | Planning Stage 4 (next)                                 |
 | Phase Objective   | Implement Stage 4 planning package (plan.md Groups 1–6) |
-| Phase Status      | Planning                           |
-| Started Date      | 2026-12-03                         |
-| Target Completion | 2026-12-03                         |
-| Completed Date    | 2026-12-03                         |
+| Phase Status      | Planning                                                |
+| Started Date      | 2026-12-03                                              |
+| Target Completion | 2026-12-03                                              |
+| Completed Date    | 2026-12-03                                              |
 
 ### Current Phase Tasks
 

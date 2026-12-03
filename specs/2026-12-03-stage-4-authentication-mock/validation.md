@@ -51,6 +51,6 @@ Merge only when every check below passes. Evidence goes in the progress.md Stage
 ## Definition of Done cross-check (roadmap §3)
 
 1. Feature works (checks above). 2. Existing features still work (regression walk).
-3. TypeScript passes. 4. Lint passes. 5. Validation/error states handled (4.1 errors).
-6. No unnecessary dependencies. 7. No unrelated screens modified. 8. Constitution followed
-(mock-only, token-only, repository-friendly). 9. Reviewed before merge.
+2. TypeScript passes. 4. Lint passes. 5. Validation/error states handled (4.1 errors).
+3. No unnecessary dependencies. 7. No unrelated screens modified. 8. Constitution followed
+   (mock-only, token-only, repository-friendly). 9. Reviewed before merge.

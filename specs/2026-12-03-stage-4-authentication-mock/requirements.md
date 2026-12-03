@@ -22,14 +22,14 @@ shrunk roadmap (scope reduction 2026-12-03):
 
 ## Route-surface changes this stage owns
 
-| Route                          | Action  | Reason                                                     |
-| ------------------------------ | ------- | ---------------------------------------------------------- |
-| `(auth)/sign-in.tsx`           | Rewrite | Becomes the real sign-in screen (was `PlaceholderScreen`)   |
-| `(auth)/sign-up.tsx`           | Delete  | Cut by scope reduction                                      |
-| `(auth)/forgot-password.tsx`   | Delete  | Cut by scope reduction                                      |
-| `settings/*` (4 files + dir)   | Delete  | Phase 4.3 mandates removal                                  |
-| `applications/edit/[id].tsx`   | Delete  | Application edit screen cut by scope reduction (Stage 7 concern, route removed now so the surface matches the shrunk plan) |
-| `(dev)/navigation.tsx`         | Update  | Remove links to deleted routes (dev-only verification tool) |
+| Route                        | Action  | Reason                                                                                                                     |
+| ---------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `(auth)/sign-in.tsx`         | Rewrite | Becomes the real sign-in screen (was `PlaceholderScreen`)                                                                  |
+| `(auth)/sign-up.tsx`         | Delete  | Cut by scope reduction                                                                                                     |
+| `(auth)/forgot-password.tsx` | Delete  | Cut by scope reduction                                                                                                     |
+| `settings/*` (4 files + dir) | Delete  | Phase 4.3 mandates removal                                                                                                 |
+| `applications/edit/[id].tsx` | Delete  | Application edit screen cut by scope reduction (Stage 7 concern, route removed now so the surface matches the shrunk plan) |
+| `(dev)/navigation.tsx`       | Update  | Remove links to deleted routes (dev-only verification tool)                                                                |
 
 ## Decisions carried in
 
@@ -40,16 +40,13 @@ shrunk roadmap (scope reduction 2026-12-03):
 - **Stage 3 progress note:** "Auth placeholders stay header-less — Stage 4 owns their
   navigation."
 
-## Open decisions to resolve during planning
+## Resolved decisions (user-confirmed 2026-12-03)
 
-1. **Mock session shape and storage.** Roadmap 4.2: "in-memory or simple local state",
-   isolated from future Better Auth integration — no shared shape assumptions beyond a
-   minimal session object. Must survive a screen navigation but need not survive an app
-   restart (Part B replaces it). Candidate: React context in `src/features/auth/`.
-2. **Form validation approach.** Options: (a) introduce React Hook Form + Zod now as the
-   planned stack prescribes; (b) local state + hand validation. Recommend (a) — the
-   roadmap's later forms (add application, add company) will need it, and installing once
-   avoids a rewrite; installs must go through `npx expo install`.
+1. **Mock session shape and storage:** React context + hook in `src/features/auth/`,
+   in-memory (resets on app restart — acceptable per roadmap 4.2). No Better Auth shape
+   assumptions beyond a minimal `MockSession` object.
+2. **Form validation approach:** React Hook Form + Zod, installed via `npx expo install`
+   — the planned stack per tech-stack.md §2.1; Stage 7 forms will reuse it.
 3. **Gating mechanism.** Root `index.tsx` currently routes to `(tabs)`. Gate via
    session state: signed-out users redirect to `/sign-in`; signed-in users land on Home.
    The root `src/app/index.tsx` placeholder is touched as part of this (it is Stage 3
