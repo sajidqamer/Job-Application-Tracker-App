@@ -368,29 +368,93 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                               |
-| ----------------- | ----------------------------------- |
-| Current Stage     | Stage 5 — Domain Models & Mock Data |
-| Current Phase     | Plan Stage 5 (next)                 |
-| Phase Objective   | Stage 4 completed — plan Stage 5    |
-| Phase Status      | Completed                           |
-| Started Date      | 2026-12-03                          |
-| Target Completion | 2026-12-03                          |
-| Completed Date    | 2026-12-03                          |
+| Field             | Value                                  |
+| ----------------- | -------------------------------------- |
+| Current Stage     | Stage 5 — Domain Models & Mock Data    |
+| Current Phase     | Group 3 — Repository interfaces (next) |
+| Phase Objective   | Repository interfaces per plan Group 3 |
+| Phase Status      | Not Started                            |
+| Started Date      | —                                      |
+| Target Completion | 2026-12-03                             |
+| Completed Date    | —                                      |
 
 ### Current Phase Tasks
 
-Group 6 — Stage closeout checklist (all verified):
+Stage 5 branch `feature/stage-5-mock-data-foundation`, plan `specs/2026-12-03-stage-5-mock-data-foundation/plan.md`:
 
-- [x] Full validation.md gate (automated checks, greps, route walk, bundle evidence).
-- [x] Update `specs/progress.md` (Stage 4 → Completed; §6 history; §7 decisions).
-- [x] PR to `master`.
+- [x] Group 1 — Domain types (commit `20955de`).
+- [x] Group 2 — Mock fixtures.
+- [ ] Group 3 — Repository interfaces.
+- [ ] Group 4 — Mock repositories.
+- [ ] Group 5 — Verification and closeout.
 
 ---
 
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 5.1 — Domain types (plan Group 1)
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Typed domain models per tech-stack.md §6 (roadmap 5.1, part 1).
+
+**Implemented:**
+
+- `src/types/{application,company,application-event,profile}.ts` — `ApplicationStatus` / `WorkType` / `EmploymentType` unions, `Application`, `Company`, `ApplicationEvent`, `UserProfile`, plus `Create*Input` / `Update*Input` repository types and the `ApplicationSortOrder` / `ApplicationStatusFilter` query unions.
+- `src/domain/{application,company}/types.ts` per-domain re-export stubs (logic lands with Stages 6–7 hooks).
+- Removed the Stage 0 alias-proof placeholder content and its `src/app/index.tsx` import.
+- `status-badge.tsx` rewired to import the real `ApplicationStatus`.
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+
+**Git Commit:**
+
+- `20955de` (`feat(5.1):`)
+
+#### 5.2 — Mock fixtures (plan Group 2)
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Realistic fixtures under `src/lib/mock/data/` (roadmap 5.1, part 2).
+
+**Implemented:**
+
+- `companies.ts` — 8 companies (varied locations, websites, notes; stable `company-001…008` ids).
+- `applications.ts` — 14 applications: all four statuses, all four employment types, all three work types; `appliedAt` spread across ~9 weeks with 5 in the Nov 26–Dec 3 window (Stage 6 activity-chart shape); salary ranges + job URLs + notes on some records only; every `companyId` references an existing company.
+- `timeline-events.ts` — 22 events for applications with histories (app-001/002/004/005/007/009/010); each non-applied status has a submitted → reviewed/interview → final transition landing on the fixture's current status; distinct per-application `occurredAt` ordering (one scheduled future event for app-007's pending screen).
+- `profile.ts` — single `UserProfile` fixture.
+- Removed `src/lib/mock/data/.gitkeep`.
+
+**Files Created:**
+
+- `src/lib/mock/data/{companies,applications,timeline-events,profile}.ts`
+
+**Files Modified:**
+
+- `specs/progress.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass (7 Prettier violations fixed by format).
+- Fixture cross-references checked by inspection: all 14 `companyId` values resolve to `company-001…008`; event `applicationId` values resolve to the fixtures.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Timeline events cover only applications with a transition history; `applied`-status fixtures carry no events (consistent with a fresh application), keeping the fixture set realistic for empty-timeline UI states.
+
+**Git Commit:**
+
+- `feat(5.2):` (this commit)
 
 #### 4.1b — Sign-up screen (scope restoration)
 
