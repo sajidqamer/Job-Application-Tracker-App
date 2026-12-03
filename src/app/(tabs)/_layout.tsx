@@ -1,18 +1,21 @@
-import { StyleSheet, View } from "react-native";
+import { Tabs } from "expo-router";
 
 /**
- * Placeholder layout for the main application route group (Stage 0, Phase 0.4).
+ * Bottom tab navigator for the main application route group (Stage 3, Phase 3.2).
  *
- * The bottom tab navigator (Home, Applications, Companies, Profile) is
- * implemented in Stage 3 — see specs/roadmap.md Phase 3.2. Kept as a trivial
- * view so Expo Router registers the group without crashing.
+ * Four tabs per the plan: Home, Applications, Companies, Profile. Headers are
+ * disabled here — tab screens are plain `Screen` containers for now, and real
+ * per-screen headers arrive with the domain stages (4, 6–9). Icons, labels,
+ * and the styled tab bar skin land in Phase 3.3 (plan Group 4); this phase
+ * proves tab switching works.
  */
 export default function TabsLayout() {
-  return <View style={styles.placeholder} />;
+  return (
+    <Tabs screenOptions={{ headerShown: false }}>
+      <Tabs.Screen name="home" options={{ title: "Home" }} />
+      <Tabs.Screen name="applications" options={{ title: "Applications" }} />
+      <Tabs.Screen name="companies" options={{ title: "Companies" }} />
+      <Tabs.Screen name="profile" options={{ title: "Profile" }} />
+    </Tabs>
+  );
 }
-
-const styles = StyleSheet.create({
-  placeholder: {
-    flex: 1,
-  },
-});

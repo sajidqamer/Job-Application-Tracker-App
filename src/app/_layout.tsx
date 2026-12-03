@@ -30,5 +30,11 @@ export default function RootLayout() {
     return null;
   }
 
-  return <Stack />;
+  return (
+    <Stack>
+      {/* The tab screens are full-bleed `Screen` containers; the tab group
+          manages its own chrome (Phase 3.2). */}
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+    </Stack>
+  );
 }

@@ -123,7 +123,7 @@ The AI coding agent must follow these rules throughout development:
 
 - Status: In Progress
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-3-navigation-app-shell/`)
-- Implementation: In Progress — Phases 3.1, 3.4 completed (2026-12-03); Groups 3.2/3.3/3.5 next
+- Implementation: In Progress — Phases 3.1, 3.4, 3.2 completed (2026-12-03); Groups 3.3/3.5 next
 - Verification: Not Started (per-phase entries in §6)
 - Completed date: —
 
@@ -131,7 +131,7 @@ The AI coding agent must follow these rules throughout development:
 
 - Configure Expo Router. _(Route surface laid out in the planning package's planned route surface; Phase 3.1 created all planned routes as placeholders.)_
 - Implement authentication and main application route groups. _(Phase 3.1: `(auth)` Stack layout + placeholders; tab screens as placeholders pending 3.2.)_
-- Build tab navigation and shared layouts. _(3.4 done in Group 2: `Screen` container in `src/components/layout/` with safe-area insets, scrollable/no-padding variants, and iOS keyboard avoidance; placeholders render inside it. Tabs — plan Groups 3–4.)_
+- Build tab navigation and shared layouts. _(3.4 done in Group 2: `Screen` container in `src/components/layout/` with safe-area insets, scrollable/no-padding variants, and iOS keyboard avoidance; placeholders render inside it. 3.2 done in Group 3: `(tabs)/_layout.tsx` is a real four-tab `Tabs` navigator — switching works; icon/label skinning lands in 3.3.)_
 - Verify navigation and screen transitions. _(Not started — plan Group 5.)_
 
 #### Stage 4 — Authentication UI (Mock)
@@ -367,19 +367,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                             |
-| ----------------- | ----------------------------------------------------------------- |
-| Current Stage     | Stage 3 — Navigation and App Shell                                |
-| Current Phase     | Phase 3.4 — Screen layouts (completed); next: Group 3 (Phase 3.2) |
-| Phase Objective   | Reusable screen containers with safe-area and keyboard handling   |
-| Phase Status      | Completed                                                         |
-| Started Date      | 2026-12-03                                                        |
-| Target Completion | 2026-12-03                                                        |
-| Completed Date    | 2026-12-03                                                        |
+| Field             | Value                                                        |
+| ----------------- | ------------------------------------------------------------ |
+| Current Stage     | Stage 3 — Navigation and App Shell                           |
+| Current Phase     | Group 4 (Phase 3.3) — Tab layouts (next)                     |
+| Phase Objective   | Bottom navigation: four working tabs (Phase 3.2 — completed) |
+| Phase Status      | Completed (3.2); 3.3 not started                             |
+| Started Date      | 2026-12-03                                                   |
+| Target Completion | 2026-12-03                                                   |
+| Completed Date    | 2026-12-03                                                   |
 
 ### Current Phase Tasks
 
-Phase 3.4 checklist (all verified):
+Phase 3.2 checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -397,6 +397,47 @@ Phase 3.4 checklist (all verified):
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 3.2 — Bottom navigation
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Four working tabs — Home, Applications, Companies, Profile.
+
+**Implemented:**
+
+- Checked the current expo-router Tabs docs before implementing (plan Group 3, step 1) — confirmed the `(tabs)/_layout.tsx` `Tabs` pattern, per-tab `Tabs.Screen` options, and that JS tabs ship bundled with expo-router in this SDK (no new dependency).
+- Replaced the `(tabs)/_layout.tsx` placeholder with a real `Tabs` navigator registering the four tab screens: `home`, `applications`, `companies`, `profile`, each with a title. Placeholder icons/labels only per plan — icon/label skinning lands in Phase 3.3 (Group 4).
+- `headerShown: false` at the `Tabs` level — tab screens are plain `Screen` containers; per-screen headers arrive with the domain stages.
+- Root `src/app/_layout.tsx`: added `headerShown: false` for the `(tabs)` screen on the root Stack, so the group's own chrome is the tab bar with no double header.
+
+**Files Created:**
+
+- None
+
+**Files Modified:**
+
+- `src/app/(tabs)/_layout.tsx` (placeholder → Tabs navigator)
+- `src/app/_layout.tsx` (`(tabs)` screen header hidden on root Stack)
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass (`src/app` clean).
+- Manual QA: Dev server boots (port 8083); `/`, `/home`, `/applications`, `/companies`, `/profile` (tab group paths are URL-stripped) all HTTP 200; Android entry bundle compiles HTTP 200 (1432 modules); web entry bundle contains the BottomTab navigator modules. No route-conflict warnings in server output.
+- One-time Metro SSR error at server warmup ("Requiring unknown module \"60\"") before the first bundle finished; every subsequent request rendered fine — transient, not recurring, noted in §8.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Titles set on each `Tabs.Screen` now (they are router config, not design tokens); colors/icons/heights stay untouched until Phase 3.3 so the token-discipline boundary between Groups 3 and 4 holds.
+
+**Git Commit:**
+
+- `feat(3.2):` (this commit)
 
 #### 3.4 — Screen layouts
 
@@ -1286,10 +1327,11 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date       | Issue                                                                                           | Impact                                           | Status             | Resolution                                                                                                                                      |
-| ---------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081 | Verification noise (checks may hit a stale port) | Recurring env note | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                         |
-| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"   | Doctor reports 19/20                             | Not a blocker      | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists |
+| Date       | Issue                                                                                                                   | Impact                                             | Status                   | Resolution                                                                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                         | Verification noise (checks may hit a stale port)   | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                         |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                           | Doctor reports 19/20                               | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists |
+| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes | Root `/` returns 500 once, then 200 on every retry | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                 |
 
 Use this section to track:
 
@@ -1384,14 +1426,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                              |
-| -------------------- | ------------------------------------------ |
-| Last Completed Stage | Stage 2 — Shared UI Components             |
-| Last Completed Phase | Phase 3.4 — Screen layouts                 |
-| Current Stage        | Stage 3 — Navigation and App Shell         |
-| Current Phase        | Group 3 (Phase 3.2) — Bottom navigation    |
-| Next Action          | Implement Phase 3.2 — bottom tab navigator |
-| Active Blockers      | None                                       |
-| Last Updated         | 2026-12-03                                 |
+| Item                 | Current Value                          |
+| -------------------- | -------------------------------------- |
+| Last Completed Stage | Stage 2 — Shared UI Components         |
+| Last Completed Phase | Phase 3.2 — Bottom navigation          |
+| Current Stage        | Stage 3 — Navigation and App Shell     |
+| Current Phase        | Group 4 (Phase 3.3) — Tab layouts      |
+| Next Action          | Implement Phase 3.3 — tab bar skinning |
+| Active Blockers      | None                                   |
+| Last Updated         | 2026-12-03                             |
 
-**Next milestone:** Stage 3 in progress — 3.1 done (all planned routes exist as placeholders); next Groups 2–5 (screen containers, bottom tabs, tab skinning, transitions) per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.
+**Next milestone:** Stage 3 in progress — 3.1, 3.4, 3.2 done (tabs navigate; all planned routes exist as placeholders); next Groups 4–5 (tab skinning, stack transitions) per `specs/2026-12-03-stage-3-navigation-app-shell/plan.md`.
