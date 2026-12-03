@@ -13,7 +13,7 @@ import {
 } from "@/components/ui";
 import { firstNameOf, getGreeting } from "@/domain/dashboard";
 import { useMockSession } from "@/features/auth";
-import { useDashboardData } from "@/features/dashboard";
+import { ActivityChart, useDashboardData } from "@/features/dashboard";
 import { colors, space, typography } from "@/theme";
 import type { Application, WorkType, EmploymentType } from "@/types";
 
@@ -81,7 +81,7 @@ function RecentApplicationRow({
 export default function HomeScreen() {
   const router = useRouter();
   const session = useMockSession();
-  const { metrics, recentApplications, profile, companiesById } = useDashboardData();
+  const { applications, metrics, recentApplications, profile, companiesById } = useDashboardData();
 
   // D7: greeting bucket from the clock; the first name comes from the
   // signed-in mock session, with the profile fixture as backup.
@@ -141,6 +141,9 @@ export default function HomeScreen() {
             style={{ flex: 1 }}
           />
         </View>
+
+        {/* Application activity — per-day bar chart with a 7/30-day toggle. */}
+        <ActivityChart applications={applications} />
 
         {metrics.total === 0 ? (
           <EmptyState

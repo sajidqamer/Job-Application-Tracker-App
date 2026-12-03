@@ -7,3 +7,4 @@ export {
   type DashboardData,
 } from "./use-dashboard-data";
 export { useActivitySeries, type ActivitySeries } from "./use-activity-series";
+export { ActivityChart } from "./activity-chart";

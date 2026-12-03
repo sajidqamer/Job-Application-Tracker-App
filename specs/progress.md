@@ -370,22 +370,22 @@ Use this section to identify the exact phase currently being implemented.
 
 | Field             | Value                                                            |
 | ----------------- | ---------------------------------------------------------------- |
-| Current Stage     | Stage 6 — Dashboard                                              |
-| Current Phase     | Implement Group 1 — Dashboard domain logic                       |
-| Phase Objective   | `src/domain/dashboard/` metrics + activity series (plan Group 1) |
-| Phase Status      | Not Started                                                      |
-| Started Date      | —                                                                |
-| Target Completion | —                                                                |
-| Completed Date    | —                                                                |
+| Current Stage     | Stage 6 — Dashboard                                                                |
+| Current Phase     | Implement Group 5 — Data integration and mutation responsiveness                   |
+| Phase Objective   | Loading/error states, mutation-responsiveness smoke, toggle verification (plan Group 5) |
+| Phase Status      | In Progress                                                                        |
+| Started Date      | 2026-12-03                                                                         |
+| Target Completion | 2026-12-03                                                                         |
+| Completed Date    | —                                                                                  |
 
 ### Current Phase Tasks
 
 Stage 6 branch `feature/stage-6-dashboard`, plan `specs/2026-12-03-stage-6-dashboard/plan.md`:
 
-- [ ] Group 1 — Dashboard domain logic.
-- [ ] Group 2 — Dashboard feature hooks.
-- [ ] Group 3 — Dashboard layout and metrics (`feat(6.1):`).
-- [ ] Group 4 — Activity chart.
+- [x] Group 1 — Dashboard domain logic.
+- [x] Group 2 — Dashboard feature hooks.
+- [x] Group 3 — Dashboard layout and metrics (`feat(6.1):`).
+- [x] Group 4 — Activity chart.
 - [ ] Group 5 — Data integration and mutation responsiveness (`feat(6.2):`).
 - [ ] Group 6 — Stage closeout (`docs(6.x):`).
 
@@ -1683,6 +1683,7 @@ Record decisions that affect architecture, dependencies, data flow, or future im
 | 2026-12-03 | Profile repository is read-only for Part A (Stage 5 D4)                                         | Scope reduction — profile is a static mock card; mutation surface added when a UI feature needs it                | Stage 5–9    |
 | 2026-12-03 | No new npm dependencies for the data layer (Stage 5 D5)                                         | Repository pattern is plain TS; branch diff touches no `package.json`/lockfile                                    | Stage 5      |
 | 2026-12-03 | Ids are plain mock-generated strings (Stage 5 D6)                                               | Mocks need uniqueness only; tech-stack §7 UUID rule is a database rule for Part B                                 | Stage 5–16   |
+| 2026-12-03 | Activity chart via `react-native-gifted-charts` (Stage 6 D2)                                    | Roadmap 6.2 names it as the stage's only new dependency; `expo-linear-gradient` + `tslib` installed as required peers (tslib is undeclared by the library but imported at runtime) | Stage 6      |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 

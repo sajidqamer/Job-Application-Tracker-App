@@ -1,0 +1,193 @@
+/**
+ * Activity chart — Stage 6, roadmap Phase 6.2 (plan Group 4).
+ *
+ * Feature-local (not `src/components/ui/`): the chart, its period toggle,
+ * and its zero state only serve the dashboard, so it does not qualify as a
+ * shared Stage 2 inventory component. Bars are applications-per-day from
+ * `useActivitySeries` (which wraps the Group 1 `buildActivitySeries`); the
+ * 7/30-day toggle is pill chips with the purple accent as the active state.
+ * All colors/typography come from `@/theme` — token-only styling.
+ */
+import { Pressable, View, StyleSheet, Text } from "react-native";
+import { BarChart } from "react-native-gifted-charts";
+import { CalendarX } from "lucide-react-native";
+
+import { useActivitySeries } from "@/features/dashboard/use-activity-series";
+import type { ActivityBucket } from "@/domain/dashboard";
+import { colors, controlHeight, radii, space, typography } from "@/theme";
+import type { Application } from "@/types";
+
+const PERIOD_OPTIONS = [
+  { key: "7d", label: "7 Days" },
+  { key: "30d", label: "30 Days" },
+] as const;
+
+/** ISO date key (yyyy-mm-dd) → short axis label ("Dec 3"). */
+function toAxisLabel(dateKey: string): string {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/** Bucket → gifted-charts bar; zero days get a faint lavender stub. */
+function toBar(bucket: ActivityBucket): {
+  value: number;
+  label: string;
+  frontColor: string;
+} {
+  return {
+    value: bucket.count,
+    label: toAxisLabel(bucket.date),
+    frontColor: bucket.count === 0 ? colors.primary.light : colors.primary.default,
+  };
+}
+
+/** Designed zero state — a fully empty window never renders a blank chart. */
+function EmptyWindow({ period }: { period: "7d" | "30d" }) {
+  const windowLabel = period === "7d" ? "the last 7 days" : "the last 30 days";
+  return (
+    <View style={styles.emptyWindow}>
+      <CalendarX size={32} color={colors.text.tertiary} />
+      <Text style={styles.emptyTitle}>No activity</Text>
+      <Text style={styles.emptyBody}>No applications were added in {windowLabel}.</Text>
+    </View>
+  );
+}
+
+export function ActivityChart({ applications }: { applications: Application[] }) {
+  const { series, period, setPeriod } = useActivitySeries(applications);
+  const isEmpty = series.every((bucket) => bucket.count === 0);
+
+  // For 30 days the per-day labels do not fit; label every 5th day and
+  // leave the rest blank so the axis stays readable.
+  const bars = series.map((bucket, index) =>
+    period === "30d" && index % 5 !== 0 ? { ...toBar(bucket), label: "" } : toBar(bucket),
+  );
+
+  return (
+    <View style={styles.card}>
+      <View style={styles.headerRow}>
+        <Text style={styles.title}>Application Activity</Text>
+        <View style={styles.chipRow}>
+          {PERIOD_OPTIONS.map((option) => {
+            const active = option.key === period;
+            return (
+              <Pressable
+                key={option.key}
+                style={({ pressed }) => [
+                  styles.chip,
+                  active ? styles.chipActive : styles.chipInactive,
+                  pressed && styles.chipPressed,
+                ]}
+                onPress={() => setPeriod(option.key)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                accessibilityLabel={`${option.label} view`}
+              >
+                <Text
+                  style={[
+                    styles.chipLabel,
+                    active ? styles.chipLabelActive : styles.chipLabelInactive,
+                  ]}
+                >
+                  {option.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      {isEmpty ? (
+        <EmptyWindow period={period} />
+      ) : (
+        <BarChart
+          data={bars}
+          barWidth={period === "7d" ? 22 : 7}
+          spacing={period === "7d" ? space.lg : 3}
+          initialSpacing={space.sm}
+          roundedTop
+          barBorderRadius={4}
+          isAnimated={false}
+          hideRules
+          hideYAxisText
+          yAxisThickness={0}
+          xAxisThickness={1}
+          xAxisColor={colors.border.default}
+          noOfSections={3}
+          xAxisLabelTextStyle={styles.xAxisLabel}
+          labelsExtraHeight={space.xs}
+        />
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: colors.surface.default,
+    borderRadius: radii.lg,
+    padding: space.lg,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: space.lg,
+  },
+  title: {
+    ...typography.sectionHeading,
+    color: colors.text.primary,
+    flex: 1,
+  },
+  chipRow: {
+    flexDirection: "row",
+    gap: space.xs,
+  },
+  chip: {
+    height: controlHeight.chip,
+    paddingHorizontal: space.md,
+    borderRadius: radii.full,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  chipActive: {
+    backgroundColor: colors.primary.default,
+  },
+  chipInactive: {
+    backgroundColor: colors.primary.light,
+  },
+  chipPressed: {
+    opacity: 0.8,
+  },
+  chipLabel: {
+    ...typography.label,
+  },
+  chipLabelActive: {
+    color: colors.text.inverse,
+  },
+  chipLabelInactive: {
+    color: colors.primary.default,
+  },
+  xAxisLabel: {
+    ...typography.caption,
+    color: colors.text.tertiary,
+  },
+  emptyWindow: {
+    alignItems: "center",
+    gap: space.xs,
+    paddingVertical: space.xxl,
+  },
+  emptyTitle: {
+    ...typography.label,
+    color: colors.text.primary,
+    marginTop: space.sm,
+  },
+  emptyBody: {
+    ...typography.caption,
+    color: colors.text.secondary,
+    textAlign: "center",
+  },
+});
