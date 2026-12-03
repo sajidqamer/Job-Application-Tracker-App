@@ -1,0 +1,785 @@
+# Project Progress Tracker
+
+> **Purpose:** Track implementation progress, completed work, technical decisions, blockers, and verification results for the Job Application Tracker.
+>
+> **Project workflow:** Plan Stage → Plan Phase → Implement Phase → Verify Phase → Commit → Stage Review.
+>
+> **Important:** Keep this file updated after every completed phase. Do not mark work as complete unless its acceptance criteria have been verified.
+
+---
+
+## 1. Project Status
+
+| Item                | Status                            |
+| ------------------- | --------------------------------- |
+| Project             | Job Application Tracker           |
+| Platform            | React Native (Expo)               |
+| Current Part        | Part A — UI-First Development     |
+| Current Stage       | Stage 1 — Design System           |
+| Overall Status      | In Progress                       |
+| Backend Integration | Not Started                       |
+| Backend Platform    | Neon                              |
+| Authentication      | Neon Managed Better Auth (Part B) |
+
+### Status Definitions
+
+- `Not Started` — Work has not begun.
+- `Planning` — Requirements, dependencies, and implementation approach are being reviewed.
+- `In Progress` — Implementation is underway.
+- `Blocked` — Work cannot continue due to an unresolved issue.
+- `Review` — Implementation is complete and awaiting verification.
+- `Completed` — Acceptance criteria have been verified.
+- `Deferred` — Intentionally postponed to a later stage.
+
+---
+
+## 2. Development Rules
+
+The AI coding agent must follow these rules throughout development:
+
+1. Read `mission.md`, `tech-stack.md`, and `roadmap.md` before starting a new stage or phase.
+2. Plan the entire stage before implementing its phases.
+3. Implement one logical phase at a time.
+4. Do not implement future phases unless explicitly requested.
+5. Do not mark a phase complete without running its relevant checks.
+6. Preserve existing working functionality when modifying code.
+7. Reuse existing components, hooks, utilities, and patterns instead of creating duplicates.
+8. Keep TypeScript strict and avoid unnecessary `any` types.
+9. Follow the established design system and UI references.
+10. Do not introduce backend integration during Part A.
+11. Keep mock data and repository implementations separate from UI components.
+12. Update this file after completing each phase.
+13. Record important technical decisions instead of silently changing architecture.
+14. Ask for clarification when requirements conflict with the project specifications.
+
+---
+
+## 3. Part A — UI-First Development
+
+**Goal:** Complete the entire mobile application UI and its interactions using realistic mock data before beginning backend integration.
+
+| Stage | Description               | Status      |
+| ----- | ------------------------- | ----------- |
+| 0     | Project Foundation        | Completed   |
+| 1     | Design System             | Not Started |
+| 2     | Shared UI Components      | Not Started |
+| 3     | Navigation & App Shell    | Not Started |
+| 4     | Authentication UI (Mock)  | Not Started |
+| 5     | Domain Models & Mock Data | Not Started |
+| 6     | Dashboard                 | Not Started |
+| 7     | Applications Management   | Not Started |
+| 8     | Companies Management      | Not Started |
+| 9     | Profile & Settings        | Not Started |
+| 10    | UI Integration            | Not Started |
+| 11    | UI QA & Completion Review | Not Started |
+
+### Stage Completion Log
+
+#### Stage 0 — Project Foundation
+
+- Status: Completed
+- Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-0-project-foundation/`)
+- Implementation: Completed — Phases 0.1–0.5 (2026-12-03)
+- Verification: Completed — full validation.md gate passed (2026-12-03): `expo-doctor` 20/20, typecheck, lint, and format all clean; no dangling starter references; no backend artifacts; app boots with web render and Android/iOS bundle compilation
+- Completed date: 2026-12-03
+
+**Notes:**
+
+- Initialize and configure the Expo project. _(Done: Expo SDK 58 / RN 0.88 starter verified; starter scaffolding removed; package versions aligned via `expo install --fix`; `expo-doctor` 20/20.)_
+- Configure TypeScript, aliases, linting, and formatting. _(Done: typecheck script added in 0.2; ESLint + Prettier with docs-recommended integration in 0.3 — lint and format checks pass with zero errors.)_
+- Establish the agreed project folder structure. _(Done in 0.4: full skeleton per tech-stack.md §3, placeholder layouts for the `(auth)` and `(tabs)` route groups, `ui` barrel, `.gitkeep` files elsewhere.)_
+- Configure assets. _(Done in 0.5: all `app.json` asset paths verified on disk; `assets/fonts/` placeholder created — Stage 1 will choose the typeface; `assets/images/logos/` created for company logos.)_
+- Confirm the project runs successfully. _(Placeholder screen renders on web; Android/iOS bundles compile cleanly — no emulators attached, fallback per planning decision D6.)_
+
+#### Stage 1 — Design System
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Define colors, typography, spacing, borders, radii, and shadows.
+- Establish reusable theme tokens.
+- Support the intended light visual design.
+
+#### Stage 2 — Shared UI Components
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Build reusable buttons, inputs, cards, badges, avatars, toggles, modals, and other required UI primitives.
+- Include loading, empty, error, and confirmation states.
+- Verify components across relevant screen sizes.
+
+#### Stage 3 — Navigation & App Shell
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Configure Expo Router.
+- Implement authentication and main application route groups.
+- Build tab navigation and shared layouts.
+- Verify navigation and screen transitions.
+
+#### Stage 4 — Authentication UI (Mock)
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Implement sign-in, sign-up, and forgot-password screens.
+- Add form validation.
+- Simulate authentication without connecting a real authentication provider.
+- Verify protected navigation using mock session state.
+
+#### Stage 5 — Domain Models & Mock Data
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Define typed domain models.
+- Create realistic mock fixtures.
+- Define repository interfaces.
+- Implement mock repositories for applications, companies, profile, and timeline.
+- Verify CRUD operations and data relationships.
+
+#### Stage 6 — Dashboard
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Implement dashboard layout and widgets.
+- Calculate statistics from mock application data.
+- Implement recent applications and activity visualization.
+- Verify dashboard updates when application data changes.
+
+#### Stage 7 — Applications Management
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Applications listing.
+- Search, filters, and sorting.
+- Add application form.
+- Application detail and timeline.
+- Edit and delete application.
+- Status updates and timeline event creation.
+- Verify all application interactions.
+
+#### Stage 8 — Companies Management
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Companies listing and search.
+- Add and edit company.
+- Company detail.
+- Related applications.
+- Delete confirmation.
+- Verify company/application relationships.
+
+#### Stage 9 — Profile & Settings
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Profile screen.
+- Personal information.
+- Change password UI.
+- Notification preferences.
+- Application preferences.
+- Data management and export UI.
+- Verify settings interactions using mock state.
+
+#### Stage 10 — UI Integration
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Connect screens to mock repositories.
+- Verify dashboard calculations.
+- Verify navigation and data consistency.
+- Verify search, filtering, sorting, and CRUD flows.
+- Verify loading, empty, and error states.
+
+#### Stage 11 — UI QA & Completion Review
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+**Notes:**
+
+- Compare screens with the supplied UI references.
+- Review visual consistency and responsive layouts.
+- Test all navigation and interactions.
+- Run TypeScript, lint, and relevant tests.
+- Fix regressions and UI inconsistencies.
+
+**Part A completion gate:**
+
+The complete mobile application prototype must be usable with mock data before Part B begins. No Neon database, real authentication, or backend integration should be introduced before this gate is passed.
+
+---
+
+## 4. Part B — Neon Backend Integration
+
+**Goal:** Replace mock implementations with real Neon-backed services while preserving the completed UI.
+
+| Stage | Description                    | Status      |
+| ----- | ------------------------------ | ----------- |
+| 12    | Neon Setup & MCP               | Not Started |
+| 13    | Database & Backend Foundation  | Not Started |
+| 14    | Authentication Integration     | Not Started |
+| 15    | Backend APIs & Business Logic  | Not Started |
+| 16    | Replace Mock Repositories      | Not Started |
+| 17    | Object Storage                 | Not Started |
+| 18    | Realtime (If Required)         | Not Started |
+| 19    | AI Gateway (Optional)          | Deferred    |
+| 20    | Production Readiness & Release | Not Started |
+
+### Stage Completion Log
+
+#### Stage 12 — Neon Setup & MCP
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 13 — Database & Backend Foundation
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 14 — Authentication Integration
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 15 — Backend APIs & Business Logic
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 16 — Replace Mock Repositories
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 17 — Object Storage
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 18 — Realtime
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 19 — AI Gateway
+
+- Status: Deferred
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+#### Stage 20 — Production Readiness & Release
+
+- Status: Not Started
+- Planning: Not Started
+- Implementation: Not Started
+- Verification: Not Started
+- Completed date: —
+
+---
+
+## 5. Current Phase Tracker
+
+Use this section to identify the exact phase currently being implemented.
+
+| Field             | Value                                                 |
+| ----------------- | ----------------------------------------------------- |
+| Current Stage     | Stage 0 — Stage closeout (plan.md Group 6)            |
+| Current Phase     | Stage 0 closeout (completed)                          |
+| Phase Objective   | Run the full validation.md gate and close out Stage 0 |
+| Phase Status      | Completed                                             |
+| Started Date      | 2026-12-03                                            |
+| Target Completion | 2026-12-03                                            |
+| Completed Date    | 2026-12-03                                            |
+
+### Current Phase Tasks
+
+Stage 0 closeout checklist (all verified):
+
+- [x] Review phase requirements.
+- [x] Inspect existing project structure.
+- [x] Identify files and components to create or modify.
+- [x] Identify dependencies and potential risks.
+- [x] Approve implementation plan.
+- [x] Implement the phase.
+- [x] Run relevant checks and tests.
+- [x] Review visual and functional results.
+- [x] Update progress tracker.
+- [x] Commit verified changes.
+
+---
+
+## 6. Phase Implementation History
+
+Append a new entry whenever a phase is completed.
+
+#### 0.5 — Configure assets
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Assets load correctly.
+
+**Implemented:**
+
+- Verified every asset path referenced in `app.json` exists on disk: app icon, iOS icon source, three Android adaptive-icon images, favicon, splash icon — all present (Expo defaults serve as placeholders per the roadmap).
+- Created `assets/fonts/` placeholder — per planning decision D3, no font package was added because the app boots with system fonts; Stage 1 will choose the typeface and typography tokens.
+- Created `assets/images/logos/` for future company logo assets.
+
+**Files Created:**
+
+- `assets/fonts/.gitkeep`
+- `assets/images/logos/.gitkeep`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — unchanged from 0.4 (no source changes).
+- Lint / Format: Pass — unchanged (no source changes).
+- Manual QA: Dev server boots; root page renders (HTTP 200); web render and Android entry bundle compile with zero errors and **no missing-asset warnings** in server output. (A stale dev-server process from the previous session held port 8081 again — killed; verification done against the fresh server on 8082.)
+
+**Issues / Blockers:**
+
+- None (the stale-port issue is an environment artifact of background dev servers on Windows, not a project issue).
+
+**Decisions Made:**
+
+- No font dependency added at Stage 0 (decision D3): the typeface choice belongs to Stage 1 typography tokens.
+
+**Git Commit:**
+
+- `chore(0.5):` (this commit)
+
+#### 0.4 — Establish folder structure
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Routes, features, shared components, themes, types, and mock data have clear locations.
+
+**Implemented:**
+
+- Created the full skeleton from tech-stack.md §3 under `src/`: route groups `(auth)` and `(tabs)` with placeholder `_layout.tsx` files; empty `applications/` and `companies/` route directories; `components/ui` (with empty barrel `index.ts`) and `components/layout`; all five `features/` domains; `repositories/interfaces` + `repositories/mock` (no `neon/` — decision D4); `lib/{api,auth,query}` and `lib/mock/data`; all three `domain/` folders; `hooks/`, `theme/`, `types/` (types existed from Phase 0.2).
+- Empty directories tracked with `.gitkeep`; every file in this phase is a placeholder (no tokens, no real components — Stage 1+ boundary).
+- Recorded a plan deviation: placeholder `index.tsx` in `(auth)`/`(tabs)` would create a route conflict with the existing root `src/app/index.tsx` (both resolve to `/`), so the root placeholder remains the only `/` route and the groups get layouts + `.gitkeep` only.
+
+**Files Created:**
+
+- `src/app/(auth)/_layout.tsx`, `src/app/(tabs)/_layout.tsx` (placeholder layouts)
+- `src/components/ui/index.ts` (empty barrel)
+- `.gitkeep` files in: `src/app/applications/`, `src/app/companies/`, `src/components/layout/`, all `src/features/*`, both `src/repositories/*`, `src/lib/{api,auth,query}`, `src/lib/mock/data/`, all `src/domain/*`, `src/hooks/`, `src/theme/`
+
+**Files Modified:**
+
+- None
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck` exits 0.
+- Lint: Pass — `npm run lint` exits 0.
+- Format: Pass — `npm run format:check` (after formatting the updated `progress.md`).
+- Manual QA: Dev server boots on port 8081; root page renders (HTTP 200); `src/app/index.tsx` bundles; Android entry bundle compiles with HTTP 200; no route-conflict warnings in server output.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- No `index.tsx` inside the `(auth)`/`(tabs)` groups — it would collide with the root placeholder route (`/`); screens are added in Stages 3–4.
+
+**Git Commit:**
+
+- `feat(0.4):` (this commit)
+
+#### 0.3 — Configure code quality
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Project passes linting and formatting checks.
+
+**Implemented:**
+
+- ESLint set up the docs-recommended way: `npx expo lint` auto-installed `eslint@^9` + `eslint-config-expo@~58.0.4` and generated `eslint.config.js` (flat config, `defineConfig` pattern from https://docs.expo.dev/guides/using-eslint.md).
+- Added Prettier 3 with the docs-recommended ESLint integration (`eslint-config-prettier` + `eslint-plugin-prettier/recommended` appended to the flat config), so `npm run lint` catches formatting as errors.
+- Added `.prettierrc.json` (`printWidth: 100`, double quotes matching the existing code style, `endOfLine: "auto"` for the Windows checkout) and `.prettierignore` (ignore `node_modules/`, `.expo/`, `dist/`, `ios/`, `android/`, lockfiles, `assets/`).
+- Added `format` / `format:check` scripts.
+- Formatted the whole project once; fixed one markdown table in `naming-conventions.md` that Prettier's table formatting mangled.
+
+**Files Created:**
+
+- `eslint.config.js` (generated by `expo lint`, extended with Prettier preset)
+- `.prettierrc.json`, `.prettierignore`
+
+**Files Modified:**
+
+- `package.json`, `package-lock.json` (dev deps: prettier, eslint-config-prettier, eslint-plugin-prettier; scripts)
+- `eslint.config.js`, `tsconfig.json`, `.claude/settings.json` (formatting only)
+- Spec markdown files (Prettier table alignment only)
+
+**Verification:**
+
+- TypeScript: Pass (unchanged from 0.2; `src/` files were Prettier-unchanged)
+- Lint: Pass — `npm run lint` exits 0 with zero errors
+- Format: Pass — `npm run format:check` reports all files formatted
+- Manual QA: Not required — no app source changes (all `src/` files Prettier-unchanged)
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Adopted the ESLint-plugin-Prettier integration (docs-recommended) so formatting is enforced by `npm run lint` as well as `format:check`; keeps a single command as the pre-merge gate.
+- `endOfLine: "auto"` rather than `lf` to avoid whole-file line-ending rewrites on the Windows checkout; Git handles normalization on commit.
+
+**Git Commit:**
+
+- `build(0.3):` (this commit)
+
+#### 0.2 — Configure TypeScript
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Strict TypeScript with working path aliases, enforced by a script.
+
+**Implemented:**
+
+- Verified `tsconfig.json` already has `"strict": true` and both aliases (`@/*` → `./src/*`, `@/assets/*` → `./assets/*`) — confirmed, not redesigned.
+- Added the `typecheck` npm script.
+- Proved alias resolution with a placeholder `@/types` import in the home screen; both files are marked for removal in Stage 5 when real domain types land.
+- Documented naming conventions in the Stage 0 planning package (`naming-conventions.md`).
+
+**Files Created:**
+
+- `src/types/index.ts` (placeholder alias-proof module)
+- `specs/2026-12-03-stage-0-project-foundation/naming-conventions.md`
+
+**Files Modified:**
+
+- `package.json` (added `typecheck` script)
+- `src/app/index.tsx` (alias import)
+
+**Verification:**
+
+- TypeScript: Pass — `npm run typecheck` exits 0 with the alias import present.
+- Lint: Not Run (not configured yet — Phase 0.3)
+- Tests: Not Run (no test suite configured)
+- Manual QA: App boots after the change — dev server up, Android entry bundle compiles with HTTP 200.
+
+**Issues / Blockers:**
+
+- None (a stale dev-server process was left holding port 8081 from Phase 0.1's session; killed during verification).
+
+**Decisions Made:**
+
+- Alias proof kept as a comment-only placeholder module rather than a fake domain type, so Stage 5 cleanup is a two-file delete.
+
+**Git Commit:**
+
+- `build(0.2):` (this commit)
+
+#### 0.1 — Initialize Expo
+
+- Status: Completed
+- Started: 2026-12-03
+- Completed: 2026-12-03
+- Objective: Starter application runs on Android and iOS, free of dangling starter references.
+
+**Implemented:**
+
+- Treated as verify-and-finish-cleanup: Expo SDK 58 / RN 0.88 project already existed (decision D1 in the Stage 0 planning package).
+- Removed the dead `reset-project` npm script (`scripts/reset-project.js` was already deleted).
+- Verified no dangling imports of removed starter modules across `src/` and `package.json`.
+- Aligned package versions with the SDK via `npx expo install --fix` (`expo` → ~58.1.1, `expo-router` → ~58.0.34, `@expo/ui` → ~58.1.0); `npx expo-doctor` then passed 20/20 checks.
+
+**Files Created:**
+
+- — (verification phase only; planning package created earlier in the session)
+
+**Files Modified:**
+
+- `package.json` (removed `reset-project` script; version alignment via `expo install --fix`)
+- `package-lock.json`
+
+**Verification:**
+
+- TypeScript: Not Run (not configured yet — Phase 0.2)
+- Lint: Not Run (not configured yet — Phase 0.3)
+- Tests: Not Run (no test suite configured)
+- Manual QA: `npx expo start` boots; placeholder screen renders on web; Android and iOS entry bundles compile via Metro with HTTP 200 and zero errors (no emulators attached — fallback per decision D6); `npx expo-doctor` 20/20.
+
+**Issues / Blockers:**
+
+- No Android/iOS emulator or simulator attached during verification — bundle-compilation fallback used per planning decision D6; real-device rendering still to be confirmed before Part B.
+
+**Decisions Made:**
+
+- See planning package `specs/2026-12-03-stage-0-project-foundation/requirements.md` (D1, D6).
+
+**Git Commit:**
+
+- `chore(0.1):` (this commit)
+
+### Phase Entry Template
+
+#### [Stage Number].[Phase Number] — [Phase Name]
+
+- Status: Not Started
+- Started: —
+- Completed: —
+- Objective: —
+
+**Implemented:**
+
+- —
+
+**Files Created:**
+
+- —
+
+**Files Modified:**
+
+- —
+
+**Verification:**
+
+- TypeScript: Not Run
+- Lint: Not Run
+- Tests: Not Run
+- Manual QA: Not Run
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- None
+
+**Git Commit:**
+
+- —
+
+---
+
+## 7. Technical Decisions Log
+
+Record decisions that affect architecture, dependencies, data flow, or future implementation.
+
+| Date       | Decision                                                       | Reason                                                                   | Impact       |
+| ---------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------ |
+| 2026-12-02 | Use Neon as the backend platform                               | Selected platform for database and backend services                      | Part B       |
+| 2026-12-02 | Use mock repositories during UI development                    | Complete UI independently of backend readiness                           | Part A       |
+| 2026-12-02 | Separate repository interfaces from implementations            | Allow mock-to-Neon replacement without rewriting screens                 | Part A & B   |
+| 2026-12-02 | Use Neon MCP during backend development                        | Allow the coding agent to inspect and work with supported Neon resources | Part B       |
+| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch | The Expo SDK 58 project already existed from the starter                 | Stage 0      |
+| 2026-12-03 | Defer font choice to Stage 1                                   | Reference design does not name a typeface; app boots on system fonts     | Stage 0–1    |
+| 2026-12-03 | No placeholder `index.tsx` inside route groups                 | Would conflict with the root placeholder route (`/`)                     | Stage 0, 3–4 |
+| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                  | Docs-recommended integration; keeps `npm run lint` as the single gate    | Project      |
+| 2026-12-03 | One commit per roadmap phase on the feature branch             | Clean, reviewable history; merge only after the stage gate passes        | Project      |
+
+Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
+
+---
+
+## 8. Blockers & Known Issues
+
+| Date | Issue                   | Impact | Status | Resolution |
+| ---- | ----------------------- | ------ | ------ | ---------- |
+| —    | None currently recorded | —      | —      | —          |
+
+Use this section to track:
+
+- Technical blockers.
+- Dependency or compatibility problems.
+- Unresolved design questions.
+- Failed tests.
+- Backend service limitations.
+- Decisions requiring user approval.
+
+---
+
+## 9. Quality & Verification Checklist
+
+Update this checklist as the project progresses.
+
+### Code Quality
+
+- [x] TypeScript strict checks pass. _(verified at Stage 0 closeout — `npm run typecheck`)_
+- [x] ESLint passes. _(verified at Stage 0 closeout — `npm run lint`)_
+- [x] Formatting is consistent. _(verified at Stage 0 closeout — `npm run format:check`)_
+- [x] No unnecessary `any` types. _(no source code beyond placeholder modules yet)_
+- [x] No duplicated components or business logic. _(no components built yet)_
+- [ ] No unused dependencies or dead code. _(starter-bundled deps such as `@expo/ui`, `expo-glass-effect`, `expo-symbols` remain — retained intentionally with the starter template; candidate for pruning during Stage 1–2 review)_
+
+### UI Quality
+
+- [ ] Consistent design tokens.
+- [ ] Consistent typography and spacing.
+- [ ] Consistent cards, inputs, buttons, and status badges.
+- [ ] Correct screen layouts and navigation.
+- [ ] Loading, empty, error, and success states.
+- [ ] Appropriate keyboard handling and accessibility.
+- [ ] UI matches the supplied reference designs.
+
+### Functional Quality
+
+- [ ] Forms validate correctly.
+- [ ] Search works.
+- [ ] Filters work.
+- [ ] Sorting works.
+- [ ] Create, read, update, and delete operations work.
+- [ ] Dashboard calculations are correct.
+- [ ] Timeline events are preserved.
+- [ ] Application/company relationships are correct.
+- [ ] Navigation works without unexpected resets.
+
+### Backend Quality (Part B)
+
+- [ ] Authentication is securely integrated.
+- [ ] Protected data is scoped to the authenticated user.
+- [ ] Database relationships and constraints are correct.
+- [ ] Server-side validation is implemented.
+- [ ] API authorization is verified.
+- [ ] Mock repositories are replaced without UI rewrites.
+- [ ] Secrets are not exposed in the mobile app.
+- [ ] Network and error handling are tested.
+
+---
+
+## 10. Instructions for the AI Coding Agent
+
+At the beginning of each new phase:
+
+1. Read all three project specification files.
+2. Read this progress tracker.
+3. Identify the current stage and phase.
+4. Inspect the existing codebase before proposing changes.
+5. Plan the requested phase and identify dependencies.
+6. Do not assume that an incomplete feature is already implemented.
+
+After completing a phase:
+
+1. Run all relevant verification commands.
+2. Report what was implemented and which files changed.
+3. Report tests and checks that passed or failed.
+4. Identify unresolved issues.
+5. Update the relevant stage status and phase history.
+6. Update the current phase tracker.
+7. Record any significant architectural decisions.
+8. Never mark unverified work as completed.
+
+**Important implementation boundary:**
+
+During Part A, use mock data and mock repositories exclusively. Do not connect Neon, configure real authentication, create production database schemas, or introduce backend dependencies unless explicitly approved.
+
+During Part B, preserve the UI and replace mock implementations through the repository layer wherever possible.
+
+---
+
+## 11. Latest Project Summary
+
+Update this section after each stage review.
+
+| Item                 | Current Value                                                               |
+| -------------------- | --------------------------------------------------------------------------- |
+| Last Completed Stage | Stage 0 — Project Foundation                                                |
+| Last Completed Phase | Stage 0 closeout (plan.md Group 6)                                          |
+| Current Stage        | Stage 1 — Design System                                                     |
+| Current Phase        | Not Started                                                                 |
+| Next Action          | Merge `feature/stage-0-project-foundation` into `master`, then plan Stage 1 |
+| Active Blockers      | None                                                                        |
+| Last Updated         | 2026-12-03                                                                  |
+
+**Next milestone:** Merge the Stage 0 feature branch (all validation.md gates passed), then plan Stage 1 — Design System (color tokens first, per roadmap Phase 1.1).
