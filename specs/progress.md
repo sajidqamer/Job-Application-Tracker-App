@@ -107,17 +107,17 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 2 — Shared UI Components
 
-- Status: In Progress
+- Status: Completed
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-2-shared-ui-components/`)
-- Implementation: In Progress — Group 0 + all phases (2.1–2.6) complete
-- Verification: Group 0 and Phases 2.1–2.6 verified (see §6); stage closeout (Group 7) pending
-- Completed date: —
+- Implementation: Completed — Group 0 + all phases (2.1–2.6) (2026-12-03)
+- Verification: Completed — full validation.md gate passed (2026-12-03): typecheck/lint/format clean; design-discipline greps green (no hexes, font sizes, or shadow values in `src/components/` or the showcase); all 30 components in the barrel; boot verified on web render + Android bundle. `expo-doctor`: 19/20 — the failing check is the network-dependent "React Native Directory metadata" lookup ("unexpected server response", twice), not a package mismatch; the SDK version-validation check passes. Recorded as environment note in §8.
+- Completed date: 2026-12-03
 
 **Notes:**
 
-- Build reusable buttons, inputs, cards, badges, avatars, toggles, modals, and other required UI primitives.
-- Include loading, empty, error, and confirmation states.
-- Verify components across relevant screen sizes. _(Verification vehicle: dev-only showcase route `(dev)/components` per decision D2.)_
+- Build reusable buttons, inputs, cards, badges, avatars, toggles, modals, and other required UI primitives. _(Done: 30 components across Phases 2.1–2.6, all token-only styling.)_
+- Include loading, empty, error, and confirmation states. _(Done in 2.5/2.6: modal family + confirmation dialog; loading/skeleton/empty/error/success.)_
+- Verify components across relevant screen sizes. _(Verification vehicle: dev-only showcase route `(dev)/components` per decision D2 — kept as an internal tool at closeout; visual device sweep belongs to Stage 11.)_
 
 #### Stage 3 — Navigation & App Shell
 
@@ -369,9 +369,9 @@ Use this section to identify the exact phase currently being implemented.
 
 | Field             | Value                                       |
 | ----------------- | ------------------------------------------- |
-| Current Stage     | Stage 2 — Shared UI Components              |
-| Current Phase     | Phase 2.6 — Feedback components (completed) |
-| Phase Objective   | Five feedback types composing Button + Icon |
+| Current Stage     | Stage 2 — Stage closeout (plan.md Group 7)  |
+| Current Phase     | Stage 2 closeout (completed)                |
+| Phase Objective   | Run the full validation.md gate and close out Stage 2 |
 | Phase Status      | Completed                                   |
 | Started Date      | 2026-12-03                                  |
 | Target Completion | 2026-12-03                                  |
@@ -1187,6 +1187,10 @@ Record decisions that affect architecture, dependencies, data flow, or future im
 | 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)   | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58 | Stage 1      |
 | 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)               | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                        | Stage 1+     |
 | 2026-12-03 | Token files use role-based names from the reference's vocabulary | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                               | Stage 1+     |
+| 2026-12-03 | Lucide + react-native-svg as the icon system (Stage 2 D1)         | User-confirmed; planned stack §2.1; icon buttons/feedback need icons                                            | Stage 2+     |
+| 2026-12-03 | Dev showcase `(dev)/components` kept as an internal tool (D2)     | Visual verification for Stages 2 and 11 QA; unlinked route, no production impact                                | Stage 2+     |
+| 2026-12-03 | Build order 2.1→2.4→2.2→2.3→2.5→2.6 (D3)                          | Badges embed in cards; feedback composes buttons/modal family                                                   | Stage 2      |
+| 2026-12-03 | Token amendments: `colors.destructive`, `metricTints {bg, icon}`, `overlay.scrim` | Distinct destructive family, per-tint accents, scrim token — each recorded rather than inline values | Stage 2+     |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -1194,9 +1198,10 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date | Issue                   | Impact | Status | Resolution |
-| ---- | ----------------------- | ------ | ------ | ---------- |
-| —    | None currently recorded | —      | —      | —          |
+| Date       | Issue                                                                                        | Impact                                       | Status         | Resolution                                                                                  |
+| ---------- | -------------------------------------------------------------------------------------------- | -------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081 | Verification noise (checks may hit a stale port) | Recurring env note | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill` |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response" | Doctor reports 19/20                          | Not a blocker  | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists |
 
 Use this section to track:
 
@@ -1293,12 +1298,12 @@ Update this section after each stage review.
 
 | Item                 | Current Value                                     |
 | -------------------- | ------------------------------------------------- |
-| Last Completed Stage | Stage 1 — Design System                           |
-| Last Completed Phase | Phase 2.6 — Feedback components                   |
-| Current Stage        | Stage 2 — Shared UI Components                    |
-| Current Phase        | Stage 2 closeout (plan.md Group 7)                |
-| Next Action          | Run Stage 2 closeout: validation.md gate, then PR |
+| Last Completed Stage | Stage 2 — Shared UI Components                    |
+| Last Completed Phase | Stage 2 closeout (plan.md Group 7)                |
+| Current Stage        | Stage 3 — Navigation and App Shell                |
+| Current Phase        | Not Started                                       |
+| Next Action          | Open the Stage 2 PR, merge it, then plan Stage 3  |
 | Active Blockers      | None                                              |
 | Last Updated         | 2026-12-03                                        |
 
-**Next milestone:** Complete Stage 2 — Shared UI Components (buttons, badges, inputs, cards, shared primitives, feedback), then proceed to Stage 3 — Navigation and App Shell.
+**Next milestone:** Merge the Stage 2 feature branch (validation gate passed), then plan Stage 3 — Navigation and App Shell (route groups, bottom navigation, screen layouts).
