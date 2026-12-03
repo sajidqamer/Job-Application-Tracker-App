@@ -93,17 +93,17 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 1 — Design System
 
-- Status: In Progress
+- Status: Completed
 - Planning: Completed (2026-12-03, planning package in `specs/2026-12-03-stage-1-design-system/`)
-- Implementation: In Progress — Phases 1.1–1.5 complete
-- Verification: Phases 1.1–1.5 verified (see §6); stage closeout (Group 6) pending
-- Completed date: —
+- Implementation: Completed — Phases 1.1–1.5 (2026-12-03)
+- Verification: Completed — full validation.md gate passed (2026-12-03): `expo-doctor` 20/20 with Inter installed, typecheck/lint/format all clean, token-discipline greps green (no hexes, font sizes, or shadow values outside `src/theme/`), no backend artifacts, boot verified on web render + Android and iOS bundle compilation
+- Completed date: 2026-12-03
 
 **Notes:**
 
 - Define colors, typography, spacing, borders, radii, and shadows. _(All four token files complete: colors 1.1, typography 1.2, spacing/sizing 1.3, shadows 1.4.)_
 - Establish reusable theme tokens. _(Done in 1.5: `src/theme/index.ts` barrel re-exports all groups plus an assembled `theme` object; acceptance grep proves no design values outside `src/theme/`.)_
-- Support the intended light visual design. _(Done for colors: light-only palette per decision D2.)_
+- Support the intended light visual design. _(Done: light-only palette per decision D2; Inter as the typeface per D3.)_
 
 #### Stage 2 — Shared UI Components
 
@@ -369,9 +369,9 @@ Use this section to identify the exact phase currently being implemented.
 
 | Field             | Value                                                 |
 | ----------------- | ----------------------------------------------------- |
-| Current Stage     | Stage 1 — Design System                               |
-| Current Phase     | Phase 1.5 — Create theme configuration (completed)    |
-| Phase Objective   | All tokens centralized behind a single @/theme import |
+| Current Stage     | Stage 1 — Stage closeout (plan.md Group 6)            |
+| Current Phase     | Stage 1 closeout (completed)                          |
+| Phase Objective   | Run the full validation.md gate and close out Stage 1 |
 | Phase Status      | Completed                                             |
 | Started Date      | 2026-12-03                                            |
 | Target Completion | 2026-12-03                                            |
@@ -379,7 +379,7 @@ Use this section to identify the exact phase currently being implemented.
 
 ### Current Phase Tasks
 
-Phase 1.1 checklist (all verified):
+Stage 1 closeout checklist (all verified):
 
 - [x] Review phase requirements.
 - [x] Inspect existing project structure.
@@ -865,17 +865,21 @@ Append a new entry whenever a phase is completed.
 
 Record decisions that affect architecture, dependencies, data flow, or future implementation.
 
-| Date       | Decision                                                       | Reason                                                                   | Impact       |
-| ---------- | -------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------ |
-| 2026-12-02 | Use Neon as the backend platform                               | Selected platform for database and backend services                      | Part B       |
-| 2026-12-02 | Use mock repositories during UI development                    | Complete UI independently of backend readiness                           | Part A       |
-| 2026-12-02 | Separate repository interfaces from implementations            | Allow mock-to-Neon replacement without rewriting screens                 | Part A & B   |
-| 2026-12-02 | Use Neon MCP during backend development                        | Allow the coding agent to inspect and work with supported Neon resources | Part B       |
-| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch | The Expo SDK 58 project already existed from the starter                 | Stage 0      |
-| 2026-12-03 | Defer font choice to Stage 1                                   | Reference design does not name a typeface; app boots on system fonts     | Stage 0–1    |
-| 2026-12-03 | No placeholder `index.tsx` inside route groups                 | Would conflict with the root placeholder route (`/`)                     | Stage 0, 3–4 |
-| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                  | Docs-recommended integration; keeps `npm run lint` as the single gate    | Project      |
-| 2026-12-03 | One commit per roadmap phase on the feature branch             | Clean, reviewable history; merge only after the stage gate passes        | Project      |
+| Date       | Decision                                                         | Reason                                                                                                            | Impact       |
+| ---------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------ |
+| 2026-12-02 | Use Neon as the backend platform                                 | Selected platform for database and backend services                                                               | Part B       |
+| 2026-12-02 | Use mock repositories during UI development                      | Complete UI independently of backend readiness                                                                    | Part A       |
+| 2026-12-02 | Separate repository interfaces from implementations              | Allow mock-to-Neon replacement without rewriting screens                                                          | Part A & B   |
+| 2026-12-02 | Use Neon MCP during backend development                          | Allow the coding agent to inspect and work with supported Neon resources                                          | Part B       |
+| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch   | The Expo SDK 58 project already existed from the starter                                                          | Stage 0      |
+| 2026-12-03 | Defer font choice to Stage 1                                     | Reference design does not name a typeface; app boots on system fonts                                              | Stage 0–1    |
+| 2026-12-03 | No placeholder `index.tsx` inside route groups                   | Would conflict with the root placeholder route (`/`)                                                              | Stage 0, 3–4 |
+| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                    | Docs-recommended integration; keeps `npm run lint` as the single gate                                             | Project      |
+| 2026-12-03 | One commit per roadmap phase on the feature branch               | Clean, reviewable history; merge only after the stage gate passes                                                 | Project      |
+| 2026-12-03 | Palette sampled from the design reference, light-only (D1, D2)   | mission §5 names the reference as the visual source of truth; dark theme deferred behind the same token interface | Stage 1      |
+| 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)   | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58 | Stage 1      |
+| 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)               | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                        | Stage 1+     |
+| 2026-12-03 | Token files use role-based names from the reference's vocabulary | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                               | Stage 1+     |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -907,14 +911,14 @@ Update this checklist as the project progresses.
 - [x] TypeScript strict checks pass. _(verified at Stage 0 closeout — `npm run typecheck`)_
 - [x] ESLint passes. _(verified at Stage 0 closeout — `npm run lint`)_
 - [x] Formatting is consistent. _(verified at Stage 0 closeout — `npm run format:check`)_
-- [x] No unnecessary `any` types. _(no source code beyond placeholder modules yet)_
-- [x] No duplicated components or business logic. _(no components built yet)_
-- [ ] No unused dependencies or dead code. _(starter-bundled deps such as `@expo/ui`, `expo-glass-effect`, `expo-symbols` remain — retained intentionally with the starter template; candidate for pruning during Stage 1–2 review)_
+- [x] No unnecessary `any` types. _(verified at Stage 1 closeout — tokens are `as const`; the only `any` was removed with the 0.4 smoke module)_
+- [x] No duplicated components or business logic. _(verified at Stage 1 closeout — single token source per value)_
+- [ ] No unused dependencies or dead code. _(starter-bundled deps such as `@expo/ui`, `expo-glass-effect`, `expo-symbols` remain — retained intentionally with the starter template; candidate for pruning during Stage 2 review)_
 
 ### UI Quality
 
-- [ ] Consistent design tokens.
-- [ ] Consistent typography and spacing.
+- [x] Consistent design tokens. _(verified at Stage 1 closeout — all tokens in `src/theme/`, grep proves nothing outside defines design values)_
+- [x] Consistent typography and spacing. _(verified at Stage 1 closeout — Inter scale + 4pt spacing grid tokenized)_
 - [ ] Consistent cards, inputs, buttons, and status badges.
 - [ ] Correct screen layouts and navigation.
 - [ ] Loading, empty, error, and success states.
@@ -980,14 +984,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                               |
-| -------------------- | ----------------------------------------------------------- |
-| Last Completed Stage | Stage 0 — Project Foundation                                |
-| Last Completed Phase | 1.5 — Create theme configuration                            |
-| Current Stage        | Stage 1 — Design System                                     |
-| Current Phase        | Stage 1 closeout (plan.md Group 6)                          |
-| Next Action          | Run Stage 1 closeout: validation.md gate, then PR to master |
-| Active Blockers      | None                                                        |
-| Last Updated         | 2026-12-03                                                  |
+| Item                 | Current Value                                    |
+| -------------------- | ------------------------------------------------ |
+| Last Completed Stage | Stage 1 — Design System                          |
+| Last Completed Phase | Stage 1 closeout (plan.md Group 6)               |
+| Current Stage        | Stage 2 — Shared UI Components                   |
+| Current Phase        | Not Started                                      |
+| Next Action          | Open the Stage 1 PR, merge it, then plan Stage 2 |
+| Active Blockers      | None                                             |
+| Last Updated         | 2026-12-03                                       |
 
-**Next milestone:** Complete Stage 1 — Design System (typography, spacing, shadows, theme barrel), then proceed to Stage 2 — Shared UI Components.
+**Next milestone:** Merge the Stage 1 feature branch (all validation.md gates passed), then plan Stage 2 — Shared UI Components (buttons first, per roadmap Phase 2.1).
