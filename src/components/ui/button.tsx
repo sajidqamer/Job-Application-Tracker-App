@@ -30,6 +30,11 @@ type ButtonProps = {
   label?: string;
   /** Optional leading icon (primary–ghost) or the icon itself (iconButton). */
   icon?: LucideIcon;
+  /**
+   * Overrides the icon color (default: the variant's label color). Used for
+   * destructive icon buttons (e.g. a danger-red delete icon).
+   */
+  iconColor?: string;
   /** Stretches to full width (the reference's "Add Application"). */
   fullWidth?: boolean;
   onPress?: () => void;
@@ -101,6 +106,7 @@ export function Button({
   variant,
   label,
   icon: IconSource,
+  iconColor,
   fullWidth,
   disabled,
   loading,
@@ -108,6 +114,7 @@ export function Button({
   style,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
+  const resolvedIconColor = iconColor ?? labelColors[variant];
 
   return (
     <Pressable
@@ -129,11 +136,11 @@ export function Button({
         <ActivityIndicator color={labelColors[variant]} size="small" />
       ) : variant === "iconButton" ? (
         IconSource ? (
-          <Icon icon={IconSource} size="md" color={labelColors[variant]} />
+          <Icon icon={IconSource} size="md" color={resolvedIconColor} />
         ) : null
       ) : (
         <View style={styles.row}>
-          {IconSource ? <Icon icon={IconSource} size="md" color={labelColors[variant]} /> : null}
+          {IconSource ? <Icon icon={IconSource} size="md" color={resolvedIconColor} /> : null}
           {label ? (
             <Text style={[styles.label, { color: labelColors[variant] }]}>{label}</Text>
           ) : null}

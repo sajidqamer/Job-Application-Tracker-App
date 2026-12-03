@@ -147,6 +147,8 @@ export default function CompanyDetailScreen() {
         <Button
           variant="iconButton"
           icon={Trash2}
+          iconColor={colors.text.inverse}
+          style={{ backgroundColor: colors.destructive.default }}
           onPress={() => {
             setDeleteDialogOpen(true);
           }}
