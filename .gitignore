@@ -46,3 +46,4 @@ design/
 
 # backend server-side env (connection string, secrets) — never commit (D3)
 backend/.env
+backend/.env.functions

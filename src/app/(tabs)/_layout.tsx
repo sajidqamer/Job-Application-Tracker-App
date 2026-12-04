@@ -4,7 +4,7 @@ import { ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { colors, controlHeight, iconSize, typography } from "@/theme";
-import { useMockSession } from "@/features/auth";
+import { useSession } from "@/features/auth";
 
 /**
  * Bottom tab navigator for the main application route group (Stage 3).
@@ -16,10 +16,16 @@ import { useMockSession } from "@/features/auth";
  */
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
-  const { session } = useMockSession();
+  const { session, sessionPending } = useSession();
 
-  // Phase 4.2 — the tab group is protected: signed-out users are kept on
-  // sign-in, whatever tab route they try to reach (deep links included).
+  // Phase 4.2 / 8.3 — the tab group is protected: signed-out users are kept
+  // on sign-in, whatever tab route they try to reach (deep links included).
+  // While the persisted session is being restored, hold rendering instead
+  // of bouncing a returning user back to sign-in; an expired session
+  // surfaces as null here and re-locks the group.
+  if (sessionPending) {
+    return null;
+  }
   if (!session) {
     return <Redirect href="/sign-in" />;
   }

@@ -9,7 +9,7 @@ import {
   Inter_700Bold,
   Inter_800ExtraBold,
 } from "@expo-google-fonts/inter";
-import { MockSessionProvider } from "@/features/auth";
+import { SessionProvider } from "@/features/auth";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -33,7 +33,7 @@ export default function RootLayout() {
   }
 
   return (
-    <MockSessionProvider>
+    <SessionProvider>
       {/* Light theme app-wide (Stage 1 D2) — dark icons so the status bar
         stays legible over the lavender background. */}
       <StatusBar style="dark" />
@@ -71,6 +71,6 @@ export default function RootLayout() {
           options={{ headerShown: false, presentation: "modal" }}
         />
       </Stack>
-    </MockSessionProvider>
+    </SessionProvider>
   );
 }
