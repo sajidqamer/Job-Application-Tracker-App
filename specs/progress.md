@@ -242,17 +242,18 @@ The AI coding agent must follow these rules throughout development:
 
 #### Stage 8 — Neon Foundation and Authentication
 
-- Status: Not Started
-- Planning: In Progress (2026-12-04, planning package in `specs/2026-12-04-stage-8-neon-foundation-auth/`; branch `feature/stage-8-neon-foundation-auth`)
-- Implementation: Not Started
-- Verification: Not Started
+- Status: In Progress
+- Planning: Completed (2026-12-04, planning package in `specs/2026-12-04-stage-8-neon-foundation-auth/`; branch `feature/stage-8-neon-foundation-auth`)
+- Implementation: In Progress — plan Groups 1–2 done (2026-12-04); next Group 3 (Phase 8.2a: Drizzle tooling and environment)
+- Verification: Not Started (stage gate at plan Group 7)
 - Completed date: —
 
 **Notes:**
 
 > **Working-tree fold-in (2026-12-04, user decision):** pre-existing uncommitted Neon CLI init artifacts on master (`neon.ts` with `auth: false`, `@neon/config` + `@neon/env` deps, `.neon` gitignore entry) were folded into the Stage 8 branch as the opening `chore(8.1):` commit rather than landing on master directly. `.claude/settings.json` remains uncommitted local tooling config.
 
-- Phase 8.1 — Neon setup: connect Neon MCP and verify the connection; create/select the Neon project and region with a development branch separate from production.
+- Phase 8.1 — Neon setup: **Completed (2026-12-04, plan Group 2).** Neon MCP connection verified (org `org-shiny-flower-94591797`, free plan; this MCP version exposes project-management, branch, and connection-string operations — tech-stack §10 rule 10). Selected the existing project **JobApplicationTrackerApp** (`long-mode-19375645`, region `aws-us-east-2`, PG 18) — created via console during the Neon init that produced the Group 1 fold-in artifacts; no new project created. Default branch: `production` (`br-autumn-term-bem47k79`). Development branch: **`development`** (`br-royal-sky-beo81k44`) created from `production` via `neon checkout development --create --no-env-pull` with the `neon.ts` policy applied (TTL 30d → expires 2027-01-03); env pull skipped so no connection string entered any mobile env file (D3). `neon.ts` TTL policy amended for the dedicated dev branch (§7, Stage 8 D1); `auth: false` confirmed correct until plan Group 6.
+- Phase 8.2 — Database schema and migrations: Drizzle ORM for the Neon Functions runtime; tables for profiles, companies, applications, and application events; versioned migrations; credentials server-side; Zod request/response validation.
 - Phase 8.2 — Database schema and migrations: Drizzle ORM for the Neon Functions runtime; tables for profiles, companies, applications, and application events; versioned migrations; credentials server-side; Zod request/response validation.
 - Phase 8.3 — Better Auth (email/password): Managed Better Auth client, session transport, and secure persistence; registration/sign-in/sign-out replacing the mock session without disturbing the UI.
 
@@ -277,34 +278,76 @@ The AI coding agent must follow these rules throughout development:
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                     |
-| ----------------- | --------------------------------------------------------- |
-| Current Stage     | Stage 8 — Neon Foundation and Authentication (Part B)     |
-| Current Phase     | Planning — not started                                    |
-| Phase Objective   | Plan Stage 8 (Neon setup, schema/migrations, Better Auth) |
-| Phase Status      | Not Started (next)                                        |
-| Started Date      | —                                                         |
-| Target Completion | —                                                         |
-| Completed Date    | —                                                         |
+| Field             | Value                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| Current Stage     | Stage 8 — Neon Foundation and Authentication (Part B)                                                  |
+| Current Phase     | Phase 8.2a — Drizzle tooling and environment (plan Group 3)                                            |
+| Phase Objective   | Neon Functions runtime driver choice; `backend/` skeleton; server-side env layout; `drizzle.config.ts` |
+| Phase Status      | Not Started (next)                                                                                     |
+| Started Date      | —                                                                                                      |
+| Target Completion | —                                                                                                      |
+| Completed Date    | —                                                                                                      |
 
 ### Current Phase Tasks
 
-Stage 7 (`specs/2026-12-04-stage-7-applications-and-companies/plan.md`) — **all complete and merged via PR #9**:
+Stage 8 (`specs/2026-12-04-stage-8-neon-foundation-auth/plan.md`):
 
-- [x] Group 1 — Repository surface + shared primitives (`feat(7.1):`).
-- [x] Group 2 — Applications list screen (`feat(7.1):`).
-- [x] Group 3 — Add application form (`feat(7.2):`).
-- [x] Group 4 — Application detail: timeline, status update, delete (`feat(7.3):`).
-- [x] Group 5 — Companies list (`feat(7.5):`).
-- [x] Group 6 — Company add and edit (`feat(7.6):`).
-- [x] Group 7 — Company detail + safe delete (`feat(7.7):`).
-- [x] Group 8 — Stage closeout (`docs(7.x):`).
+- [x] Group 1 — Branch and working-tree fold-in (`chore(8.1):` + `docs(8.0):`).
+- [x] Group 2 — Phase 8.1: Neon project setup (`feat(8.1):`).
+- [ ] Group 3 — Phase 8.2a: Drizzle tooling and environment (`feat(8.2):`).
+- [ ] Group 4 — Phase 8.2b: Schema and migrations (`feat(8.2):`).
+- [ ] Group 5 — Phase 8.2c: Zod validation layer (`feat(8.2):`).
+- [ ] Group 6 — Phase 8.3: Managed Better Auth (`feat(8.3):`).
+- [ ] Group 7 — Stage closeout (`docs(8.x):`).
 
 ---
 
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 8.1 — Neon project setup (plan Group 2)
+
+- Status: Completed
+- Started: 2026-12-04
+- Completed: 2026-12-04
+- Objective: Neon MCP connection verified; project selected and region recorded; development branch created separate from production (roadmap Phase 8.1).
+
+**Implemented:**
+
+- Neon MCP verification (plan step 1): listed the org (`org-shiny-flower-94591797`, free plan) and all four existing projects; confirmed this MCP version exposes project-management, branch, and connection-string operations and relied only on verified capabilities (tech-stack §10 rule 10).
+- Project selection (plan step 3): selected the existing **JobApplicationTrackerApp** project (`long-mode-19375645`) — created 2026-12-04 via console during the Neon init that produced the Group 1 fold-in artifacts; region **`aws-us-east-2`** (within the Functions/Object Storage-supported set), PG 18. No new project created.
+- `neon.ts` TTL evaluation and amendment (plan step 2): the existing 7-day auto-expiry for new non-default branches could delete a dev branch holding Stage 8–9 schema and test data if work pauses mid-stage; amended the branch closure so the dedicated `development` branch gets **ttl 30d** while other new non-default branches keep the 7-day scratch cleanup (§7, Stage 8 D1).
+- Development branch (plan step 4): `neon checkout development --create --no-env-pull` — created from `production` with the `neon.ts` policy applied at creation; env pull skipped so no connection string lands in any mobile env file (D3 — Group 3 owns the server-side env layout).
+- `auth: false` confirmed correct for now (plan step 5) — Managed Better Auth provisioning belongs to plan Group 6.
+
+**Files Created:**
+
+- None
+
+**Files Modified:**
+
+- `neon.ts` (TTL policy amendment)
+- `.neon` (branch pointer → `development`; gitignored)
+- `specs/progress.md`
+
+**Verification:**
+
+- MCP `list_branches` re-check: both branches present — `production` (`br-autumn-term-bem47k79`, default/primary) and `development` (`br-royal-sky-beo81k44`, parent `production`, TTL 2591999s → expires 2027-01-03, state `ready`).
+- TypeScript: Pass — `npx tsc --noEmit` after the `neon.ts` amendment.
+- No destructive operations performed (MCP rule 6); no credentials in tracked files — `.env.local` (init's env pull against `production`) is gitignored, and no mobile `.env` exists.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Dev-branch TTL 30d vs 7d — see §7 (Stage 8 D1).
+
+**Git Commit:**
+
+- `feat(8.1):` (this commit)
 
 #### 7.x — Stage closeout: implementation roll-up, verification, documentation (plan Group 8)
 
@@ -1791,6 +1834,8 @@ Record decisions that affect architecture, dependencies, data flow, or future im
 | 2026-12-04 | Timeline icons: local free-form-string map with neutral `Circle` fallback (Stage 7 D5)                              | `eventType` is free-form by design; known types map to Lucide icons, unknown types need no code change                                                                             | Stage 7      |
 | 2026-12-04 | Ordering: applications first, companies second (Stage 7 D6)                                                         | Company screens consume `summarizeCompanies`/related-application queries built in the application groups                                                                           | Stage 7      |
 | 2026-12-04 | Salary fields omitted from the add form; interview count from application status; date/status defaults (Stage 7 D7) | Roadmap 7.2 lists no salary capture; detail renders "—" when absent; count derives from `status === "interview"`, not timeline events; add form defaults today/`applied`           | Stage 7      |
+| 2026-12-04 | Dev-branch TTL 30d for the dedicated `development` branch; other new non-default branches keep 7d (Stage 8 D1)      | Stage 8–9 work spans multiple days; 7-day auto-expiry could delete the dev branch holding schema + test data mid-stage; scratch branches still self-clean                          | Stage 8–9    |
+| 2026-12-04 | Branch creation via `neon checkout --create` (applies `neon.ts` policy) with `--no-env-pull` (Stage 8 D2)           | CLI path honors the committed branch policy; env pull skipped so no connection string lands in a mobile env file (D3 constraint)                                                   | Stage 8–9    |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -1901,14 +1946,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                                     |
-| -------------------- | ----------------------------------------------------------------- |
-| Last Completed Stage | Stage 7 — Applications and Companies Screens (Part A complete)    |
-| Last Completed Phase | 7.x — Stage closeout (merged via PR #9)                           |
-| Current Stage        | Stage 8 — Neon Foundation and Authentication (Part B)             |
-| Current Phase        | Planning — not started                                            |
-| Next Action          | Plan Stage 8 (Neon setup, Drizzle schema/migrations, Better Auth) |
-| Active Blockers      | None                                                              |
-| Last Updated         | 2026-12-04                                                        |
+| Item                 | Current Value                                                                                                            |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Last Completed Stage | Stage 7 — Applications and Companies Screens (Part A complete)                                                           |
+| Last Completed Phase | 8.1 — Neon project setup (plan Group 2)                                                                                  |
+| Current Stage        | Stage 8 — Neon Foundation and Authentication (Part B)                                                                    |
+| Current Phase        | Phase 8.2a — Drizzle tooling and environment (plan Group 3, next)                                                        |
+| Next Action          | Implement plan Group 3 — Neon Functions runtime driver, `backend/` skeleton, server-side env layout, `drizzle.config.ts` |
+| Active Blockers      | None                                                                                                                     |
+| Last Updated         | 2026-12-04                                                                                                               |
 
-**Next milestone:** Part A is complete — Stage 7 shipped the composed repository `list()`/`getEventsByApplication` surface, the applications list with search/filter/sort and empty states, the add-application form with quick-add and the platform-split date picker, application detail with timeline/atomic status/confirmed delete, the companies list with derived counts, one shared company add/edit form, and company detail with the guarded typed-result delete. All merged to `master` via PR #9. Progress.md's numbering is now reconciled to `specs/roadmap.md` (Part A = Stages 0–7; Part B = Stages 8–9); historical "Stage 11 QA" deferrals map to the Phase 9.4 quality gate. Next: plan Stage 8 — Neon Foundation and Authentication (Phases 8.1–8.3).
+**Next milestone:** Stage 8 is underway on `feature/stage-8-neon-foundation-auth`. Phase 8.1 is done: the Neon MCP connection is verified (org `org-shiny-flower-94591797`), the existing **JobApplicationTrackerApp** project (`long-mode-19375645`, `aws-us-east-2`, PG 18) was selected, and a `development` branch (`br-royal-sky-beo81k44`, 30-day TTL) was created from `production` with the amended `neon.ts` policy and `--no-env-pull` (D3). Next: plan Group 3 — choose the Neon Functions runtime database driver per D4, stand up the `backend/` skeleton, and point `drizzle.config.ts` at the development branch via a server-side env var.

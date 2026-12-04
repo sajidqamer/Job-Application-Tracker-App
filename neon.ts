@@ -10,7 +10,12 @@ export default defineConfig({
       return {};
     }
     if (!branch.exists) {
-      // New non-default branches: auto-expire
+      // Dedicated long-lived dev branch: Stage 8–9 work spans multiple days, so
+      // give it a longer TTL than scratch branches (7d could delete it mid-stage).
+      if (branch.name === "development") {
+        return { ttl: "30d" };
+      }
+      // Other new non-default branches: scratch branches auto-expire
       // Run `neon checkout <name>` to create a new branch with these settings
       return { ttl: "7d" };
     }
