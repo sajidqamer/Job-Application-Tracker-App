@@ -10,16 +10,16 @@
 
 ## 1. Project Status
 
-| Item                | Status                               |
-| ------------------- | ------------------------------------ |
-| Project             | Job Application Tracker              |
-| Platform            | React Native (Expo)                  |
-| Current Part        | Part A — UI-First Development        |
-| Current Stage       | Stage 7 — Applications and Companies |
-| Overall Status      | In Progress                          |
-| Backend Integration | Not Started                          |
-| Backend Platform    | Neon                                 |
-| Authentication      | Neon Managed Better Auth (Part B)    |
+| Item                | Status                            |
+| ------------------- | --------------------------------- |
+| Project             | Job Application Tracker           |
+| Platform            | React Native (Expo)               |
+| Current Part        | Part A — UI-First Development     |
+| Current Stage       | Stage 9 — Profile & Settings      |
+| Overall Status      | In Progress                       |
+| Backend Integration | Not Started                       |
+| Backend Platform    | Neon                              |
+| Authentication      | Neon Managed Better Auth (Part B) |
 
 ### Status Definitions
 
@@ -67,7 +67,7 @@ The AI coding agent must follow these rules throughout development:
 | 4     | Authentication UI (Mock)                                       | Completed           |
 | 5     | Domain Models & Mock Data                                      | Completed           |
 | 6     | Dashboard                                                      | Completed           |
-| 7     | Applications Management (merged with Stage 8 — see note below) | In Progress         |
+| 7     | Applications Management (merged with Stage 8 — see note below) | Completed           |
 | 8     | Companies Management                                           | Merged into Stage 7 |
 | 9     | Profile & Settings                                             | Not Started         |
 | 10    | UI Integration                                                 | Not Started         |
@@ -185,39 +185,39 @@ The AI coding agent must follow these rules throughout development:
 
 > **Reconciliation note (2026-12-04):** The Stage 7 planning package (`specs/2026-12-04-stage-7-applications-and-companies/`) covers both the applications and companies screens in one numbered stage — what this file had previously split as Stage 7 (Applications) and Stage 8 (Companies). The company phases (7.5–7.7) below implement former Stage 8's scope.
 
-- Status: In Progress
+- Status: Completed
 - Planning: Completed (2026-12-04, planning package in `specs/2026-12-04-stage-7-applications-and-companies/`; branch `feature/stage-7-applications-and-companies`)
-- Implementation: In Progress — Groups 1–2 committed (2026-12-04, `feat(7.1):`); Group 3 (add application form) underway
-- Verification: In Progress — Group 1–2 gate passed at commit; full stage gate at closeout
-- Completed date: —
+- Implementation: Completed — plan Groups 1–7 (2026-12-04; `feat(7.1):` … `feat(7.7):` plus per-group fixes)
+- Verification: Completed (2026-12-04 — full gate, structural acceptance checks, DoD-6/7 diff checks; see §6 7.x entry)
+- Completed date: 2026-12-04
 
 **Notes:**
 
 - Applications listing. _(Done in Group 2 — committed as 7.1.)_
 - Search, filters, and sorting. _(Done in Groups 1–2 — composed `list()` repository query + list screen chips; committed as 7.1.)_
-- Add application form. _(Group 3 — in progress.)_
-- Application detail and timeline. _(Planned: plan Group 4.)_
-- Edit and delete application. _(Planned: plan Group 4.)_
-- Status updates and timeline event creation. _(Planned: plan Group 4 — via the atomic `updateStatus`.)_
-- Companies listing and search; add and edit company; company detail; related applications; delete confirmation. _(Planned: plan Groups 5–7 — former Stage 8 scope.)_
-- Verify all application and company interactions. _(Planned: plan Group 8 — closeout acceptance walk.)_
+- Add application form. _(Done in Group 3 — committed as 7.2, incl. company quick-add sheet and the platform-split date picker.)_
+- Application detail and timeline. _(Done in Group 4 — committed as 7.3.)_
+- Edit and delete application. _(Done in Group 4 — delete via `ConfirmationDialog`; the roadmap's detail-only scope means no edit route, per 7.3.2.)_
+- Status updates and timeline event creation. _(Done in Group 4 — via the atomic `updateStatus`; one event per change, history never removed.)_
+- Companies listing and search; add and edit company; company detail; related applications; delete confirmation. _(Done in plan Groups 5–7 — former Stage 8 scope; committed as 7.5/7.6/7.7.)_
+- Verify all application and company interactions. _(Done in Group 8 — full gate + structural acceptance checks; interactive tap-through QA deferred to Stage 11 per the no-emulator fallback.)_
 
 #### Stage 8 — Companies Management
 
-- Status: Merged into Stage 7 (2026-12-04 — see the Stage 7 reconciliation note; company scope is implemented as Stage 7 plan Groups 5–7, phases 7.5–7.7)
+- Status: Completed via Stage 7 (2026-12-04 — see the Stage 7 reconciliation note; company scope was implemented as Stage 7 plan Groups 5–7, phases 7.5–7.7)
 - Planning: Covered by the Stage 7 planning package
-- Implementation: Pending (Stage 7 Groups 5–7)
-- Verification: Pending
-- Completed date: —
+- Implementation: Completed — Stage 7 plan Groups 5–7 (2026-12-04; `feat(7.5):`, `feat(7.6):`, `feat(7.7):`)
+- Verification: Completed — covered by the Stage 7 full gate + acceptance checks (§6 7.x entry)
+- Completed date: 2026-12-04
 
 **Notes:**
 
-- Companies listing and search. _(Planned: Stage 7 plan Group 5.)_
-- Add and edit company. _(Planned: Stage 7 plan Group 6.)_
-- Company detail. _(Planned: Stage 7 plan Group 7.)_
-- Related applications. _(Planned: Stage 7 plan Group 7.)_
-- Delete confirmation. _(Planned: Stage 7 plan Group 7 — guarded delete with the typed result.)_
-- Verify company/application relationships. _(Planned: Stage 7 plan Group 8 closeout.)_
+- Companies listing and search. _(Done: Stage 7 plan Group 5 — two-column grid, derived counts via `summarizeCompanies`.)_
+- Add and edit company. _(Done: Stage 7 plan Group 6 — one shared form across the add modal and edit push route.)_
+- Company detail. _(Done: Stage 7 plan Group 7 — stats tiles + related applications list.)_
+- Related applications. _(Done: Stage 7 plan Group 7 — `ApplicationCard` rows navigating to application detail.)_
+- Delete confirmation. _(Done: Stage 7 plan Group 7 — guarded delete with the typed `has_applications` result rendered as an inline notice.)_
+- Verify company/application relationships. _(Done: Stage 7 plan Group 8 closeout.)_
 
 #### Stage 9 — Profile & Settings
 
@@ -371,34 +371,85 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------------- |
-| Current Stage     | Stage 7 — Applications and Companies                                                     |
-| Current Phase     | Group 4 — Application detail: timeline, status update, delete (roadmap Phase 7.3 + 7.4)  |
-| Phase Objective   | Detail hook, timeline component, detail screen with status sheet + delete (`feat(7.3):`) |
-| Phase Status      | Not Started (next)                                                                       |
-| Started Date      | —                                                                                        |
-| Target Completion | 2026-12-04                                                                               |
-| Completed Date    | —                                                                                        |
+| Field             | Value                                      |
+| ----------------- | ------------------------------------------ |
+| Current Stage     | Stage 9 — Profile & Settings               |
+| Current Phase     | Planning — not started                     |
+| Phase Objective   | Plan Stage 9 before implementing any phase |
+| Phase Status      | Not Started (next)                         |
+| Started Date      | —                                          |
+| Target Completion | —                                          |
+| Completed Date    | —                                          |
 
 ### Current Phase Tasks
 
-Stage 7 branch `feature/stage-7-applications-and-companies`, plan `specs/2026-12-04-stage-7-applications-and-companies/plan.md`:
+Stage 7 branch `feature/stage-7-applications-and-companies`, plan `specs/2026-12-04-stage-7-applications-and-companies/plan.md` — **all complete**:
 
 - [x] Group 1 — Repository surface + shared primitives (`feat(7.1):`).
 - [x] Group 2 — Applications list screen (`feat(7.1):`).
 - [x] Group 3 — Add application form (`feat(7.2):`).
-- [ ] Group 4 — Application detail: timeline, status update, delete (`feat(7.3):`) — **next**.
-- [ ] Group 5 — Companies list (`feat(7.5):`).
-- [ ] Group 6 — Company add and edit (`feat(7.6):`).
-- [ ] Group 7 — Company detail + safe delete (`feat(7.7):`).
-- [ ] Group 8 — Stage closeout (`docs(7.x):`).
+- [x] Group 4 — Application detail: timeline, status update, delete (`feat(7.3):`).
+- [x] Group 5 — Companies list (`feat(7.5):`).
+- [x] Group 6 — Company add and edit (`feat(7.6):`).
+- [x] Group 7 — Company detail + safe delete (`feat(7.7):`).
+- [x] Group 8 — Stage closeout (`docs(7.x):`).
 
 ---
 
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 7.x — Stage closeout: implementation roll-up, verification, documentation (plan Group 8)
+
+- Status: Completed
+- Started: 2026-12-04
+- Completed: 2026-12-04
+- Objective: Stage 7 verified, documented, and ready to merge.
+
+**Implemented (roll-up of plan Groups 4–7, committed as 7.3/7.5/7.6/7.7):**
+
+- `src/features/applications/` — `use-application-detail.ts` (loads application + events + company lookup in one `Promise.all`; `updateStatus` via the repository's atomic method then refetch; not-found surfaced as `application === null`), `timeline.tsx` (presentational vertical timeline, `EVENT_ICONS[eventType] ?? Circle` per D5, empty "No activity yet" row).
+- `src/app/applications/[id].tsx` — `ScreenHeader` composed with a trailing destructive trash icon (not extended); detail block (logo, title, company, `StatusBadge`, meta rows, salary-or-"—" per D7, notes card, quick links when URLs present); status sheet (`BottomSheet` + `RadioSelector`); `ConfirmationDialog` delete → `router.back()`.
+- `src/features/companies/use-companies-list.ts` + `(tabs)/companies.tsx` — injectable repos, `summarizeCompanies` in `useMemo`, name-only client search (documented choice: repo `search` + separate `getAll` would double-fetch), two-column `CompanyCard` grid (final form: exact 50/50 flexBasis cells), both empty states.
+- `src/features/companies/{use-company-form,company-form}.tsx` + `companies/add.tsx` + `companies/edit/[id].tsx` — one shared RHF form (7.6 "edit reuses the form"), edit prefilled from the loaded record.
+- `src/features/companies/use-company-detail.ts` + `companies/[id].tsx` — company + `getApplicationsByCompany` load, counts derived (D7: interview count from `status === "interview"`), guarded `deleteCompany()` returning the typed result; `{ ok: false, reason: "has_applications" }` renders an inline notice and keeps the company — never caught as an exception.
+- Follow-up fixes per group: header title width bound so the delete icon stays on-screen (7.3), companies-grid column iterations (7.5 — final: exact 50/50), Android keyboard/sheet fixes landed under 7.2, danger-red + borderless header icons (7.7).
+
+**Closeout verification (this phase):**
+
+- Full gate: `npx tsc --noEmit`, `npx expo lint`, `npx prettier --check src specs` all clean. (Repo-wide `prettier --check .` flags only `.claude/settings.json` — a local tooling config whose formatting issue pre-exists on `master`; not project source and untouched by this branch's diff.)
+- Backend-artifact grep: green — all `neon`/`Better Auth` hits in `src/` pre-exist on `master` as doc-comments naming the Part B swap ("no Better Auth", "Neon-backed", "`neon/` implementations in Part B"); no code or package references.
+- Mock-data-import grep: `@/lib/mock/data` imported only by `src/repositories/mock/*` — no `src/app` / `src/components` / `src/features` file touches fixtures.
+- DoD-6/7 `master...HEAD` diff: `package.json` untouched (zero new deps); no unrelated screens — the only pre-Stage-7 file touches are the sanctioned `home.tsx` helper import swap and the dashboard hook's focus-refetch addition, plus shared components extended for Stage 7 needs (Button icon styling, BottomSheet `Animated` rework, Screen keyboard-avoidance note).
+- Structural acceptance checks: no `applications/edit` route (7.3.2 — detail read-only apart from status); the detail hook's only status path is atomic `updateStatus` (no `update` call — 7.3.4); `ConfirmationDialog` present in both detail screens (7.4.1 / 7.7.3); dev-only `/date-picker` probe route deleted per its own header comment (Group 3 risk check resolved).
+- Interactive acceptance walk (tap-through of every flow, empty-state matrix on a fresh repository, dashboard mutation regression) deferred to Stage 11 per the §8 no-emulator fallback; the group-level route walks and bundle evidence were recorded at each `feat(7.x)` commit.
+
+**Files Created:**
+
+- None (documentation phase — implementation files listed above were created in Groups 4–7)
+
+**Files Modified:**
+
+- `src/app/(dev)/date-picker.tsx` (deleted — probe vehicle retired)
+- `specs/progress.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass (src + specs; the `.claude/settings.json` warning pre-exists on master).
+- Structural acceptance checks: all pass (listed above).
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- None new — Stage 7 decisions D1–D7 were recorded in §7 during implementation.
+
+**Git Commit:**
+
+- `docs(7.x):` (this commit)
 
 #### 7.2 — Add application form (plan Group 3)
 
@@ -1944,14 +1995,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                         |
-| -------------------- | ----------------------------------------------------- |
-| Last Completed Stage | Stage 6 — Dashboard                                   |
-| Last Completed Phase | 7.2 — Add application form                            |
-| Current Stage        | Stage 7 — Applications and Companies (merged)         |
-| Current Phase        | Group 4 — Application detail / timeline (7.3)         |
-| Next Action          | Implement the detail screen + timeline (`feat(7.3):`) |
-| Active Blockers      | None                                                  |
-| Last Updated         | 2026-12-04                                            |
+| Item                 | Current Value                                       |
+| -------------------- | --------------------------------------------------- |
+| Last Completed Stage | Stage 7 — Applications and Companies (merged 7+8)   |
+| Last Completed Phase | 7.x — Stage closeout                                |
+| Current Stage        | Stage 9 — Profile & Settings                        |
+| Current Phase        | Planning — not started                              |
+| Next Action          | Plan Stage 9 (planning package + roadmap Phase 9.x) |
+| Active Blockers      | None                                                |
+| Last Updated         | 2026-12-04                                          |
 
-**Next milestone:** Stage 7 in progress on `feature/stage-7-applications-and-companies`. The Stage 7 planning package merges former Stage 8 (Companies) into this stage — see the reconciliation note in the Stage 7 log. Phase 7.1 shipped the composed repository `list()`/`getEventsByApplication` surface, the shared list primitives (`FilterChips`, `ScreenTitleHeader`, domain labels/summary), and the applications list screen with search, 5-chip status filter, sort, and both empty states; the dashboard hook gained a silent focus refetch. In flight: the add-application form (RHF + Zod schema, company select sheet with mid-form quick-add, native date-picker sheet). Remaining: detail/timeline/status/delete (7.3), companies list (7.5), company add/edit (7.6), company detail + safe delete (7.7), closeout walk (7.x).
+**Next milestone:** Stage 7 (merged with former Stage 8) is complete on `feature/stage-7-applications-and-companies` and ready to merge after review. It shipped: the composed repository `list()`/`getEventsByApplication` surface and shared list primitives; the applications list with search/5-chip filter/sort and both empty states; the add-application form with mid-form company quick-add and the platform-split date picker; application detail with timeline, atomic status updates, and confirmed delete; the companies list with derived counts; one shared company add/edit form; and company detail with related applications and the guarded typed-result delete. Interactive tap-through QA (forms, empty-state matrix on a fresh repository, dashboard mutation regression) is deferred to Stage 11 per the no-emulator fallback. Next: plan Stage 9 — Profile & Settings.
