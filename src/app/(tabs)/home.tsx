@@ -20,7 +20,7 @@ import {
   initialsOf,
 } from "@/domain/application";
 import { firstNameOf, getGreeting } from "@/domain/dashboard";
-import { useMockSession } from "@/features/auth";
+import { useSession } from "@/features/auth";
 import { ActivityChart, useDashboardData } from "@/features/dashboard";
 import { colors, space, typography } from "@/theme";
 import type { Application } from "@/types";
@@ -55,7 +55,7 @@ function RecentApplicationRow({
 /** Home dashboard — Stage 6, roadmap Phase 6.1. */
 export default function HomeScreen() {
   const router = useRouter();
-  const session = useMockSession();
+  const { session } = useSession();
   const {
     applications,
     metrics,
@@ -68,9 +68,10 @@ export default function HomeScreen() {
   } = useDashboardData();
 
   // D7: greeting bucket from the clock; the first name comes from the
-  // signed-in mock session, with the profile fixture as backup.
+  // real session (Phase 8.3), with the profile fixture as backup while
+  // screens still read mock repositories (D1).
   const greeting = getGreeting(NOW);
-  const sessionName = session.session?.name ?? profile?.fullName ?? "";
+  const sessionName = session?.name ?? profile?.fullName ?? "";
   const avatarInitials =
     firstNameOf(profile?.fullName ?? sessionName).slice(0, 1) ||
     firstNameOf(sessionName).slice(0, 1);

@@ -1,10 +1,13 @@
 /**
  * Sign-up — Stage 4, Phase 4.1b (restored 2026-12-03, user decision).
  *
- * Mock sign-up mirroring the sign-in pattern: name, email, password with
- * visibility toggle, and confirmation. Submit signs in the mock session
- * with the entered name/email and enters the tabs.
+ * Registration mirroring the sign-in pattern: name, email, password with
+ * visibility toggle, and confirmation. Phase 8.3: the submit now registers
+ * against the auth Neon Function through the real session hook; markup and
+ * visuals are unchanged from the Stage 4 mock apart from an error line
+ * that only renders on an auth failure.
  */
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -16,7 +19,7 @@ import { AuthShell } from "@/components/layout/auth-shell";
 import { Button } from "@/components/ui";
 import { TextField } from "@/components/ui/text-input";
 import { PasswordInput } from "@/components/ui/password-input";
-import { useMockSession } from "@/features/auth";
+import { useSession } from "@/features/auth";
 
 const signUpSchema = z
   .object({
@@ -34,7 +37,8 @@ type SignUpFormValues = z.infer<typeof signUpSchema>;
 
 export default function SignUpScreen() {
   const router = useRouter();
-  const { signIn } = useMockSession();
+  const { signUp } = useSession();
+  const [authError, setAuthError] = useState<string | null>(null);
   const {
     control,
     handleSubmit,
@@ -45,7 +49,16 @@ export default function SignUpScreen() {
   });
 
   const onSubmit = handleSubmit(async (values) => {
-    signIn({ name: values.name, email: values.email });
+    setAuthError(null);
+    const result = await signUp({
+      name: values.name,
+      email: values.email,
+      password: values.password,
+    });
+    if (!result.ok) {
+      setAuthError(result.message);
+      return;
+    }
     router.replace("/home");
   });
 
@@ -123,6 +136,7 @@ export default function SignUpScreen() {
         onPress={onSubmit}
         loading={isSubmitting}
       />
+      {authError ? <Text style={styles.authError}>{authError}</Text> : null}
       <View style={styles.footer}>
         <Text style={styles.footerText}>Already have an account?</Text>
         <Button variant="ghost" label="Sign In" onPress={() => router.back()} />
@@ -132,6 +146,11 @@ export default function SignUpScreen() {
 }
 
 const styles = StyleSheet.create({
+  authError: {
+    ...typography.caption,
+    color: colors.destructive.text,
+    textAlign: "center",
+  },
   footer: {
     flexDirection: "row",
     alignItems: "center",

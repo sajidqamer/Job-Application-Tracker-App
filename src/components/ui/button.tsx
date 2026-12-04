@@ -143,7 +143,10 @@ export function Button({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={labelColors[variant]} size="small" />
+        // Loading is a disabled state, so the fill flips to the light muted
+        // surface — the inverse (white) label color would disappear on it.
+        // The purple accent stays legible on that surface for every variant.
+        <ActivityIndicator color={colors.primary.default} size="small" />
       ) : variant === "iconButton" || variant === "iconGhost" ? (
         IconSource ? (
           <Icon icon={IconSource} size="md" color={resolvedIconColor} />
