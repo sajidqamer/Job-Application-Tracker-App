@@ -8,7 +8,6 @@
  * Part B (Phase 9.3).
  */
 import { StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
 import { LogOut } from "lucide-react-native";
 import { colors, space, typography } from "@/theme";
 import { Screen } from "@/components/layout";
@@ -25,12 +24,14 @@ function initialsOf(name: string): string {
 }
 
 export default function ProfileScreen() {
-  const router = useRouter();
   const { session, signOut } = useSession();
 
+  // The sign-out navigation is owned by the tab-group guard: once the
+  // session clears, the guard redirects to sign-in (the same path that
+  // covers deep links and session expiration). Navigating here as well
+  // raced the guard and remounted sign-in twice — a visible flash.
   const handleSignOut = async () => {
     await signOut();
-    router.replace("/sign-in");
   };
 
   return (
