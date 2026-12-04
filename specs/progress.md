@@ -243,12 +243,14 @@ The AI coding agent must follow these rules throughout development:
 #### Stage 8 — Neon Foundation and Authentication
 
 - Status: Not Started
-- Planning: Not Started
+- Planning: In Progress (2026-12-04, planning package in `specs/2026-12-04-stage-8-neon-foundation-auth/`; branch `feature/stage-8-neon-foundation-auth`)
 - Implementation: Not Started
 - Verification: Not Started
 - Completed date: —
 
 **Notes:**
+
+> **Working-tree fold-in (2026-12-04, user decision):** pre-existing uncommitted Neon CLI init artifacts on master (`neon.ts` with `auth: false`, `@neon/config` + `@neon/env` deps, `.neon` gitignore entry) were folded into the Stage 8 branch as the opening `chore(8.1):` commit rather than landing on master directly. `.claude/settings.json` remains uncommitted local tooling config.
 
 - Phase 8.1 — Neon setup: connect Neon MCP and verify the connection; create/select the Neon project and region with a development branch separate from production.
 - Phase 8.2 — Database schema and migrations: Drizzle ORM for the Neon Functions runtime; tables for profiles, companies, applications, and application events; versioned migrations; credentials server-side; Zod request/response validation.
