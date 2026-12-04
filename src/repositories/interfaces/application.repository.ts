@@ -8,6 +8,8 @@
 
 import type {
   Application,
+  ApplicationEvent,
+  ApplicationListOptions,
   ApplicationSortOrder,
   ApplicationStatus,
   ApplicationStatusFilter,
@@ -58,4 +60,21 @@ export interface ApplicationRepository {
    * the owning side's repository is the natural home (plan Group 3 decision).
    */
   getApplicationsByCompany(companyId: string): Promise<Application[]>;
+
+  /**
+   * Composed list query (Stage 7, plan D1): one call applies search, status
+   * filter, and sort in a single pass. Stage 5's `search`, `filterByStatus`,
+   * and `sortBy` each read the full underlying table independently and do
+   * not compose — chaining them loses earlier steps. This mirrors the
+   * applications-list requirements (roadmap Phases 7.1/9.1); Part B
+   * implements it 1:1 as one endpoint.
+   */
+  list(options?: ApplicationListOptions): Promise<Application[]>;
+
+  /**
+   * Chronological timeline events for one application, ascending by
+   * `occurredAt` — the Phase 7.3 timeline read. Roadmap Phase 9.1 plans a
+   * timeline retrieve API, so the read belongs on the interface (plan D1).
+   */
+  getEventsByApplication(applicationId: string): Promise<ApplicationEvent[]>;
 }

@@ -11,13 +11,25 @@
  * Consumer rule (plan Group 4 gate): UI under src/app, src/components and
  * src/features imports this only through the repository interface — never
  * `@/lib/mock/data/*` directly.
+ *
+ * Stage 7 (plan Group 1, D1): `list()` composes status filter + search +
+ * sort in one pass; `search`/`filterByStatus`/`sortBy` are one-line
+ * delegates to it with behavior identical to Stage 5. Search reads the
+ * live company list (via `getCompaniesSnapshot`) so quick-added companies
+ * are searchable by name. `getEventsByApplication` is the chronological
+ * Phase 7.3 timeline read.
  */
 
-import type { Application, ApplicationEvent, ApplicationStatus } from "@/types";
+import type {
+  Application,
+  ApplicationEvent,
+  ApplicationListOptions,
+  ApplicationStatus,
+} from "@/types";
 import type { ApplicationRepository } from "@/repositories/interfaces";
 import { mockApplications } from "@/lib/mock/data/applications";
-import { mockCompanies } from "@/lib/mock/data/companies";
 import { mockTimelineEvents } from "@/lib/mock/data/timeline-events";
+import { getCompaniesSnapshot } from "./company.mock";
 import { nextApplicationId, nextEventId, resetApplicationState } from "./state";
 
 const now = () => new Date().toISOString();
@@ -43,11 +55,36 @@ let events: ApplicationEvent[] = structuredClone(mockTimelineEvents);
 
 const deepCopy = <T>(value: T): T => structuredClone(value);
 
-/** Company names for search — read-only use of the company fixtures. */
-let companies: { id: string; name: string }[] = deepCopy(mockCompanies);
-
 const compareByAppliedAt = (a: Application, b: Application) =>
   new Date(a.appliedAt).getTime() - new Date(b.appliedAt).getTime();
+
+/**
+ * Composed list query (plan D1) — one pass over the in-memory array:
+ * status filter → search (job title + company name, case-insensitive) →
+ * sort. An omitted `sort` leaves the natural (fixture) order, which keeps
+ * the Stage 5 delegate behavior identical. Reads the live company list so
+ * quick-added companies are searchable by name (plan Group 1).
+ */
+function listApplications(options?: ApplicationListOptions): Application[] {
+  const { query = "", status = "all", sort } = options ?? {};
+  const needle = query.trim().toLowerCase();
+  const companyNameById = new Map(
+    getCompaniesSnapshot().map((company) => [company.id, company.name.toLowerCase()]),
+  );
+  const result = applications
+    .filter((a) => status === "all" || a.status === status)
+    .filter(
+      (a) =>
+        needle === "" ||
+        a.jobTitle.toLowerCase().includes(needle) ||
+        (companyNameById.get(a.companyId) ?? "").includes(needle),
+    );
+  if (sort === "most_recent" || sort === "oldest") {
+    result.sort(compareByAppliedAt);
+    if (sort === "most_recent") result.reverse();
+  }
+  return deepCopy(result);
+}
 
 /** Current applications-per-company count — consumed by the company mock's delete guard. */
 export function countApplicationsByCompany(companyId: string): number {
@@ -119,33 +156,31 @@ export const mockApplicationRepository: ApplicationRepository = {
   },
 
   async search(query) {
-    const needle = query.trim().toLowerCase();
-    if (needle === "") return deepCopy(applications);
-    const companyNameById = new Map(companies.map((c) => [c.id, c.name.toLowerCase()]));
-    return deepCopy(
-      applications.filter(
-        (a) =>
-          a.jobTitle.toLowerCase().includes(needle) ||
-          (companyNameById.get(a.companyId) ?? "").includes(needle),
-      ),
-    );
+    return listApplications({ query });
   },
 
   async filterByStatus(status) {
-    const filtered =
-      status === "all" ? applications : applications.filter((a) => a.status === status);
-    return deepCopy(filtered);
+    return listApplications({ status });
   },
 
   async sortBy(order) {
-    const sorted: Application[] = [...applications];
-    sorted.sort(compareByAppliedAt);
-    if (order === "most_recent") sorted.reverse();
-    return deepCopy(sorted);
+    return listApplications({ sort: order });
   },
 
   async getApplicationsByCompany(companyId) {
     return deepCopy(applications.filter((a) => a.companyId === companyId));
+  },
+
+  async list(options) {
+    return listApplications(options);
+  },
+
+  async getEventsByApplication(applicationId) {
+    return deepCopy(
+      events
+        .filter((event) => event.applicationId === applicationId)
+        .sort((a, b) => new Date(a.occurredAt).getTime() - new Date(b.occurredAt).getTime()),
+    );
   },
 };
 

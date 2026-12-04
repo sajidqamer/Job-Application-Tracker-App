@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { colors, padding } from "@/theme";
+import { colors, padding, space } from "@/theme";
 
 type ScreenProps = {
   /** Render children in a ScrollView (content grows beyond the viewport). */
@@ -18,8 +18,11 @@ type ScreenProps = {
   noPadding?: boolean;
   /**
    * Keep content reachable above the keyboard. iOS pads by the keyboard
-   * height; Android uses the KAV "height" behavior (resize-like), since
-   * the system resize mode is not guaranteed in Expo Go / all builds.
+   * height (RN has no system resize on iOS). Android gets no KAV layer:
+   * Expo's default `softwareKeyboardLayoutMode: resize` (app.json unset)
+   * already shrinks the window, and the system scrolls the focused input
+   * into view inside the ScrollView. An extra KAV "height" layer here
+   * fights the resize and leaves text hidden behind the keypad.
    */
   keyboardAvoiding?: boolean;
   /** Applied to the inner content container (after the base screen styles). */
@@ -44,15 +47,18 @@ export function Screen({
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
 
+  // The system insets alone leave content cramped: flush under the status
+  // bar and (on devices whose window stops above the nav area, where the
+  // bottom inset reads 0) flush against the tab bar. So the screen always
+  // adds one `space.lg` of its own beyond the insets.
   const insetsStyle: StyleProp<ViewStyle> = {
-    paddingTop: insets.top,
-    paddingBottom: insets.bottom,
+    paddingTop: insets.top + space.lg,
+    paddingBottom: insets.bottom + space.lg,
   };
 
-  if (keyboardAvoiding) {
-    const behavior = Platform.OS === "ios" ? "padding" : "height";
+  if (keyboardAvoiding && Platform.OS === "ios") {
     children = (
-      <KeyboardAvoidingView style={styles.flex} behavior={behavior}>
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         {children}
       </KeyboardAvoidingView>
     );

@@ -25,6 +25,7 @@ export { SectionHeading } from "./section-heading";
 export { BackButton } from "./back-button";
 export { Toggle } from "./toggle";
 export { Checkbox } from "./checkbox";
+export { FilterChips, type FilterChip } from "./filter-chips";
 export { RadioSelector, type RadioOption } from "./radio-selector";
 export { Modal } from "./modal";
 export { BottomSheet } from "./bottom-sheet";

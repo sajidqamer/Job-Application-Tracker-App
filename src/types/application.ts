@@ -45,3 +45,16 @@ export type ApplicationSortOrder = "most_recent" | "oldest";
 
 /** Status filters supported by the applications repository (roadmap Phase 7.1). */
 export type ApplicationStatusFilter = ApplicationStatus | "all";
+
+/**
+ * Options for the applications repository's composed list query (Stage 7,
+ * plan D1). All fields optional; an omitted field disables that step.
+ */
+export interface ApplicationListOptions {
+  /** Case-insensitive search across job title and company name ("" disables search). */
+  query?: string;
+  /** Status filter ("all" disables the filter). */
+  status?: ApplicationStatusFilter;
+  /** Sort by appliedAt (omitted leaves the repository's natural order). */
+  sort?: ApplicationSortOrder;
+}

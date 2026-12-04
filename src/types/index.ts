@@ -14,6 +14,7 @@ export type {
   UpdateApplicationInput,
   ApplicationSortOrder,
   ApplicationStatusFilter,
+  ApplicationListOptions,
 } from "./application";
 export type { Company, CreateCompanyInput, UpdateCompanyInput } from "./company";
 export type { ApplicationEvent, CreateApplicationEventInput } from "./application-event";

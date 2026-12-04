@@ -19,6 +19,17 @@ let companies: Company[] = structuredClone(mockCompanies);
 
 const deepCopy = <T>(value: T): T => structuredClone(value);
 
+/**
+ * Snapshot of the live company state — Stage 7, plan Group 1. Consumed by
+ * the application mock's search so quick-added companies are searchable by
+ * name. The reverse cross-module import of `countApplicationsByCompany`
+ * makes this a module cycle; it is safe because both helpers are called
+ * only after both modules finish evaluating (never at module top level).
+ */
+export function getCompaniesSnapshot(): Company[] {
+  return deepCopy(companies);
+}
+
 export const mockCompanyRepository: CompanyRepository = {
   async getAll() {
     return deepCopy(companies);

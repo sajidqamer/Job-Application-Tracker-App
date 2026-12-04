@@ -10,16 +10,16 @@
 
 ## 1. Project Status
 
-| Item                | Status                             |
-| ------------------- | ---------------------------------- |
-| Project             | Job Application Tracker            |
-| Platform            | React Native (Expo)                |
-| Current Part        | Part A — UI-First Development      |
-| Current Stage       | Stage 4 — Authentication UI (Mock) |
-| Overall Status      | In Progress                        |
-| Backend Integration | Not Started                        |
-| Backend Platform    | Neon                               |
-| Authentication      | Neon Managed Better Auth (Part B)  |
+| Item                | Status                            |
+| ------------------- | --------------------------------- |
+| Project             | Job Application Tracker           |
+| Platform            | React Native (Expo)               |
+| Current Part        | Part A — UI-First Development     |
+| Current Stage       | Stage 9 — Profile & Settings      |
+| Overall Status      | In Progress                       |
+| Backend Integration | Not Started                       |
+| Backend Platform    | Neon                              |
+| Authentication      | Neon Managed Better Auth (Part B) |
 
 ### Status Definitions
 
@@ -58,20 +58,20 @@ The AI coding agent must follow these rules throughout development:
 
 **Goal:** Complete the entire mobile application UI and its interactions using realistic mock data before beginning backend integration.
 
-| Stage | Description               | Status      |
-| ----- | ------------------------- | ----------- |
-| 0     | Project Foundation        | Completed   |
-| 1     | Design System             | Completed   |
-| 2     | Shared UI Components      | Completed   |
-| 3     | Navigation & App Shell    | Completed   |
-| 4     | Authentication UI (Mock)  | Completed   |
-| 5     | Domain Models & Mock Data | Completed   |
-| 6     | Dashboard                 | Not Started |
-| 7     | Applications Management   | Not Started |
-| 8     | Companies Management      | Not Started |
-| 9     | Profile & Settings        | Not Started |
-| 10    | UI Integration            | Not Started |
-| 11    | UI QA & Completion Review | Not Started |
+| Stage | Description                                                    | Status              |
+| ----- | -------------------------------------------------------------- | ------------------- |
+| 0     | Project Foundation                                             | Completed           |
+| 1     | Design System                                                  | Completed           |
+| 2     | Shared UI Components                                           | Completed           |
+| 3     | Navigation & App Shell                                         | Completed           |
+| 4     | Authentication UI (Mock)                                       | Completed           |
+| 5     | Domain Models & Mock Data                                      | Completed           |
+| 6     | Dashboard                                                      | Completed           |
+| 7     | Applications Management (merged with Stage 8 — see note below) | Completed           |
+| 8     | Companies Management                                           | Merged into Stage 7 |
+| 9     | Profile & Settings                                             | Not Started         |
+| 10    | UI Integration                                                 | Not Started         |
+| 11    | UI QA & Completion Review                                      | Not Started         |
 
 ### Stage Completion Log
 
@@ -181,40 +181,43 @@ The AI coding agent must follow these rules throughout development:
 - Implement recent applications and activity visualization. _(Planned: recent list from `sortBy("most_recent")`; 7/30-day activity chart via `react-native-gifted-charts` — the stage's only new dependency.)_
 - Verify dashboard updates when application data changes. _(Planned: dev-only mutation smoke exercise, removed after the run — plan.md Group 5.)_
 
-#### Stage 7 — Applications Management
+#### Stage 7 — Applications Management (merged with Stage 8 — Applications and Companies)
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
+> **Reconciliation note (2026-12-04):** The Stage 7 planning package (`specs/2026-12-04-stage-7-applications-and-companies/`) covers both the applications and companies screens in one numbered stage — what this file had previously split as Stage 7 (Applications) and Stage 8 (Companies). The company phases (7.5–7.7) below implement former Stage 8's scope.
+
+- Status: Completed
+- Planning: Completed (2026-12-04, planning package in `specs/2026-12-04-stage-7-applications-and-companies/`; branch `feature/stage-7-applications-and-companies`)
+- Implementation: Completed — plan Groups 1–7 (2026-12-04; `feat(7.1):` … `feat(7.7):` plus per-group fixes)
+- Verification: Completed (2026-12-04 — full gate, structural acceptance checks, DoD-6/7 diff checks; see §6 7.x entry)
+- Completed date: 2026-12-04
 
 **Notes:**
 
-- Applications listing.
-- Search, filters, and sorting.
-- Add application form.
-- Application detail and timeline.
-- Edit and delete application.
-- Status updates and timeline event creation.
-- Verify all application interactions.
+- Applications listing. _(Done in Group 2 — committed as 7.1.)_
+- Search, filters, and sorting. _(Done in Groups 1–2 — composed `list()` repository query + list screen chips; committed as 7.1.)_
+- Add application form. _(Done in Group 3 — committed as 7.2, incl. company quick-add sheet and the platform-split date picker.)_
+- Application detail and timeline. _(Done in Group 4 — committed as 7.3.)_
+- Edit and delete application. _(Done in Group 4 — delete via `ConfirmationDialog`; the roadmap's detail-only scope means no edit route, per 7.3.2.)_
+- Status updates and timeline event creation. _(Done in Group 4 — via the atomic `updateStatus`; one event per change, history never removed.)_
+- Companies listing and search; add and edit company; company detail; related applications; delete confirmation. _(Done in plan Groups 5–7 — former Stage 8 scope; committed as 7.5/7.6/7.7.)_
+- Verify all application and company interactions. _(Done in Group 8 — full gate + structural acceptance checks; interactive tap-through QA deferred to Stage 11 per the no-emulator fallback.)_
 
 #### Stage 8 — Companies Management
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
+- Status: Completed via Stage 7 (2026-12-04 — see the Stage 7 reconciliation note; company scope was implemented as Stage 7 plan Groups 5–7, phases 7.5–7.7)
+- Planning: Covered by the Stage 7 planning package
+- Implementation: Completed — Stage 7 plan Groups 5–7 (2026-12-04; `feat(7.5):`, `feat(7.6):`, `feat(7.7):`)
+- Verification: Completed — covered by the Stage 7 full gate + acceptance checks (§6 7.x entry)
+- Completed date: 2026-12-04
 
 **Notes:**
 
-- Companies listing and search.
-- Add and edit company.
-- Company detail.
-- Related applications.
-- Delete confirmation.
-- Verify company/application relationships.
+- Companies listing and search. _(Done: Stage 7 plan Group 5 — two-column grid, derived counts via `summarizeCompanies`.)_
+- Add and edit company. _(Done: Stage 7 plan Group 6 — one shared form across the add modal and edit push route.)_
+- Company detail. _(Done: Stage 7 plan Group 7 — stats tiles + related applications list.)_
+- Related applications. _(Done: Stage 7 plan Group 7 — `ApplicationCard` rows navigating to application detail.)_
+- Delete confirmation. _(Done: Stage 7 plan Group 7 — guarded delete with the typed `has_applications` result rendered as an inline notice.)_
+- Verify company/application relationships. _(Done: Stage 7 plan Group 8 closeout.)_
 
 #### Stage 9 — Profile & Settings
 
@@ -368,32 +371,170 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                                             |
-| ----------------- | --------------------------------------------------------------------------------- |
-| Current Stage     | Stage 6 — Dashboard                                                               |
-| Current Phase     | Group 6 — Stage closeout: verification and documentation (plan Group 6)           |
-| Phase Objective   | Full gate, boot verification, DoD-6/7 checks, progress.md closeout (`docs(6.x):`) |
-| Phase Status      | Completed                                                                         |
-| Started Date      | 2026-12-03                                                                        |
-| Target Completion | 2026-12-03                                                                        |
-| Completed Date    | 2026-12-04                                                                        |
+| Field             | Value                                      |
+| ----------------- | ------------------------------------------ |
+| Current Stage     | Stage 9 — Profile & Settings               |
+| Current Phase     | Planning — not started                     |
+| Phase Objective   | Plan Stage 9 before implementing any phase |
+| Phase Status      | Not Started (next)                         |
+| Started Date      | —                                          |
+| Target Completion | —                                          |
+| Completed Date    | —                                          |
 
 ### Current Phase Tasks
 
-Stage 6 branch `feature/stage-6-dashboard`, plan `specs/2026-12-03-stage-6-dashboard/plan.md`:
+Stage 7 branch `feature/stage-7-applications-and-companies`, plan `specs/2026-12-04-stage-7-applications-and-companies/plan.md` — **all complete**:
 
-- [x] Group 1 — Dashboard domain logic.
-- [x] Group 2 — Dashboard feature hooks.
-- [x] Group 3 — Dashboard layout and metrics (`feat(6.1):`).
-- [x] Group 4 — Activity chart.
-- [x] Group 5 — Data integration and mutation responsiveness (`feat(6.2):`).
-- [x] Group 6 — Stage closeout (`docs(6.x):`).
+- [x] Group 1 — Repository surface + shared primitives (`feat(7.1):`).
+- [x] Group 2 — Applications list screen (`feat(7.1):`).
+- [x] Group 3 — Add application form (`feat(7.2):`).
+- [x] Group 4 — Application detail: timeline, status update, delete (`feat(7.3):`).
+- [x] Group 5 — Companies list (`feat(7.5):`).
+- [x] Group 6 — Company add and edit (`feat(7.6):`).
+- [x] Group 7 — Company detail + safe delete (`feat(7.7):`).
+- [x] Group 8 — Stage closeout (`docs(7.x):`).
 
 ---
 
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 7.x — Stage closeout: implementation roll-up, verification, documentation (plan Group 8)
+
+- Status: Completed
+- Started: 2026-12-04
+- Completed: 2026-12-04
+- Objective: Stage 7 verified, documented, and ready to merge.
+
+**Implemented (roll-up of plan Groups 4–7, committed as 7.3/7.5/7.6/7.7):**
+
+- `src/features/applications/` — `use-application-detail.ts` (loads application + events + company lookup in one `Promise.all`; `updateStatus` via the repository's atomic method then refetch; not-found surfaced as `application === null`), `timeline.tsx` (presentational vertical timeline, `EVENT_ICONS[eventType] ?? Circle` per D5, empty "No activity yet" row).
+- `src/app/applications/[id].tsx` — `ScreenHeader` composed with a trailing destructive trash icon (not extended); detail block (logo, title, company, `StatusBadge`, meta rows, salary-or-"—" per D7, notes card, quick links when URLs present); status sheet (`BottomSheet` + `RadioSelector`); `ConfirmationDialog` delete → `router.back()`.
+- `src/features/companies/use-companies-list.ts` + `(tabs)/companies.tsx` — injectable repos, `summarizeCompanies` in `useMemo`, name-only client search (documented choice: repo `search` + separate `getAll` would double-fetch), two-column `CompanyCard` grid (final form: exact 50/50 flexBasis cells), both empty states.
+- `src/features/companies/{use-company-form,company-form}.tsx` + `companies/add.tsx` + `companies/edit/[id].tsx` — one shared RHF form (7.6 "edit reuses the form"), edit prefilled from the loaded record.
+- `src/features/companies/use-company-detail.ts` + `companies/[id].tsx` — company + `getApplicationsByCompany` load, counts derived (D7: interview count from `status === "interview"`), guarded `deleteCompany()` returning the typed result; `{ ok: false, reason: "has_applications" }` renders an inline notice and keeps the company — never caught as an exception.
+- Follow-up fixes per group: header title width bound so the delete icon stays on-screen (7.3), companies-grid column iterations (7.5 — final: exact 50/50), Android keyboard/sheet fixes landed under 7.2, danger-red + borderless header icons (7.7).
+
+**Closeout verification (this phase):**
+
+- Full gate: `npx tsc --noEmit`, `npx expo lint`, `npx prettier --check src specs` all clean. (Repo-wide `prettier --check .` flags only `.claude/settings.json` — a local tooling config whose formatting issue pre-exists on `master`; not project source and untouched by this branch's diff.)
+- Backend-artifact grep: green — all `neon`/`Better Auth` hits in `src/` pre-exist on `master` as doc-comments naming the Part B swap ("no Better Auth", "Neon-backed", "`neon/` implementations in Part B"); no code or package references.
+- Mock-data-import grep: `@/lib/mock/data` imported only by `src/repositories/mock/*` — no `src/app` / `src/components` / `src/features` file touches fixtures.
+- DoD-6/7 `master...HEAD` diff: `package.json` untouched (zero new deps); no unrelated screens — the only pre-Stage-7 file touches are the sanctioned `home.tsx` helper import swap and the dashboard hook's focus-refetch addition, plus shared components extended for Stage 7 needs (Button icon styling, BottomSheet `Animated` rework, Screen keyboard-avoidance note).
+- Structural acceptance checks: no `applications/edit` route (7.3.2 — detail read-only apart from status); the detail hook's only status path is atomic `updateStatus` (no `update` call — 7.3.4); `ConfirmationDialog` present in both detail screens (7.4.1 / 7.7.3); dev-only `/date-picker` probe route deleted per its own header comment (Group 3 risk check resolved).
+- Interactive acceptance walk (tap-through of every flow, empty-state matrix on a fresh repository, dashboard mutation regression) deferred to Stage 11 per the §8 no-emulator fallback; the group-level route walks and bundle evidence were recorded at each `feat(7.x)` commit.
+
+**Files Created:**
+
+- None (documentation phase — implementation files listed above were created in Groups 4–7)
+
+**Files Modified:**
+
+- `src/app/(dev)/date-picker.tsx` (deleted — probe vehicle retired)
+- `specs/progress.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass (src + specs; the `.claude/settings.json` warning pre-exists on master).
+- Structural acceptance checks: all pass (listed above).
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- None new — Stage 7 decisions D1–D7 were recorded in §7 during implementation.
+
+**Git Commit:**
+
+- `docs(7.x):` (this commit)
+
+#### 7.2 — Add application form (plan Group 3)
+
+- Status: Completed
+- Started: 2026-12-04
+- Completed: 2026-12-04
+- Objective: Modal add-application form with validation, mid-form company quick-add, and the native date picker (roadmap Phase 7.2).
+
+**Implemented:**
+
+- `src/features/companies/schemas.ts` — `companyFormSchema` (D3; Zod 4 `z.url()` idiom) + barrel; first consumer is the quick-add.
+- `src/features/applications/schemas.ts` — `addApplicationSchema` (jobTitle/companyId required, `z.enum` types from `options.ts`, empty-or-valid `jobUrl`, date-parseable `appliedAt`, status enum; salary fields omitted per D7); `options.ts` — enum value arrays for `z.enum`.
+- `src/features/applications/use-add-application.ts` — injectable repos; companies read; `createApplication`; `quickAddCompany` (create → re-read → return created).
+- `src/features/applications/date-picker-sheet.tsx` — platform-split picker per the probe (Android: default `presentation="dialog"` native Material 3 dialog, unmounted on select/dismiss; iOS: inline picker inside the shared `BottomSheet` + Done). Probe vehicle `(dev)/date-picker.tsx` committed.
+- `src/features/applications/company-select-sheet.tsx` — `BottomSheet` with search filter, selectable initials rows (selected highlighted), collapsed "New Company" quick-add form validated by `companyFormSchema`; success resets, selects the created company, closes.
+- `src/app/applications/add.tsx` — `ScreenHeader` + `Screen keyboardAvoiding scrollable`; RHF + `zodResolver`; defaults `appliedAt` = today, status `applied` (D7); fields per plan (manual error text under the display-only Select/Date rows); submit trims/drops empty optionals → `CreateApplicationInput` → `router.back()`; create failure surfaced via the hook's error state (DoD 5).
+- Barrel updated (`use-add-application`, schemas, both sheets).
+
+**Files Created:**
+
+- `src/features/applications/{options,schemas,use-add-application,date-picker-sheet,company-select-sheet}` + `.ts(x)`
+- `src/features/companies/{schemas.ts,index.ts}`
+- `src/app/(dev)/date-picker.tsx`
+
+**Files Modified:**
+
+- `src/app/applications/add.tsx`, `src/features/applications/index.ts`, `specs/progress.md`
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- Route walk: `/`, `/applications`, `/applications/add`, `/date-picker` all HTTP 200; add-route bundle contains `addApplicationSchema`/`CompanySelectSheet`/`DatePickerSheet`/`quickAddCompany`; Android entry bundle compiles HTTP 200; zero errors in server output.
+- Interactive form QA (typing, quick-add flow, date dialog on device) deferred to Stage 11 per the §8 no-emulator note.
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- Date picker platform-split per the probe result — see the §8 environment note; no new dependency (the `@expo/ui` picker ships with the SDK).
+
+**Git Commit:**
+
+- `8236575` — `feat(7.2):`
+
+#### 7.1 — Applications list (plan Groups 1–2)
+
+#### 7.1 — Repository list query + applications list (plan Groups 1–2)
+
+- Status: Completed
+- Started: 2026-12-04
+- Completed: 2026-12-04
+- Objective: The composed list surface the stage's screens code against (plan Group 1), and the applications list screen with search/filter/sort and the list-side empty states (roadmap Phase 7.1 + 7.4 list-side).
+
+**Implemented (plan Group 1, commit `70b0183`):**
+
+- `ApplicationRepository` extended (D1): `ApplicationListOptions` + composed `list(options?)` and `getEventsByApplication(applicationId)` (chronological); `search`/`filterByStatus`/`sortBy` re-implemented in the mock as one-line delegates to `list()` (Stage 5 behavior preserved); the mock's search reads the live company list so quick-added companies are name-searchable.
+- `src/domain/application/labels.ts` — `WORK_TYPE_LABELS`, `EMPLOYMENT_TYPE_LABELS`, `STATUS_FILTER_OPTIONS`, `SORT_ORDER_OPTIONS`, plus `formatDate`/`initialsOf` extracted from `home.tsx` (minimal dedup refactor applied to home).
+- `src/domain/company/summary.ts` — pure `summarizeCompanies(companies, applications)` → `CompanySummary[]` (counts + last-application date, derived only).
+- `src/components/ui/filter-chips.tsx` — single-select chip row (selected = primary tint, `accessibilityState.selected`); `src/components/layout/screen-title-header.tsx` — tab-screen header (title + subtitle + optional action icon); both in their barrels.
+
+**Implemented (plan Group 2, commit `92f30cf`):**
+
+- `src/features/applications/use-applications-list.ts` — injectable repos (D2 pattern); `{ query, status, sort }` controls re-run one composed `list()` per change; separate `getAll()` for `totalCount` distinguishing `no_applications` from `no_results` empty variants; `companiesById` lookup; silent `useFocusEffect` refetch + `refresh()`.
+- `src/features/dashboard/use-dashboard-data.ts` — fetch extracted into a shared `read()` used by both the mount effect and a new silent focus refetch (public API unchanged).
+- `(tabs)/applications.tsx` — `ScreenTitleHeader` ("Applications" + Plus → `/applications/add`), `SearchInput`, status `FilterChips` (5 options), sort chips (Most Recent / Oldest), `ApplicationCard` rows → `/applications/[id]`, error/skeleton/content branches, both empty states (7.4 list-side: no applications with "Add Application" CTA vs no-results without).
+
+**Verification:**
+
+- TypeScript: Pass. Lint: Pass. Format: Pass.
+- Boot/route walk per the commit session's gate (route renders, list recomposes on control change).
+- Two follow-up safe-area fixes committed same day: `e5af023` (SafeAreaProvider at the root so `Screen` insets and tab-bar bottom inset apply) and `8be6a42` (breathing room beyond the safe-area insets on `Screen`).
+
+**Issues / Blockers:**
+
+- None
+
+**Decisions Made:**
+
+- None new — Stage 7 decisions D1–D7 recorded in §7 below.
+
+**Git Commit:**
+
+- `70b0183`, `92f30cf` (+ `e5af023`, `8be6a42` fixes) — `feat(7.1):`
 
 #### 6.x — Stage closeout: implementation roll-up, verification, documentation (plan Group 6)
 
@@ -1695,48 +1836,55 @@ Append a new entry whenever a phase is completed.
 
 Record decisions that affect architecture, dependencies, data flow, or future implementation.
 
-| Date       | Decision                                                                                                   | Reason                                                                                                                                                                             | Impact       |
-| ---------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| 2026-12-02 | Use Neon as the backend platform                                                                           | Selected platform for database and backend services                                                                                                                                | Part B       |
-| 2026-12-02 | Use mock repositories during UI development                                                                | Complete UI independently of backend readiness                                                                                                                                     | Part A       |
-| 2026-12-02 | Separate repository interfaces from implementations                                                        | Allow mock-to-Neon replacement without rewriting screens                                                                                                                           | Part A & B   |
-| 2026-12-02 | Use Neon MCP during backend development                                                                    | Allow the coding agent to inspect and work with supported Neon resources                                                                                                           | Part B       |
-| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch                                             | The Expo SDK 58 project already existed from the starter                                                                                                                           | Stage 0      |
-| 2026-12-03 | Defer font choice to Stage 1                                                                               | Reference design does not name a typeface; app boots on system fonts                                                                                                               | Stage 0–1    |
-| 2026-12-03 | No placeholder `index.tsx` inside route groups                                                             | Would conflict with the root placeholder route (`/`)                                                                                                                               | Stage 0, 3–4 |
-| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                                                              | Docs-recommended integration; keeps `npm run lint` as the single gate                                                                                                              | Project      |
-| 2026-12-03 | One commit per roadmap phase on the feature branch                                                         | Clean, reviewable history; merge only after the stage gate passes                                                                                                                  | Project      |
-| 2026-12-03 | Palette sampled from the design reference, light-only (D1, D2)                                             | mission §5 names the reference as the visual source of truth; dark theme deferred behind the same token interface                                                                  | Stage 1      |
-| 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)                                             | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58                                                                  | Stage 1      |
-| 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)                                                         | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                                                                                         | Stage 1+     |
-| 2026-12-03 | Token files use role-based names from the reference's vocabulary                                           | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                                                                                                | Stage 1+     |
-| 2026-12-03 | Lucide + react-native-svg as the icon system (Stage 2 D1)                                                  | User-confirmed; planned stack §2.1; icon buttons/feedback need icons                                                                                                               | Stage 2+     |
-| 2026-12-03 | Dev showcase `(dev)/components` kept as an internal tool (D2)                                              | Visual verification for Stages 2 and 11 QA; unlinked route, no production impact                                                                                                   | Stage 2+     |
-| 2026-12-03 | Build order 2.1→2.4→2.2→2.3→2.5→2.6 (D3)                                                                   | Badges embed in cards; feedback composes buttons/modal family                                                                                                                      | Stage 2      |
-| 2026-12-03 | Token amendments: `colors.destructive`, `metricTints {bg, icon}`, `overlay.scrim`                          | Distinct destructive family, per-tint accents, scrim token — each recorded rather than inline values                                                                               | Stage 2+     |
-| 2026-12-03 | Build order 3.1 → 3.4 → 3.2 → 3.3 → 3.5 (Stage 3 D1)                                                       | Containers exist before tab screens need them; 3.3 only skins what 3.2 creates                                                                                                     | Stage 3      |
-| 2026-12-03 | Screen container lives in `src/components/layout/` (Stage 3 D2)                                            | tech-stack.md §3 reserves `components/layout` for it; `components/ui/` stays for visual primitives                                                                                 | Stage 3+     |
-| 2026-12-03 | Placeholders render `Screen` + centered title only (Stage 3 D3)                                            | Prevents redesign churn when real screens land in Stages 4, 6–9                                                                                                                    | Stage 3–9    |
-| 2026-12-03 | Bottom tabs via expo-router `Tabs` with Lucide icons + `colors.tabBar` skin (Stage 3 D4)                   | Mission §4 fixes exactly four destinations; tech-stack.md §2.1 mandates Lucide                                                                                                     | Stage 3+     |
-| 2026-12-03 | Stack presentation by screen kind: detail/edit/settings push, add modal (Stage 3 D5)                       | Roadmap 3.5 lists exactly these kinds; confirmations stay in Stage 2 dialogs, not routes                                                                                           | Stage 3+     |
-| 2026-12-03 | No new dependencies for the app shell (Stage 3 D6)                                                         | Navigation uses expo-router built-ins + already-installed safe-area/screens/gesture-handler                                                                                        | Stage 3      |
-| 2026-12-03 | Sign-in form uses React Hook Form + Zod (Stage 4 D1)                                                       | User-confirmed; planned stack §2.1 — Stage 7 forms reuse the same mechanism                                                                                                        | Stage 4+     |
-| 2026-12-03 | Mock session = React context + hook in `src/features/auth/` (Stage 4 D2)                                   | User-confirmed; in-memory per roadmap 4.2, minimal `MockSession` shape with no Better Auth assumptions                                                                             | Stage 4–8    |
-| 2026-12-03 | Gate lives on the `(tabs)` group, root `index.tsx` redirects by session (Stage 4 D3)                       | One gate covers every tab route incl. deep links; the root entry just routes by session state                                                                                      | Stage 4–8    |
-| 2026-12-03 | Sign-up restored as a mock screen mirroring sign-in (Stage 4 D4)                                           | User decision 2026-12-03; roadmap scope note amended, Phase 4.1b added                                                                                                             | Stage 4      |
-| 2026-12-03 | Domain types live in `src/types/`, re-exported per `src/domain/` group (Stage 5 D1)                        | tech-stack §6 shared models; domain folders give Stages 6–7 hooks a per-domain import point                                                                                        | Stage 5+     |
-| 2026-12-03 | Mock repos: module-level in-memory state from fixtures, resettable, no persistence (Stage 5 D2)            | Roadmap 4.2 "in-memory" pattern; singleton barrels with a dev-only `resetMockRepositories()` for tests                                                                             | Stage 5–10   |
-| 2026-12-03 | `updateStatus` is a dedicated atomic repository method (Stage 5 D3)                                        | Roadmap 7.3 requires the timeline append and mutation in one call — enforced in the mock layer                                                                                     | Stage 5+7    |
-| 2026-12-03 | Profile repository is read-only for Part A (Stage 5 D4)                                                    | Scope reduction — profile is a static mock card; mutation surface added when a UI feature needs it                                                                                 | Stage 5–9    |
-| 2026-12-03 | No new npm dependencies for the data layer (Stage 5 D5)                                                    | Repository pattern is plain TS; branch diff touches no `package.json`/lockfile                                                                                                     | Stage 5      |
-| 2026-12-03 | Ids are plain mock-generated strings (Stage 5 D6)                                                          | Mocks need uniqueness only; tech-stack §7 UUID rule is a database rule for Part B                                                                                                  | Stage 5–16   |
-| 2026-12-03 | Dashboard data access via feature hooks only (Stage 6 D1)                                                  | Screen imports `useDashboardData()` from `src/features/dashboard/`; repositories via interfaces — continues the no-direct-mock-data gate                                           | Stage 6+     |
-| 2026-12-03 | Activity chart via `react-native-gifted-charts` (Stage 6 D2)                                               | Roadmap 6.2 names it as the stage's only new dependency; `expo-linear-gradient` + `tslib` installed as required peers (tslib is undeclared by the library but imported at runtime) | Stage 6      |
-| 2026-12-03 | Metrics derived in `src/domain/dashboard/` pure functions (Stage 6 D3)                                     | Unit-testable, reusable by Part B, structurally enforces "never hardcoded" metrics                                                                                                 | Stage 6+     |
-| 2026-12-03 | "Recent applications" = N most recent by `appliedAt` in the hook, not a new repository method (Stage 6 D4) | Reuses `sortBy("most_recent")` semantics; avoids growing the Stage 5 interface surface Part B must reimplement                                                                     | Stage 6+     |
-| 2026-12-03 | Activity series counts applications by `appliedAt` date in the selected window (Stage 6 D5)                | An application counts on the day it was applied; injectable `today` keeps the series deterministic                                                                                 | Stage 6      |
-| 2026-12-03 | No TanStack Query yet — hook-local `useEffect` + `refresh()` (Stage 6 D6)                                  | TanStack Query enters with Part B's network layer per tech-stack §4; mutation responsiveness proven by the dev-only smoke exercise                                                 | Stage 6–16   |
-| 2026-12-03 | Greeting = time-of-day bucket + first name from mock session; avatar from profile fixture (Stage 6 D7)     | Matches the reference header; `Avatar` initials fallback per Stage 2                                                                                                               | Stage 6      |
+| Date       | Decision                                                                                                            | Reason                                                                                                                                                                             | Impact       |
+| ---------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 2026-12-02 | Use Neon as the backend platform                                                                                    | Selected platform for database and backend services                                                                                                                                | Part B       |
+| 2026-12-02 | Use mock repositories during UI development                                                                         | Complete UI independently of backend readiness                                                                                                                                     | Part A       |
+| 2026-12-02 | Separate repository interfaces from implementations                                                                 | Allow mock-to-Neon replacement without rewriting screens                                                                                                                           | Part A & B   |
+| 2026-12-02 | Use Neon MCP during backend development                                                                             | Allow the coding agent to inspect and work with supported Neon resources                                                                                                           | Part B       |
+| 2026-12-03 | Treat Phase 0.1 as verify-and-cleanup, not create-from-scratch                                                      | The Expo SDK 58 project already existed from the starter                                                                                                                           | Stage 0      |
+| 2026-12-03 | Defer font choice to Stage 1                                                                                        | Reference design does not name a typeface; app boots on system fonts                                                                                                               | Stage 0–1    |
+| 2026-12-03 | No placeholder `index.tsx` inside route groups                                                                      | Would conflict with the root placeholder route (`/`)                                                                                                                               | Stage 0, 3–4 |
+| 2026-12-03 | Enforce formatting via ESLint Prettier plugin                                                                       | Docs-recommended integration; keeps `npm run lint` as the single gate                                                                                                              | Project      |
+| 2026-12-03 | One commit per roadmap phase on the feature branch                                                                  | Clean, reviewable history; merge only after the stage gate passes                                                                                                                  | Project      |
+| 2026-12-03 | Palette sampled from the design reference, light-only (D1, D2)                                                      | mission §5 names the reference as the visual source of truth; dark theme deferred behind the same token interface                                                                  | Stage 1      |
+| 2026-12-03 | Use Inter via @expo-google-fonts/inter, loaded at runtime (D3)                                                      | User-confirmed typeface; `useFonts` + splash hold is the cross-platform (incl. web) documented pattern for SDK 58                                                                  | Stage 1      |
+| 2026-12-03 | Theme consumed as plain objects via `@/theme` (D6)                                                                  | No React context until dark mode needs it; simplest thing meeting the Phase 1.5 acceptance                                                                                         | Stage 1+     |
+| 2026-12-03 | Token files use role-based names from the reference's vocabulary                                                    | Stage 2 components map 1:1 to tokens (status badges, chips, tabBar)                                                                                                                | Stage 1+     |
+| 2026-12-03 | Lucide + react-native-svg as the icon system (Stage 2 D1)                                                           | User-confirmed; planned stack §2.1; icon buttons/feedback need icons                                                                                                               | Stage 2+     |
+| 2026-12-03 | Dev showcase `(dev)/components` kept as an internal tool (D2)                                                       | Visual verification for Stages 2 and 11 QA; unlinked route, no production impact                                                                                                   | Stage 2+     |
+| 2026-12-03 | Build order 2.1→2.4→2.2→2.3→2.5→2.6 (D3)                                                                            | Badges embed in cards; feedback composes buttons/modal family                                                                                                                      | Stage 2      |
+| 2026-12-03 | Token amendments: `colors.destructive`, `metricTints {bg, icon}`, `overlay.scrim`                                   | Distinct destructive family, per-tint accents, scrim token — each recorded rather than inline values                                                                               | Stage 2+     |
+| 2026-12-03 | Build order 3.1 → 3.4 → 3.2 → 3.3 → 3.5 (Stage 3 D1)                                                                | Containers exist before tab screens need them; 3.3 only skins what 3.2 creates                                                                                                     | Stage 3      |
+| 2026-12-03 | Screen container lives in `src/components/layout/` (Stage 3 D2)                                                     | tech-stack.md §3 reserves `components/layout` for it; `components/ui/` stays for visual primitives                                                                                 | Stage 3+     |
+| 2026-12-03 | Placeholders render `Screen` + centered title only (Stage 3 D3)                                                     | Prevents redesign churn when real screens land in Stages 4, 6–9                                                                                                                    | Stage 3–9    |
+| 2026-12-03 | Bottom tabs via expo-router `Tabs` with Lucide icons + `colors.tabBar` skin (Stage 3 D4)                            | Mission §4 fixes exactly four destinations; tech-stack.md §2.1 mandates Lucide                                                                                                     | Stage 3+     |
+| 2026-12-03 | Stack presentation by screen kind: detail/edit/settings push, add modal (Stage 3 D5)                                | Roadmap 3.5 lists exactly these kinds; confirmations stay in Stage 2 dialogs, not routes                                                                                           | Stage 3+     |
+| 2026-12-03 | No new dependencies for the app shell (Stage 3 D6)                                                                  | Navigation uses expo-router built-ins + already-installed safe-area/screens/gesture-handler                                                                                        | Stage 3      |
+| 2026-12-03 | Sign-in form uses React Hook Form + Zod (Stage 4 D1)                                                                | User-confirmed; planned stack §2.1 — Stage 7 forms reuse the same mechanism                                                                                                        | Stage 4+     |
+| 2026-12-03 | Mock session = React context + hook in `src/features/auth/` (Stage 4 D2)                                            | User-confirmed; in-memory per roadmap 4.2, minimal `MockSession` shape with no Better Auth assumptions                                                                             | Stage 4–8    |
+| 2026-12-03 | Gate lives on the `(tabs)` group, root `index.tsx` redirects by session (Stage 4 D3)                                | One gate covers every tab route incl. deep links; the root entry just routes by session state                                                                                      | Stage 4–8    |
+| 2026-12-03 | Sign-up restored as a mock screen mirroring sign-in (Stage 4 D4)                                                    | User decision 2026-12-03; roadmap scope note amended, Phase 4.1b added                                                                                                             | Stage 4      |
+| 2026-12-03 | Domain types live in `src/types/`, re-exported per `src/domain/` group (Stage 5 D1)                                 | tech-stack §6 shared models; domain folders give Stages 6–7 hooks a per-domain import point                                                                                        | Stage 5+     |
+| 2026-12-03 | Mock repos: module-level in-memory state from fixtures, resettable, no persistence (Stage 5 D2)                     | Roadmap 4.2 "in-memory" pattern; singleton barrels with a dev-only `resetMockRepositories()` for tests                                                                             | Stage 5–10   |
+| 2026-12-03 | `updateStatus` is a dedicated atomic repository method (Stage 5 D3)                                                 | Roadmap 7.3 requires the timeline append and mutation in one call — enforced in the mock layer                                                                                     | Stage 5+7    |
+| 2026-12-03 | Profile repository is read-only for Part A (Stage 5 D4)                                                             | Scope reduction — profile is a static mock card; mutation surface added when a UI feature needs it                                                                                 | Stage 5–9    |
+| 2026-12-03 | No new npm dependencies for the data layer (Stage 5 D5)                                                             | Repository pattern is plain TS; branch diff touches no `package.json`/lockfile                                                                                                     | Stage 5      |
+| 2026-12-03 | Ids are plain mock-generated strings (Stage 5 D6)                                                                   | Mocks need uniqueness only; tech-stack §7 UUID rule is a database rule for Part B                                                                                                  | Stage 5–16   |
+| 2026-12-03 | Dashboard data access via feature hooks only (Stage 6 D1)                                                           | Screen imports `useDashboardData()` from `src/features/dashboard/`; repositories via interfaces — continues the no-direct-mock-data gate                                           | Stage 6+     |
+| 2026-12-03 | Activity chart via `react-native-gifted-charts` (Stage 6 D2)                                                        | Roadmap 6.2 names it as the stage's only new dependency; `expo-linear-gradient` + `tslib` installed as required peers (tslib is undeclared by the library but imported at runtime) | Stage 6      |
+| 2026-12-03 | Metrics derived in `src/domain/dashboard/` pure functions (Stage 6 D3)                                              | Unit-testable, reusable by Part B, structurally enforces "never hardcoded" metrics                                                                                                 | Stage 6+     |
+| 2026-12-03 | "Recent applications" = N most recent by `appliedAt` in the hook, not a new repository method (Stage 6 D4)          | Reuses `sortBy("most_recent")` semantics; avoids growing the Stage 5 interface surface Part B must reimplement                                                                     | Stage 6+     |
+| 2026-12-03 | Activity series counts applications by `appliedAt` date in the selected window (Stage 6 D5)                         | An application counts on the day it was applied; injectable `today` keeps the series deterministic                                                                                 | Stage 6      |
+| 2026-12-03 | No TanStack Query yet — hook-local `useEffect` + `refresh()` (Stage 6 D6)                                           | TanStack Query enters with Part B's network layer per tech-stack §4; mutation responsiveness proven by the dev-only smoke exercise                                                 | Stage 6–16   |
+| 2026-12-03 | Greeting = time-of-day bucket + first name from mock session; avatar from profile fixture (Stage 6 D7)              | Matches the reference header; `Avatar` initials fallback per Stage 2                                                                                                               | Stage 6      |
+| 2026-12-04 | Composed `list(options)` + `getEventsByApplication` on the application repository interface (Stage 7 D1)            | The Stage 5 methods each read the table independently and do not compose; one composed query mirrors Phases 7.1/9.1 and gives Part B a 1:1 endpoint                                | Stage 7+     |
+| 2026-12-04 | Freshness: hand-rolled hooks + silent `useFocusEffect` refetch (Stage 7 D2)                                         | Continues Stage 6's hook skeleton (no TanStack Query until Part B); silent refetch keeps content visible across screen-to-screen mutations                                         | Stage 7+     |
+| 2026-12-04 | Zod schemas colocated per feature; Zod 4 `z.url()` (Stage 7 D3)                                                     | Stage 4 precedent of schemas near screens; `companyFormSchema` created with quick-add (Group 3) and reused by Group 6's add/edit                                                   | Stage 7      |
+| 2026-12-04 | Company quick-add is an in-place BottomSheet mini-form (Stage 7 D4)                                                 | Navigating to `/companies/add` from the add-application modal would lose entered RHF state; the sheet reuses existing components and keeps state                                   | Stage 7      |
+| 2026-12-04 | Timeline icons: local free-form-string map with neutral `Circle` fallback (Stage 7 D5)                              | `eventType` is free-form by design; known types map to Lucide icons, unknown types need no code change                                                                             | Stage 7      |
+| 2026-12-04 | Ordering: applications first, companies second (Stage 7 D6)                                                         | Company screens consume `summarizeCompanies`/related-application queries built in the application groups                                                                           | Stage 7      |
+| 2026-12-04 | Salary fields omitted from the add form; interview count from application status; date/status defaults (Stage 7 D7) | Roadmap 7.2 lists no salary capture; detail renders "—" when absent; count derives from `status === "interview"`, not timeline events; add form defaults today/`applied`           | Stage 7      |
 
 Add new decisions below. Do not silently overwrite an earlier decision. If a decision changes, record the new decision and explain why.
 
@@ -1744,14 +1892,15 @@ Add new decisions below. Do not silently overwrite an earlier decision. If a dec
 
 ## 8. Blockers & Known Issues
 
-| Date       | Issue                                                                                                                                                             | Impact                                                                                  | Status                   | Resolution                                                                                                                                                                         |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                                                                   | Verification noise (checks may hit a stale port)                                        | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
-| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                                                                     | Doctor reports 19/20                                                                    | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
-| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes                                           | Root `/` returns 500 once, then 200 on every retry                                      | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
-| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)                                                     | Entry-bundle greps miss screen code                                                     | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
-| 2026-12-03 | No emulator/browser automation attached — interactive QA (typing into forms, toggles, full sign-in→sign-out walk) cannot be exercised by the verification harness | Stage 4 form/gate UX verified by HTTP route walk + per-route bundle evidence only       | Deferred to Stage 11 QA  | Re-run the interactive walk in Stage 11 (or with an attached emulator) before the Part A completion gate                                                                           |
-| 2026-12-03 | Device run through Expo Go crashed with "Cannot read property 'EventEmitter' of undefined" on module load                                                         | Native binary/SDK mismatch, not a project bug (expo-doctor 20/20, versions SDK-aligned) | Resolved                 | Updating Expo Go to the latest store version + `npx expo start -c` cleared it; keep Expo Go current when SDK versions bump                                                         |
+| Date       | Issue                                                                                                                                                             | Impact                                                                                                                             | Status                   | Resolution                                                                                                                                                                         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-03 | Stale dev-server processes survive background-session termination on Windows and hold port 8081                                                                   | Verification noise (checks may hit a stale port)                                                                                   | Recurring env note       | Always read the "Waiting on http://localhost:<port>" line and verify against that port; kill stragglers with `taskkill`                                                            |
+| 2026-12-03 | `expo-doctor` "React Native Directory metadata" check fails with "unexpected server response"                                                                     | Doctor reports 19/20                                                                                                               | Not a blocker            | Network-dependent external lookup fails from this environment; SDK version-validation check passes — re-run from another network if it persists                                    |
+| 2026-12-03 | First SSR render on a freshly started dev server can fail with Metro "Requiring unknown module" before warmup completes                                           | Root `/` returns 500 once, then 200 on every retry                                                                                 | Transient, not a blocker | Treat as warmup noise: verify against the second and later requests; only investigate if it recurs after warmup                                                                    |
+| 2026-12-03 | SDK 58 Expo Router ships screens as lazy per-route Metro bundles (route modules absent from the entry bundle)                                                     | Entry-bundle greps miss screen code                                                                                                | Verification note        | To prove code is in the graph, request the per-route bundle (`/src/app/<path>.bundle?platform=android`, URL-encoded) and grep that; root `_layout.bundle` carries the Stack config |
+| 2026-12-03 | No emulator/browser automation attached — interactive QA (typing into forms, toggles, full sign-in→sign-out walk) cannot be exercised by the verification harness | Stage 4 form/gate UX verified by HTTP route walk + per-route bundle evidence only                                                  | Deferred to Stage 11 QA  | Re-run the interactive walk in Stage 11 (or with an attached emulator) before the Part A completion gate                                                                           |
+| 2026-12-03 | Device run through Expo Go crashed with "Cannot read property 'EventEmitter' of undefined" on module load                                                         | Native binary/SDK mismatch, not a project bug (expo-doctor 20/20, versions SDK-aligned)                                            | Resolved                 | Updating Expo Go to the latest store version + `npx expo start -c` cleared it; keep Expo Go current when SDK versions bump                                                         |
+| 2026-12-04 | `@expo/ui` DateTimePicker: inline presentation renders glitched in Expo Go on Android; default dialog presentation opens the native Material 3 dialog cleanly     | Android ignores the custom sheet (dialog opens on mount, unmount after select/dismiss); iOS ignores `presentation` (always inline) | Verification note        | Probe vehicle `(dev)/date-picker.tsx`; the 7.2 `DatePickerSheet` platform-splits accordingly — re-check on device in Stage 11 QA                                                   |
 
 Use this section to track:
 
@@ -1846,14 +1995,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                            |
-| -------------------- | ---------------------------------------- |
-| Last Completed Stage | Stage 6 — Dashboard                      |
-| Last Completed Phase | Group 6 — Stage closeout                 |
-| Current Stage        | Stage 7 — Applications Management (next) |
-| Current Phase        | Plan Stage 7 (next)                      |
-| Next Action          | Create the Stage 7 planning package      |
-| Active Blockers      | None                                     |
-| Last Updated         | 2026-12-04                               |
+| Item                 | Current Value                                       |
+| -------------------- | --------------------------------------------------- |
+| Last Completed Stage | Stage 7 — Applications and Companies (merged 7+8)   |
+| Last Completed Phase | 7.x — Stage closeout                                |
+| Current Stage        | Stage 9 — Profile & Settings                        |
+| Current Phase        | Planning — not started                              |
+| Next Action          | Plan Stage 9 (planning package + roadmap Phase 9.x) |
+| Active Blockers      | None                                                |
+| Last Updated         | 2026-12-04                                          |
 
-**Next milestone:** Stage 6 completed — the `(tabs)/home` dashboard renders greeting + avatar + bell, four metric cards derived from `computeDashboardMetrics` over the Stage 5 mock repositories, the 5 most recent applications as navigable cards, a Gifted Charts activity chart with a working 7/30-day toggle, empty/loading/error states, and the add-application modal action. Stage 6 decisions D1–D7 are recorded in §7. Next: plan Stage 7 — Applications Management (list, filters, detail, status changes with atomic timeline appends, add/edit forms).
+**Next milestone:** Stage 7 (merged with former Stage 8) is complete on `feature/stage-7-applications-and-companies` and ready to merge after review. It shipped: the composed repository `list()`/`getEventsByApplication` surface and shared list primitives; the applications list with search/5-chip filter/sort and both empty states; the add-application form with mid-form company quick-add and the platform-split date picker; application detail with timeline, atomic status updates, and confirmed delete; the companies list with derived counts; one shared company add/edit form; and company detail with related applications and the guarded typed-result delete. Interactive tap-through QA (forms, empty-state matrix on a fresh repository, dashboard mutation regression) is deferred to Stage 11 per the no-emulator fallback. Next: plan Stage 9 — Profile & Settings.

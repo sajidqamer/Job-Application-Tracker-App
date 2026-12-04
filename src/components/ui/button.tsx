@@ -14,7 +14,7 @@ import { colors, radii, controlHeight, space, typography } from "@/theme";
 import { Icon } from "@/components/ui/icon-wrapper";
 
 export type ButtonVariant =
-  "primary" | "secondary" | "outline" | "ghost" | "destructive" | "iconButton";
+  "primary" | "secondary" | "outline" | "ghost" | "destructive" | "iconButton" | "iconGhost";
 
 export type ButtonState = {
   /** Disables the button and mutes its appearance. */
@@ -30,6 +30,11 @@ type ButtonProps = {
   label?: string;
   /** Optional leading icon (primary–ghost) or the icon itself (iconButton). */
   icon?: LucideIcon;
+  /**
+   * Overrides the icon color (default: the variant's label color). Used for
+   * destructive icon buttons (e.g. a danger-red delete icon).
+   */
+  iconColor?: string;
   /** Stretches to full width (the reference's "Add Application"). */
   fullWidth?: boolean;
   onPress?: () => void;
@@ -60,6 +65,12 @@ const variantStyles = StyleSheet.create({
     borderRadius: radii.full,
     width: controlHeight.iconButton,
   },
+  /** Borderless icon button (no fill): the icon itself carries the color. */
+  iconGhost: {
+    backgroundColor: "transparent",
+    borderRadius: radii.full,
+    width: controlHeight.iconButton,
+  },
 });
 
 const pressedStyles = StyleSheet.create({
@@ -81,6 +92,9 @@ const pressedStyles = StyleSheet.create({
   iconButton: {
     backgroundColor: colors.primary.pressed,
   },
+  iconGhost: {
+    backgroundColor: colors.primary.light,
+  },
 });
 
 const labelColors: Record<ButtonVariant, string> = {
@@ -90,6 +104,7 @@ const labelColors: Record<ButtonVariant, string> = {
   ghost: colors.primary.default,
   destructive: colors.text.inverse,
   iconButton: colors.text.inverse,
+  iconGhost: colors.primary.default,
 };
 
 const disabledStyles = {
@@ -101,6 +116,7 @@ export function Button({
   variant,
   label,
   icon: IconSource,
+  iconColor,
   fullWidth,
   disabled,
   loading,
@@ -108,6 +124,7 @@ export function Button({
   style,
 }: ButtonProps) {
   const isDisabled = disabled || loading;
+  const resolvedIconColor = iconColor ?? labelColors[variant];
 
   return (
     <Pressable
@@ -119,7 +136,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         variantStyles[variant],
-        fullWidth && variant !== "iconButton" && styles.fullWidth,
+        fullWidth && variant !== "iconButton" && variant !== "iconGhost" && styles.fullWidth,
         pressed && !isDisabled && pressedStyles[variant],
         isDisabled && disabledStyles,
         style,
@@ -127,13 +144,13 @@ export function Button({
     >
       {loading ? (
         <ActivityIndicator color={labelColors[variant]} size="small" />
-      ) : variant === "iconButton" ? (
+      ) : variant === "iconButton" || variant === "iconGhost" ? (
         IconSource ? (
-          <Icon icon={IconSource} size="md" color={labelColors[variant]} />
+          <Icon icon={IconSource} size="md" color={resolvedIconColor} />
         ) : null
       ) : (
         <View style={styles.row}>
-          {IconSource ? <Icon icon={IconSource} size="md" color={labelColors[variant]} /> : null}
+          {IconSource ? <Icon icon={IconSource} size="md" color={resolvedIconColor} /> : null}
           {label ? (
             <Text style={[styles.label, { color: labelColors[variant] }]}>{label}</Text>
           ) : null}

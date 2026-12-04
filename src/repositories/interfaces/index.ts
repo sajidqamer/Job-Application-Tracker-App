@@ -5,6 +5,7 @@
  */
 
 export type { ApplicationRepository } from "./application.repository";
+export type { ApplicationListOptions } from "@/types";
 export type {
   CompanyRepository,
   DeleteCompanyBlockedReason,
