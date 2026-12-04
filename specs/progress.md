@@ -235,18 +235,18 @@ The AI coding agent must follow these rules throughout development:
 
 | Stage | Description                        | Status      |
 | ----- | ---------------------------------- | ----------- |
-| 8     | Neon Foundation and Authentication | Not Started |
+| 8     | Neon Foundation and Authentication | Completed   |
 | 9     | Real Data and Release              | Not Started |
 
 ### Stage Completion Log
 
 #### Stage 8 — Neon Foundation and Authentication
 
-- Status: In Progress
+- Status: Completed
 - Planning: Completed (2026-12-04, planning package in `specs/2026-12-04-stage-8-neon-foundation-auth/`; branch `feature/stage-8-neon-foundation-auth`)
-- Implementation: In Progress — plan Groups 1–6 done (2026-12-04); next Group 7 (stage closeout)
-- Verification: Not Started (stage gate at plan Group 7)
-- Completed date: —
+- Implementation: Completed — plan Groups 1–7 (2026-12-04; `feat(8.1):`, `feat(8.2):` ×3, `feat(8.3):` + follow-up fixes)
+- Verification: Completed (2026-12-05 — full gate, validation.md fully green incl. on-device auth confirmation; see §6 8.x closeout entry)
+- Completed date: 2026-12-05
 
 **Notes:**
 
@@ -277,15 +277,15 @@ The AI coding agent must follow these rules throughout development:
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                                                           |
-| ----------------- | ------------------------------------------------------------------------------- |
-| Current Stage     | Stage 8 — Neon Foundation and Authentication (Part B)                           |
-| Current Phase     | Phase 8.3 — Better Auth on the auth Neon Function (plan Group 6)                |
-| Phase Objective   | Real Better Auth session (email/password) replacing the mock session (D2 shape) |
-| Phase Status      | Completed — next: Group 7 (stage closeout)                                      |
-| Started Date      | 2026-12-04                                                                      |
-| Target Completion | —                                                                               |
-| Completed Date    | 2026-12-04                                                                      |
+| Field             | Value                                                                 |
+| ----------------- | --------------------------------------------------------------------- |
+| Current Stage     | Stage 8 — Neon Foundation and Authentication (Part B) — **Completed** |
+| Current Phase     | Stage closeout (plan Group 7)                                         |
+| Phase Objective   | Full gate + validation.md green + progress closeout + PR              |
+| Phase Status      | Completed — next: plan Stage 9 (Real Data and Release)                |
+| Started Date      | 2026-12-05                                                            |
+| Target Completion | —                                                                     |
+| Completed Date    | 2026-12-05                                                            |
 
 ### Current Phase Tasks
 
@@ -297,13 +297,52 @@ Stage 8 (`specs/2026-12-04-stage-8-neon-foundation-auth/plan.md`):
 - [x] Group 4 — Phase 8.2b: Schema and migrations (`feat(8.2):`).
 - [x] Group 5 — Phase 8.2c: Zod validation layer (`feat(8.2):`).
 - [x] Group 6 — Phase 8.3: Better Auth on the auth Neon Function (`feat(8.3):`).
-- [ ] Group 7 — Stage closeout (`docs(8.x):`).
+- [x] Group 7 — Stage closeout (`docs(8.x):`).
 
 ---
 
 ## 6. Phase Implementation History
 
 Append a new entry whenever a phase is completed.
+
+#### 8.x — Stage closeout: verification, documentation, PR (plan Group 7)
+
+- Status: Completed
+- Started: 2026-12-05
+- Completed: 2026-12-05
+- Objective: Stage 8 verified, documented, and merge-ready (plan Group 7).
+
+**Closeout verification:**
+
+- Full gate: `npx tsc --noEmit` clean, `npx expo lint` clean, `npx prettier --check src specs` clean (closeout runs, 2026-12-05).
+- Boot verification against the finished code: fresh dev-server route walk — `/`, `/sign-in`, `/sign-up`, `/home`, `/applications`, `/companies`, `/profile`, `/applications/add`, `/companies/add`, plus both detail-route variants with nonexistent ids — all HTTP 200; Android entry bundle compiles (6.9 MB, expo-router shell); Android root-layout route bundle (7.2 MB) carries the real session wiring (`SessionProvider` ×9, `sessionPending`, `expo-secure-store` ×6).
+- Credential hygiene: `git grep postgresql://|neon\.tech|npg_` over tracked files — zero hits outside spec prose; connection strings live only in gitignored `backend/.env*` (D3).
+- Mock-session removal: zero references to `mock-session`/`useMockSession`/`MOCK_PROFILE` in `src/`; mock-data import gate clean (only `src/repositories/mock/*` touches fixtures).
+- DoD 6 (`master...HEAD` package.json diff): only the sanctioned sets — `@neon/config`/`@neon/env` (Group 1 fold-in), `drizzle-orm`/`pg`/`@types/pg`/`dotenv`/`drizzle-kit` (8.2a), `better-auth`/`@better-auth/expo`/`@neon/functions`/`expo-secure-store`/`expo-network` (8.3) — each justified in §7.
+- DoD 7 (`master...HEAD` screens/components diff): exactly the session-hook swaps (`_layout.tsx`, `index.tsx`, `(tabs)/_layout.tsx`, `(tabs)/home.tsx`, `(tabs)/profile.tsx`, `(auth)/sign-in.tsx`, `(auth)/sign-up.tsx`) plus one sanctioned exception — `src/components/ui/button.tsx` (user-reported loading-spinner white-on-white fix, `e0e6e04`; loading-only change, no visual redesign).
+- **On-device acceptance (Expo Go, real device — stronger than the standing no-emulator fallback):** sign-up creates the account and enters the app (**user-confirmed**, 2026-12-04); wrong password shows the handled "Invalid email or password" message (**user-confirmed**, 2026-12-05); sign-out returns to sign-in with the flash fixed (**user-confirmed**, 2026-12-05); the session persists across a full app restart via SecureStore (**user-confirmed**, 2026-12-05). Server-side flows additionally curl-verified against the deployed Function (sign-up/get-session/sign-in/wrong-password 401/sign-out revoke, all on the `/api/auth` paths the client uses).
+- `specs/2026-12-04-stage-8-neon-foundation-auth/validation.md`: every box checked with evidence; merge-gate green.
+
+**Files Created:**
+
+- None (verification + documentation phase)
+
+**Files Modified:**
+
+- `specs/2026-12-04-stage-8-neon-foundation-auth/validation.md` (all boxes checked + evidence)
+- `specs/progress.md`
+
+**Issues / Blockers:**
+
+- None (the Phase 8.3 debugging round — INVALID_ORIGIN, then the basePath mismatch — is recorded in the 8.3 entry and §7; all resolved with user confirmation on device)
+
+**Decisions Made:**
+
+- None new — the Stage 8 decision set (D1–D8 in §7) was recorded during implementation, including the reversed basePath decision.
+
+**Git Commit:**
+
+- `docs(8.x):` (this commit)
 
 #### 8.3 — Better Auth on the auth Neon Function (plan Group 6)
 
@@ -2114,14 +2153,14 @@ Update this checklist as the project progresses.
 
 ### Backend Quality (Part B)
 
-- [ ] Authentication is securely integrated.
-- [ ] Protected data is scoped to the authenticated user.
-- [ ] Database relationships and constraints are correct.
-- [ ] Server-side validation is implemented.
-- [ ] API authorization is verified.
-- [ ] Mock repositories are replaced without UI rewrites.
-- [ ] Secrets are not exposed in the mobile app.
-- [ ] Network and error handling are tested.
+- [x] Authentication is securely integrated. _(verified at Stage 8 closeout — self-managed Better Auth on the auth Neon Function: server-side sessions, SecureStore persistence, origin/CORS hardening, on-device auth loop confirmed)_
+- [ ] Protected data is scoped to the authenticated user. _(ownership columns + composite FKs exist; enforcement lands with the Phase 9.1 APIs and is tested in 9.4)_
+- [x] Database relationships and constraints are correct. _(verified at Stage 8 closeout — 8.2b/8.3 schema + migrations inspected via MCP: FKs, composite ownership FKs, enums, CHECKs, indexes)_
+- [ ] Server-side validation is implemented. _(Zod contracts exist (`backend/lib/validation/`); they get exercised by the Phase 9.1 endpoints)_
+- [ ] API authorization is verified. _(Phase 9.1/9.4)_
+- [ ] Mock repositories are replaced without UI rewrites. _(Phase 9.2)_
+- [x] Secrets are not exposed in the mobile app. _(verified at Stage 8 closeout — credential grep clean over tracked files; secrets server-side in gitignored env files only; the mobile app holds no connection string or auth secret)_
+- [ ] Network and error handling are tested. _(auth screens handle offline errors (8.3); full network-failure behavior is the Phase 9.4 gate)_
 
 ---
 
@@ -2159,14 +2198,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                                                                                                                  |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Last Completed Stage | Stage 7 — Applications and Companies Screens (Part A complete)                                                                                 |
-| Last Completed Phase | 8.2c — Zod validation layer (plan Group 5)                                                                                                     |
-| Current Stage        | Stage 8 — Neon Foundation and Authentication (Part B)                                                                                          |
-| Current Phase        | Phase 8.3 — Managed Better Auth (plan Group 6, next)                                                                                           |
-| Next Action          | Implement plan Group 6 — provision Managed Better Auth, real session hook replaces the mock session (D2 shape), mock-session consumers swapped |
-| Active Blockers      | None                                                                                                                                           |
-| Last Updated         | 2026-12-04                                                                                                                                     |
+| Item                 | Current Value                                                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Last Completed Stage | Stage 8 — Neon Foundation and Authentication (Part B opened)                                                                   |
+| Last Completed Phase | 8.x — Stage closeout (plan Group 7)                                                                                            |
+| Current Stage        | Stage 9 — Real Data and Release (next; not started)                                                                            |
+| Current Phase        | — (plan Stage 9 first)                                                                                                         |
+| Next Action          | Plan Stage 9 — Neon Functions APIs (9.1), mock repository swap (9.2), avatar upload (9.3), quality gate + release builds (9.4) |
+| Active Blockers      | None                                                                                                                           |
+| Last Updated         | 2026-12-05                                                                                                                     |
 
-**Next milestone:** Stage 8 is underway on `feature/stage-8-neon-foundation-auth`. Phases 8.1, 8.2a, 8.2b, and 8.2c are done: the MCP connection is verified (org `org-shiny-flower-94591797`), the **JobApplicationTrackerApp** project (`long-mode-19375645`, `aws-us-east-2`, PG 18) was selected with a `development` branch (`br-royal-sky-beo81k44`, 30-day TTL) created from `production`; the Neon Functions driver decision (D4) resolved to **node-postgres (`pg`)** under Drizzle; the four domain tables were migrated to the dev branch and verified via MCP inspection (with the `neon_auth.user.id` is-uuid discovery recorded); and the Zod request/response contracts the Stage 9 APIs will parse are in `backend/lib/validation/` with enum vocabularies imported from the app's `options.ts` (no drift possible, §7). Next: plan Group 6 — read the Neon Managed Better Auth + Better Auth Expo docs before implementing, provision Managed Better Auth, reconcile the auth user id with the schema, implement registration/sign-in/sign-out with SecureStore persistence, and swap the mock session behind the same minimal shape (D2) without touching screen markup — real data still does **not** flow (D1).
+**Next milestone:** Stage 8 is complete on `feature/stage-8-neon-foundation-auth`. The Neon environment is operational (project `long-mode-19375645`, `development` branch `br-royal-sky-beo81k44`); the domain schema and the Better Auth tables are migrated and reproducible on the dev branch; the Zod request/response contracts for Stage 9 live in `backend/lib/validation/`; and **email/password authentication is real** — self-managed Better Auth (user decision after Managed Auth failed the native-app verification) hosted on the `auth` Neon Function, with the official Expo client (SecureStore persistence) behind the same minimal D2 session shape, confirmed working on a real device (sign-up, sign-in/wrong-password, sign-out, restart persistence). Managed Better Auth stays provisioned-but-unused. Screens still read mock repositories (D1) — Stage 9 swaps them: plan the stage, implement the Neon Functions APIs (9.1) reusing the validation layer and the Better Auth session, replace the mock repositories behind the existing interfaces (9.2), add avatar upload via Object Storage (9.3), and run the quality gate + release builds (9.4, incl. the deferred interactive QA and cross-user security tests).
