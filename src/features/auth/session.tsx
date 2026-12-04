@@ -75,7 +75,7 @@ function toAuthResult(
       known ??
       (networkDown
         ? NETWORK_DOWN
-        : (error.message ?? error.statusText ?? "Something went wrong. Please try again.")),
+        : error.message || error.statusText || "Something went wrong. Please try again."),
   };
 }
 

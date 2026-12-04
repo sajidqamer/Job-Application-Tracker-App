@@ -42,10 +42,13 @@ const db = drizzle(pool);
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   baseURL: process.env.BETTER_AUTH_URL,
-  // The function root IS the Better Auth mount: the runtime routes every
-  // path to the handler, so the API lives at `/sign-up/email`,
-  // `/get-session`, … — not under Better Auth's default `/api/auth` prefix.
-  basePath: "",
+  // basePath stays Better Auth's default (`/api/auth`): the CLIENT derives
+  // its request path the same way (baseURL + default `/api/auth` + route),
+  // so both sides must agree. An earlier `basePath: ""` attempt made the
+  // function serve `/sign-up/email` at the root while the app called
+  // `/api/auth/sign-up/email` — every client request 404'd (function
+  // request logs, 2026-12-04). The function root still routes everything
+  // to the handler; the API lives under `/api/auth/*` by contract.
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: { user, session, account, verification },
