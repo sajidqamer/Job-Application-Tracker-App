@@ -55,8 +55,23 @@ export const auth = betterAuth({
   },
   plugins: [expo()],
   // The Expo client sends `expo-origin` (mapped onto Origin by the expo()
-  // server plugin) instead of a real Origin header — the app's deep-link
-  // scheme plus the Expo Go dev origins (dev-only, per the Better Auth
-  // Expo integration guide).
-  trustedOrigins: ["jobapptracker://", "jobapptracker://*", "exp://", "exp://**"],
+  // server plugin) instead of a real Origin header. Trusted origins must
+  // cover every dev context the app runs in:
+  // - `jobapptracker://` — the app's deep-link scheme (dev/production builds)
+  // - `exp://…` — Expo Go on a device/emulator (dev server URL)
+  // - `exp+jobapptracker://…` — expo-dev-client scheme form
+  // - `http://localhost:<port>` — the web render (expoClient derives the
+  //   origin from the running dev server there)
+  trustedOrigins: [
+    "jobapptracker://",
+    "jobapptracker://*",
+    "exp://",
+    "exp://**",
+    "exp+jobapptracker://",
+    "exp+jobapptracker://**",
+    "http://localhost:*",
+    "http://localhost:**",
+    "https://localhost:*",
+    "https://localhost:**",
+  ],
 });

@@ -54,7 +54,12 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
 const NETWORK_DOWN = "Could not reach the server. Check your internet connection and try again.";
 
 function toAuthResult(
-  error: { code?: string; message?: string; status?: number } | null,
+  error: {
+    code?: string;
+    message?: string;
+    statusText?: string;
+    status?: number;
+  } | null,
 ): AuthResult {
   if (!error) {
     return { ok: true };
@@ -68,7 +73,9 @@ function toAuthResult(
     ok: false,
     message:
       known ??
-      (networkDown ? NETWORK_DOWN : (error.message ?? "Something went wrong. Please try again.")),
+      (networkDown
+        ? NETWORK_DOWN
+        : (error.message ?? error.statusText ?? "Something went wrong. Please try again.")),
   };
 }
 
