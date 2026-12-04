@@ -10,16 +10,16 @@
 
 ## 1. Project Status
 
-| Item                | Status                            |
-| ------------------- | --------------------------------- |
-| Project             | Job Application Tracker           |
-| Platform            | React Native (Expo)               |
-| Current Part        | Part A — UI-First Development     |
-| Current Stage       | Stage 9 — Profile & Settings      |
-| Overall Status      | In Progress                       |
-| Backend Integration | Not Started                       |
-| Backend Platform    | Neon                              |
-| Authentication      | Neon Managed Better Auth (Part B) |
+| Item                | Status                             |
+| ------------------- | ---------------------------------- |
+| Project             | Job Application Tracker            |
+| Platform            | React Native (Expo)                |
+| Current Part        | Part B — Neon Backend Integration  |
+| Current Stage       | Stage 8 — Neon Foundation and Auth |
+| Overall Status      | In Progress                        |
+| Backend Integration | Starting (Stage 8)                 |
+| Backend Platform    | Neon                               |
+| Authentication      | Neon Managed Better Auth (Part B)  |
 
 ### Status Definitions
 
@@ -58,20 +58,18 @@ The AI coding agent must follow these rules throughout development:
 
 **Goal:** Complete the entire mobile application UI and its interactions using realistic mock data before beginning backend integration.
 
-| Stage | Description                                                    | Status              |
-| ----- | -------------------------------------------------------------- | ------------------- |
-| 0     | Project Foundation                                             | Completed           |
-| 1     | Design System                                                  | Completed           |
-| 2     | Shared UI Components                                           | Completed           |
-| 3     | Navigation & App Shell                                         | Completed           |
-| 4     | Authentication UI (Mock)                                       | Completed           |
-| 5     | Domain Models & Mock Data                                      | Completed           |
-| 6     | Dashboard                                                      | Completed           |
-| 7     | Applications Management (merged with Stage 8 — see note below) | Completed           |
-| 8     | Companies Management                                           | Merged into Stage 7 |
-| 9     | Profile & Settings                                             | Not Started         |
-| 10    | UI Integration                                                 | Not Started         |
-| 11    | UI QA & Completion Review                                      | Not Started         |
+| Stage | Description                        | Status    |
+| ----- | ---------------------------------- | --------- |
+| 0     | Project Foundation                 | Completed |
+| 1     | Design System                      | Completed |
+| 2     | Shared UI Components               | Completed |
+| 3     | Navigation & App Shell             | Completed |
+| 4     | Authentication UI (Mock)           | Completed |
+| 5     | Domain Models & Mock Data          | Completed |
+| 6     | Dashboard                          | Completed |
+| 7     | Applications and Companies Screens | Completed |
+
+> **Numbering reconciliation (2026-12-04):** This file previously carried its own Stage 8–11 rows (Companies; Profile & Settings; UI Integration; UI QA). `specs/roadmap.md` is the numbering source of truth: Part A is Stages 0–7 only. Of the removed rows — Stage 8 was merged into Stage 7 (see the reconciliation note in the Stage 7 log); Stage 9 (Profile & Settings) was cut by the 2026-12-03 scope reduction (the Profile tab shipped as a static mock card in Stage 4); the Stage 10/11 integration-and-QA concerns now live in Part B's Phase 9.2 verification and Phase 9.4 quality gate. Historical "deferred to Stage 11 QA" notes in this file map to that gate.
 
 ### Stage Completion Log
 
@@ -219,81 +217,30 @@ The AI coding agent must follow these rules throughout development:
 - Delete confirmation. _(Done: Stage 7 plan Group 7 — guarded delete with the typed `has_applications` result rendered as an inline notice.)_
 - Verify company/application relationships. _(Done: Stage 7 plan Group 8 closeout.)_
 
-#### Stage 9 — Profile & Settings
+#### Former Stages 9–11 — removed in the 2026-12-04 numbering reconciliation
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
+`specs/roadmap.md` is the numbering source of truth; Part A is Stages 0–7 only. This file's former rows are accounted for as follows:
 
-**Notes:**
+- **Stage 9 (Profile & Settings)** — cut by the 2026-12-03 scope reduction; the Profile tab shipped as a static mock card with sign-out in Stage 4.
+- **Stage 10 (UI Integration)** — concerns covered by Stages 6–7 (every screen already consumes the mock repositories); the Part B repository swap and its verification are roadmap Phase 9.2.
+- **Stage 11 (UI QA & Completion Review)** — interactive QA deferrals recorded throughout this file map to roadmap Phase 9.4's quality gate and full regression walk.
 
-- Profile screen.
-- Personal information.
-- Change password UI.
-- Notification preferences.
-- Application preferences.
-- Data management and export UI.
-- Verify settings interactions using mock state.
-
-#### Stage 10 — UI Integration
-
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
-
-**Notes:**
-
-- Connect screens to mock repositories.
-- Verify dashboard calculations.
-- Verify navigation and data consistency.
-- Verify search, filtering, sorting, and CRUD flows.
-- Verify loading, empty, and error states.
-
-#### Stage 11 — UI QA & Completion Review
-
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
-
-**Notes:**
-
-- Compare screens with the supplied UI references.
-- Review visual consistency and responsive layouts.
-- Test all navigation and interactions.
-- Run TypeScript, lint, and relevant tests.
-- Fix regressions and UI inconsistencies.
-
-**Part A completion gate:**
-
-The complete mobile application prototype must be usable with mock data before Part B begins. No Neon database, real authentication, or backend integration should be introduced before this gate is passed.
+**Part A completion gate:** Passed 2026-12-04 — the full prototype runs on mock data (Stages 0–7 all completed and merged); the Part B hard boundary is now open.
 
 ---
 
-## 4. Part B — Neon Backend Integration
+## 4. Part B — Neon Backend Development
 
-**Goal:** Replace mock implementations with real Neon-backed services while preserving the completed UI.
+**Goal:** Replace mock implementations with real Neon-backed services while preserving the completed UI. Part B is intentionally compact (roadmap §Part B): the mock app is the product demo, the backend proves the swap works end to end. Object Storage is used solely for profile avatars; no Realtime, no AI Gateway.
 
-| Stage | Description                    | Status      |
-| ----- | ------------------------------ | ----------- |
-| 12    | Neon Setup & MCP               | Not Started |
-| 13    | Database & Backend Foundation  | Not Started |
-| 14    | Authentication Integration     | Not Started |
-| 15    | Backend APIs & Business Logic  | Not Started |
-| 16    | Replace Mock Repositories      | Not Started |
-| 17    | Object Storage                 | Not Started |
-| 18    | Realtime (If Required)         | Not Started |
-| 19    | AI Gateway (Optional)          | Deferred    |
-| 20    | Production Readiness & Release | Not Started |
+| Stage | Description                        | Status      |
+| ----- | ---------------------------------- | ----------- |
+| 8     | Neon Foundation and Authentication | Not Started |
+| 9     | Real Data and Release              | Not Started |
 
 ### Stage Completion Log
 
-#### Stage 12 — Neon Setup & MCP
+#### Stage 8 — Neon Foundation and Authentication
 
 - Status: Not Started
 - Planning: Not Started
@@ -301,7 +248,13 @@ The complete mobile application prototype must be usable with mock data before P
 - Verification: Not Started
 - Completed date: —
 
-#### Stage 13 — Database & Backend Foundation
+**Notes:**
+
+- Phase 8.1 — Neon setup: connect Neon MCP and verify the connection; create/select the Neon project and region with a development branch separate from production.
+- Phase 8.2 — Database schema and migrations: Drizzle ORM for the Neon Functions runtime; tables for profiles, companies, applications, and application events; versioned migrations; credentials server-side; Zod request/response validation.
+- Phase 8.3 — Better Auth (email/password): Managed Better Auth client, session transport, and secure persistence; registration/sign-in/sign-out replacing the mock session without disturbing the UI.
+
+#### Stage 9 — Real Data and Release
 
 - Status: Not Started
 - Planning: Not Started
@@ -309,61 +262,12 @@ The complete mobile application prototype must be usable with mock data before P
 - Verification: Not Started
 - Completed date: —
 
-#### Stage 14 — Authentication Integration
+**Notes:**
 
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
-
-#### Stage 15 — Backend APIs & Business Logic
-
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
-
-#### Stage 16 — Replace Mock Repositories
-
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
-
-#### Stage 17 — Object Storage
-
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
-
-#### Stage 18 — Realtime
-
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
-
-#### Stage 19 — AI Gateway
-
-- Status: Deferred
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
-
-#### Stage 20 — Production Readiness & Release
-
-- Status: Not Started
-- Planning: Not Started
-- Implementation: Not Started
-- Verification: Not Started
-- Completed date: —
+- Phase 9.1 — Backend APIs: user-scoped companies/applications/timeline/dashboard endpoints; atomic status updates in one transaction; safe company delete.
+- Phase 9.2 — Swap mock repositories: Neon implementations behind the existing interfaces, no UI rewrites; remove mock auth + fixtures from the running app.
+- Phase 9.3 — Profile avatar upload: Neon Object Storage with server-side authorization; integrated into the profile tab; cleanup on delete.
+- Phase 9.4 — Quality gate and release builds: cross-user security testing, network-failure behavior, full regression walk, iOS/Android release builds.
 
 ---
 
@@ -371,19 +275,19 @@ The complete mobile application prototype must be usable with mock data before P
 
 Use this section to identify the exact phase currently being implemented.
 
-| Field             | Value                                      |
-| ----------------- | ------------------------------------------ |
-| Current Stage     | Stage 9 — Profile & Settings               |
-| Current Phase     | Planning — not started                     |
-| Phase Objective   | Plan Stage 9 before implementing any phase |
-| Phase Status      | Not Started (next)                         |
-| Started Date      | —                                          |
-| Target Completion | —                                          |
-| Completed Date    | —                                          |
+| Field             | Value                                                     |
+| ----------------- | --------------------------------------------------------- |
+| Current Stage     | Stage 8 — Neon Foundation and Authentication (Part B)     |
+| Current Phase     | Planning — not started                                    |
+| Phase Objective   | Plan Stage 8 (Neon setup, schema/migrations, Better Auth) |
+| Phase Status      | Not Started (next)                                        |
+| Started Date      | —                                                         |
+| Target Completion | —                                                         |
+| Completed Date    | —                                                         |
 
 ### Current Phase Tasks
 
-Stage 7 branch `feature/stage-7-applications-and-companies`, plan `specs/2026-12-04-stage-7-applications-and-companies/plan.md` — **all complete**:
+Stage 7 (`specs/2026-12-04-stage-7-applications-and-companies/plan.md`) — **all complete and merged via PR #9**:
 
 - [x] Group 1 — Repository surface + shared primitives (`feat(7.1):`).
 - [x] Group 2 — Applications list screen (`feat(7.1):`).
@@ -1995,14 +1899,14 @@ During Part B, preserve the UI and replace mock implementations through the repo
 
 Update this section after each stage review.
 
-| Item                 | Current Value                                       |
-| -------------------- | --------------------------------------------------- |
-| Last Completed Stage | Stage 7 — Applications and Companies (merged 7+8)   |
-| Last Completed Phase | 7.x — Stage closeout                                |
-| Current Stage        | Stage 9 — Profile & Settings                        |
-| Current Phase        | Planning — not started                              |
-| Next Action          | Plan Stage 9 (planning package + roadmap Phase 9.x) |
-| Active Blockers      | None                                                |
-| Last Updated         | 2026-12-04                                          |
+| Item                 | Current Value                                                     |
+| -------------------- | ----------------------------------------------------------------- |
+| Last Completed Stage | Stage 7 — Applications and Companies Screens (Part A complete)    |
+| Last Completed Phase | 7.x — Stage closeout (merged via PR #9)                           |
+| Current Stage        | Stage 8 — Neon Foundation and Authentication (Part B)             |
+| Current Phase        | Planning — not started                                            |
+| Next Action          | Plan Stage 8 (Neon setup, Drizzle schema/migrations, Better Auth) |
+| Active Blockers      | None                                                              |
+| Last Updated         | 2026-12-04                                                        |
 
-**Next milestone:** Stage 7 (merged with former Stage 8) is complete on `feature/stage-7-applications-and-companies` and ready to merge after review. It shipped: the composed repository `list()`/`getEventsByApplication` surface and shared list primitives; the applications list with search/5-chip filter/sort and both empty states; the add-application form with mid-form company quick-add and the platform-split date picker; application detail with timeline, atomic status updates, and confirmed delete; the companies list with derived counts; one shared company add/edit form; and company detail with related applications and the guarded typed-result delete. Interactive tap-through QA (forms, empty-state matrix on a fresh repository, dashboard mutation regression) is deferred to Stage 11 per the no-emulator fallback. Next: plan Stage 9 — Profile & Settings.
+**Next milestone:** Part A is complete — Stage 7 shipped the composed repository `list()`/`getEventsByApplication` surface, the applications list with search/filter/sort and empty states, the add-application form with quick-add and the platform-split date picker, application detail with timeline/atomic status/confirmed delete, the companies list with derived counts, one shared company add/edit form, and company detail with the guarded typed-result delete. All merged to `master` via PR #9. Progress.md's numbering is now reconciled to `specs/roadmap.md` (Part A = Stages 0–7; Part B = Stages 8–9); historical "Stage 11 QA" deferrals map to the Phase 9.4 quality gate. Next: plan Stage 8 — Neon Foundation and Authentication (Phases 8.1–8.3).
